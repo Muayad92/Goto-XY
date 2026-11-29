@@ -149,6 +149,17 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 #phView img{flex:1;min-height:0;width:100%;object-fit:contain}
 .phbox{margin-top:6px}.phbox img{height:54px;width:54px;object-fit:cover;border-radius:4px;margin:2px;cursor:pointer;border:1px solid var(--line)}
 .phbox button{min-height:28px;padding:0 10px;font-size:12px}
+.lgrip{flex:none;cursor:grab;touch-action:none;user-select:none;color:var(--mute);padding:0 3px;font-size:14px;line-height:1;letter-spacing:-2px}
+.laygrp{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:4px;margin-top:4px;border-radius:6px;background:var(--surface);border:1px solid var(--line);font-weight:700}
+.laygrp .gn{flex:1 1 70px;min-width:70px;width:auto;min-height:28px;font-weight:700;text-align:start}
+.laygrp button{min-height:26px;height:26px;width:28px;min-width:0;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center}.laygrp .ic{width:14px;height:14px}.laygrp input[type=checkbox]{flex:none}
+.laygrp .gt svg{transition:transform .12s;transform:rotate(180deg)}.laygrp .gt.shut svg{transform:rotate(90deg)}[dir=rtl] .laygrp .gt.shut svg{transform:rotate(-90deg)}
+.layrow[data-ind="1"]{margin-inline-start:18px;border-inline-start:2px solid var(--line)}
+.laydrop{position:absolute;inset-inline:0;height:0;border-top:3px solid #2e9e4f;pointer-events:none;z-index:5}
+.laygrp.drop-into{outline:2px solid #2e9e4f;background:color-mix(in srgb,#2e9e4f 14%,var(--surface))}
+.layghost{position:fixed;z-index:3000;opacity:.9;pointer-events:none;background:var(--panel);box-shadow:var(--sh2,0 4px 14px rgba(0,0,0,.3));border:1px solid #2e9e4f;border-radius:6px}
+.dragsrc{opacity:.35}.laytail{min-height:26px}
+.lh2:has(.laygadd){display:flex;align-items:center;justify-content:space-between;gap:8px}.lh2 .laygadd{min-height:24px;padding:0 8px;font-size:12px}
 .layrow{display:flex;align-items:center;gap:6px;padding:4px;border-radius:4px;border:1px solid transparent}
 .layrow.act{background:var(--sel);border-color:var(--line)}
 .layrow .ln{flex:1;min-width:0;width:auto;min-height:28px;text-align:start}
@@ -1073,7 +1084,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.5 · 2026-11-17</span>
+ <span class="appver" title="Build">v2.6 · 2026-11-29</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -1908,7 +1919,7 @@ function ptCol(l){
     l.sym.ptColor=LAYPAL.slice().reverse().find(c=>!used.has(c))||LAYPAL[(layers.indexOf(l)+5)%LAYPAL.length]}
   return l.sym.ptColor;
 }
-function layAdd(name){const l={name:layUnique(name),color:layNextColor(),visible:true,sym:{shape:'circle',size:6,weight:3,dash:'',fillOp:.15},cfg:null,lab:labDef()};layers.push(l);return l}
+function layAdd(name){const l={name:layUnique(name),color:layNextColor(),visible:true,sym:{shape:'circle',size:6,weight:3,dash:'',fillOp:.15},cfg:null,lab:labDef()};layers.unshift(l);return l}
 function detectCfg(keys){
   const g=k=>keys.find(c=>K[k].includes(String(c).trim().toLowerCase()))||'';
   const ll=g('lat')&&g('lon');
@@ -1922,7 +1933,7 @@ function layCount(l){let p=0,li=0,po=0;rows.forEach(r=>{if(r.Layer===l.name)p++}
 const layVisF=f=>{const l=layerByName(f.layer);return!l||l.visible};
 function layApply(){
   if(rows.length)draw(false);
-  impL.clearLayers();impGeo.forEach(addImp);updLabels();markDirty();
+  impL.clearLayers();impGeoOrd().forEach(addImp);updLabels();markDirty();
 }
 const SHCH={circle:'●',square:'■',triangle:'▲',diamond:'◆',plus:'+',x:'×',star:'★'};
 function layLegend(l,c){const it=[];
@@ -1932,13 +1943,137 @@ function layLegend(l,c){const it=[];
   return it.length?'<div class="laylg">'+it.join('')+'</div>':''}
 function layRender(){
   $('laysec').hidden=!layers.length;$('layEmpty').hidden=!!layers.length;const tv=$('tbView');if(tv)tv.classList.toggle('dis',!rows.length);
-  $('layList').innerHTML=layers.map((l,i)=>{
+  const gh=$('laysec').querySelector('.lh2');
+  if(gh&&!gh._lg){gh._lg=1}
+  if(gh)gh.innerHTML=B('الطبقات','Layers')+'<button type="button" class="alt laygadd" title="'+B('مجموعة جديدة (من الطبقة المحددة)','New group (from the selected layer)')+'"><svg class="ic"><use href="#i-plus"/></svg> '+B('مجموعة','Group')+'</button>';
+  const D=layDisp();
+  $('layList').innerHTML=D.items.map(it=>{
+    if(it.t==='g'){const g=it.g,mem=layers.filter(l=>l.g===g.id),on=mem.filter(l=>l.visible).length;
+      return`<div class="laygrp" data-g="${esc(g.id)}"><span class="lgrip" title="${B('اسحب المجموعة لإعادة ترتيبها','Drag the group to reorder it')}">⋮⋮</span><button type="button" class="gt alt${g.open===false?' shut':''}" title="${B('طيّ/فتح المجموعة','Collapse / expand group')}"><svg class="ic"><use href="#i-chev"/></svg></button><input type="checkbox" class="gv" data-st="${mem.length?(on===mem.length?2:on?1:0):0}" title="${B('إظهار/إخفاء كل طبقات المجموعة','Show/hide all layers in the group')}"><input class="gn" value="${esc(g.name)}" dir="auto" title="${B('اسم المجموعة','Group name')}"><span class="lct">${mem.length}</span><button type="button" class="gx alt" title="${B('فك المجموعة (تبقى الطبقات)','Ungroup (layers are kept)')}"><svg class="ic"><use href="#i-x"/></svg></button></div>`}
+    const l=it.l,i=it.i;
     const c=layCount(l),p=[];
     if(c.p)p.push(c.p+' '+B('نقطة','pts'));if(c.li)p.push(c.li+' '+B('خط','lines'));if(c.po)p.push(c.po+' '+B('مضلع','polys'));
-    return`<div class="layrow${l.name===activeL?' act':''}" data-i="${i}"><input type="checkbox" class="lv"${l.visible?' checked':''} title="${B('إظهار/إخفاء','Show/hide')}"><input type="color" class="lc" value="${esc(l.color)}" title="${B('اللون','Color')}"><input class="ln" value="${esc(l.name)}" dir="auto" title="${B('اسم الطبقة','Layer name')}"><span class="lct">${p.join('، ')}</span><button type="button" class="lz alt" title="${B('تقريب إلى الطبقة','Zoom to layer')}"><svg class="ic"><use href="#i-extent"/></svg></button><button type="button" class="lt alt" title="${B('جدول خصائص الطبقة','Layer attribute table')}"><svg class="ic"><use href="#i-table"/></svg></button><button type="button" class="ld alt" title="${B('حذف الطبقة','Delete layer')}"><svg class="ic"><use href="#i-trash"/></svg></button>${layLegend(l,c)}</div>`;
-  }).join('');
+    return`<div class="layrow${l.name===activeL?' act':''}" data-i="${i}" data-ind="${l.g?1:0}"><span class="lgrip" title="${B('اسحب لإعادة الترتيب أو النقل إلى مجموعة','Drag to reorder or move into a group')}">⋮⋮</span><input type="checkbox" class="lv"${l.visible?' checked':''} title="${B('إظهار/إخفاء','Show/hide')}"><input type="color" class="lc" value="${esc(l.color)}" title="${B('اللون','Color')}"><input class="ln" value="${esc(l.name)}" dir="auto" title="${B('اسم الطبقة','Layer name')}"><span class="lct">${p.join('، ')}</span><button type="button" class="lz alt" title="${B('تقريب إلى الطبقة','Zoom to layer')}"><svg class="ic"><use href="#i-extent"/></svg></button><button type="button" class="lt alt" title="${B('جدول خصائص الطبقة','Layer attribute table')}"><svg class="ic"><use href="#i-table"/></svg></button><button type="button" class="ld alt" title="${B('حذف الطبقة','Delete layer')}"><svg class="ic"><use href="#i-trash"/></svg></button>${layLegend(l,c)}</div>`;
+  }).join('')+'<div class="laytail" title="'+B('أفلت هنا لإخراج الطبقة من المجموعة','Drop here to take a layer out of its group')+'"></div>';
+  $('layList').querySelectorAll('.gv').forEach(c=>{const st=+c.dataset.st;c.checked=st===2;c.indeterminate=st===1});
   symSync();expOpts();
 }
+
+/* ---------- مجموعات الطبقات + السحب والإفلات + ترتيب الرسم ---------- */
+let layGroups=[];
+const layGid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function layDisp(){
+  const items=[],seen=new Set();
+  layers.forEach((l,i)=>{
+    const g=l.g&&layGroups.find(x=>x.id===l.g);
+    if(!g){items.push({t:'l',l,i});return}
+    if(seen.has(g.id))return;seen.add(g.id);
+    items.push({t:'g',g});
+    if(g.open!==false)layers.forEach((m,j)=>{if(m.g===g.id)items.push({t:'l',l:m,i:j})});
+  });
+  layGroups.forEach(g=>{if(!seen.has(g.id))items.push({t:'g',g})});
+  return{items};
+}
+function layNorm(){ /* اجعل مصفوفة الطبقات بنفس ترتيب العرض (الأعضاء متجاورون) */
+  layers.forEach(l=>{if(l.g&&!layGroups.some(g=>g.id===l.g))delete l.g});
+  const out=[],seen=new Set();
+  layers.forEach(l=>{
+    if(!l.g){out.push(l);return}
+    if(seen.has(l.g))return;seen.add(l.g);
+    layers.forEach(m=>{if(m.g===l.g)out.push(m)});
+  });
+  layers=out;
+}
+function impGeoOrd(){
+  const ix=new Map(layers.map((l,i)=>[l.name,i])),r=f=>ix.has(f.layer)?ix.get(f.layer):-1;
+  return impGeo.map((f,k)=>[f,k]).sort((a,b)=>(r(b[0])-r(a[0]))||(a[1]-b[1])).map(x=>x[0]);
+}
+function layZ(){
+  if(layers.length<2||!shown.length)return;
+  const ix=new Map(layers.map((l,i)=>[l.name,i])),r=x=>ix.has(x.r.Layer)?ix.get(x.r.Layer):-1;
+  shown.map((x,k)=>[x,k]).sort((a,b)=>(r(b[0])-r(a[0]))||(a[1]-b[1])).forEach(a=>{const m=a[0].m;try{if(m&&m.bringToFront&&!(L.Marker&&m instanceof L.Marker))m.bringToFront()}catch(_){}});
+}
+{const d0=draw;draw=function(){const r=d0.apply(this,arguments);try{layZ()}catch(_){}return r}}
+function layReorder(){layNorm();layApply();layRender();markDirty()}
+$('laysec').addEventListener('click',e=>{
+  const add=e.target.closest&&e.target.closest('.laygadd');
+  if(add){
+    const g={id:layGid(),name:B('مجموعة','Group')+' '+(layGroups.length+1),open:true},al=layerByName(activeL);
+    layGroups.push(g);if(al&&!al.g)al.g=g.id;layReorder();return;
+  }
+  const row=e.target.closest&&e.target.closest('.laygrp');if(!row)return;const g=layGroups.find(x=>x.id===row.dataset.g);if(!g)return;
+  if(e.target.closest('.gt')){g.open=g.open===false;layRender();markDirty();return}
+  if(e.target.closest('.gx')){layers.forEach(l=>{if(l.g===g.id)delete l.g});layGroups=layGroups.filter(x=>x!==g);layReorder();return}
+});
+$('layList').addEventListener('change',e=>{
+  const row=e.target.closest('.laygrp');if(!row)return;const g=layGroups.find(x=>x.id===row.dataset.g);if(!g)return;
+  if(e.target.classList.contains('gv')){const v=e.target.checked;layers.forEach(l=>{if(l.g===g.id)l.visible=v});layApply();layRender()}
+  else if(e.target.classList.contains('gn')){g.name=e.target.value.trim()||g.name;e.target.value=g.name;markDirty()}
+});
+/* السحب والإفلات بمؤشر الفأرة/اللمس */
+let layDragged=0;
+$('layList').addEventListener('click',e=>{if(layDragged&&Date.now()-layDragged<300){e.stopPropagation();e.preventDefault()}},true);
+$('layList').addEventListener('pointerdown',e=>{
+  const grip=e.target.closest&&e.target.closest('.lgrip');if(!grip||e.button>0)return;
+  const row=grip.closest('.layrow,.laygrp'),list=$('layList');if(!row)return;
+  const isG=row.classList.contains('laygrp'),src=isG?layGroups.find(x=>x.id===row.dataset.g):layers[+row.dataset.i];if(!src)return;
+  e.preventDefault();
+  let moved=false,tgt=null,ghost=null;const ind=document.createElement('div');ind.className='laydrop';
+  const sx=e.clientX,sy=e.clientY;
+  const clearHi=()=>{list.querySelectorAll('.drop-into').forEach(x=>x.classList.remove('drop-into'));ind.remove()};
+  const find=(x,y)=>{
+    const el=document.elementFromPoint(x,y);if(!el)return null;
+    const lr=list.getBoundingClientRect(),t=el.closest('.layrow,.laygrp');
+    if(!t||!list.contains(t)){return y>lr.top&&x>=lr.left&&x<=lr.right?{k:'end'}:null}
+    if(t===row)return null;
+    const r=t.getBoundingClientRect(),f=(y-r.top)/r.height;
+    if(t.classList.contains('laygrp')){
+      const gid=t.dataset.g;
+      if(isG)return gid===src.id?null:{k:f<.5?'before':'after',t,g:gid,gh:1};
+      return f<.3?{k:'before',t,g:gid,gh:1}:{k:'into',t,g:gid}
+    }
+    const l=layers[+t.dataset.i];
+    if(!isG&&l===src)return null;
+    if(isG&&l.g===src.id)return null;
+    return{k:f<.5?'before':'after',t,l}
+  };
+  const move=ev=>{
+    if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;
+    if(!moved){moved=true;ghost=row.cloneNode(true);ghost.classList.add('layghost');ghost.style.width=row.offsetWidth+'px';document.body.appendChild(ghost);row.classList.add('dragsrc')}
+    ghost.style.left=(ev.clientX+8)+'px';ghost.style.top=(ev.clientY-12)+'px';
+    clearHi();tgt=find(ev.clientX,ev.clientY);if(!tgt)return;
+    if(tgt.k==='into'){tgt.t.classList.add('drop-into');return}
+    const lr=list.getBoundingClientRect();let y;
+    if(tgt.k==='end'){const ls=[...list.querySelectorAll('.layrow,.laygrp')];const last=ls[ls.length-1];y=last?last.getBoundingClientRect().bottom:lr.top}
+    else{const r=tgt.t.getBoundingClientRect();y=tgt.k==='before'?r.top:r.bottom}
+    ind.style.top=(y-lr.top+list.scrollTop)+'px';list.style.position='relative';list.appendChild(ind);
+  };
+  const up=ev=>{
+    document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+    if(ghost)ghost.remove();row.classList.remove('dragsrc');clearHi();
+    if(!moved||!tgt)return;layDragged=Date.now();
+    if(!isG){ /* طبقة */
+      const L0=src;layers=layers.filter(x=>x!==L0);
+      if(tgt.k==='end'){delete L0.g;layers.push(L0)}
+      else if(tgt.k==='into'){L0.g=tgt.g;let last=-1;layers.forEach((x,i)=>{if(x.g===tgt.g)last=i});if(last<0){layers.push(L0)}else layers.splice(last+1,0,L0);const g=layGroups.find(x=>x.id===tgt.g);if(g)g.open=true}
+      else if(tgt.gh){ /* قبل/بعد رأس مجموعة: خارج المجموعة قبلها، أو داخلها أولًا */
+        const mem=layers.map((x,i)=>x.g===tgt.g?i:-1).filter(i=>i>=0),first=mem.length?mem[0]:layers.length;
+        if(tgt.k==='before'){delete L0.g;layers.splice(first,0,L0)}else{L0.g=tgt.g;layers.splice(first,0,L0)}
+      }
+      else{const j=layers.indexOf(tgt.l);if(tgt.l.g)L0.g=tgt.l.g;else delete L0.g;layers.splice(tgt.k==='before'?j:j+1,0,L0)}
+    }else{ /* مجموعة كاملة */
+      const mem=layers.filter(x=>x.g===src.id);layers=layers.filter(x=>x.g!==src.id);
+      if(!mem.length){layReorder();return}
+      let at;
+      if(tgt.k==='end')at=layers.length;
+      else if(tgt.gh){const m2=layers.map((x,i)=>x.g===tgt.g?i:-1).filter(i=>i>=0);at=tgt.k==='before'?(m2.length?m2[0]:layers.length):(m2.length?m2[m2.length-1]+1:layers.length)}
+      else{const j=layers.indexOf(tgt.l);if(tgt.l.g){const m2=layers.map((x,i)=>x.g===tgt.l.g?i:-1).filter(i=>i>=0);at=tgt.k==='before'?m2[0]:m2[m2.length-1]+1}else at=tgt.k==='before'?j:j+1}
+      layers.splice(at,0,...mem);
+    }
+    layReorder();
+  };
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+});
 function layZoom(l){
   const pts=[];
   shown.forEach(x=>{if(x.r.Layer===l.name)pts.push(x.c)});
@@ -1951,7 +2086,7 @@ function layDelete(l){
   rows=rows.filter(r=>r.Layer!==l.name);impGeo=impGeo.filter(f=>f.layer!==l.name);
   layers=layers.filter(x=>x!==l);if(activeL===l.name)activeL=layers.length?layers[0].name:null;
   if(rows.length)draw(false);else{shown=[];ptsPlain.clearLayers();if(ptsCluster)ptsCluster.clearLayers();pathL.clearLayers();$('cfg').hidden=true;$('tbl').innerHTML='';$('ptinfo').textContent='';$('pathinfo').textContent=''}
-  impL.clearLayers();impGeo.forEach(addImp);chSig='';bfSig='';updLabels();
+  impL.clearLayers();impGeoOrd().forEach(addImp);chSig='';bfSig='';updLabels();
   const al=layerByName(activeL);if(al&&al.cfg)cfgToUI(al.cfg);
   layRender();markDirty();
 }
@@ -2277,10 +2412,10 @@ function ingest(feats){try{ingest0(feats)}finally{updLabels();layRender()}}
 let impForce=false;
 function ingest0(feats){
   const P=feats.filter(f=>f.t==='Point'),O=feats.filter(f=>f.t!=='Point'),add=$('impAdd').checked||impForce;
-  if(!add){layers=[];activeL=null}
+  if(!add){layers=[];layGroups=[];activeL=null}
   const lay=(P.length||O.length)?layAdd(impLayerName()):null;
   O.forEach(f=>{f.layer=lay.name});
-  impGeo=add?impGeo.concat(O):O;impL.clearLayers();impGeo.forEach(addImp);
+  impGeo=add?impGeo.concat(O):O;impL.clearLayers();impGeoOrd().forEach(addImp);
   if(P.length){
     const r=P.map(f=>{const o={};Object.entries(f.props||{}).forEach(([k,v])=>{o[k]=(v!==null&&typeof v==='object')?JSON.stringify(v):v});o.Latitude=+f.c[0];o.Longitude=+f.c[1];return o});
     addPts(r,lay,add);
@@ -3049,7 +3184,7 @@ function atPut(l,k,col,text){
 }
 function atAfter(l){
   if(l==='pts')draw(false);
-  else if(l==='lines'||l==='polys'){impL.clearLayers();impGeo.forEach(addImp);chSig='';bfSig='';updLabels()}
+  else if(l==='lines'||l==='polys'){impL.clearLayers();impGeoOrd().forEach(addImp);chSig='';bfSig='';updLabels()}
   else if(l==='drawn'){savedL.clearLayers();drawn.forEach(renderSaved)}
   else{drawBufs();try{bfBuild()}catch(_){}}
   markDirty();
@@ -3103,7 +3238,7 @@ $('atDel').onclick=()=>{
   if(Date.now()-atDelT>3500){atDelT=Date.now();b.textContent=B('اضغط مرة أخرى لحذف ','Press again to delete ')+atSel.size;return}
   atDelT=0;const l=atL,S=new Set(atSel);
   if(l==='pts'){rows=rows.filter((_,i)=>!S.has(i));if(rows.length)draw(false);else{shown=[];ptsPlain.clearLayers();if(ptsCluster)ptsCluster.clearLayers();pathL.clearLayers();$('cfg').hidden=true;$('tbl').innerHTML='';$('ptinfo').textContent='';updLabels()}}
-  else if(l==='lines'||l==='polys'){impGeo=impGeo.filter((_,i)=>!S.has(i));impL.clearLayers();impGeo.forEach(addImp);chSig='';bfSig='';updLabels()}
+  else if(l==='lines'||l==='polys'){impGeo=impGeo.filter((_,i)=>!S.has(i));impL.clearLayers();impGeoOrd().forEach(addImp);chSig='';bfSig='';updLabels()}
   else if(l==='drawn'){drawn=drawn.filter((_,i)=>!S.has(i));savedL.clearLayers();drawn.forEach(renderSaved)}
   else{bufs=bufs.filter((_,i)=>!S.has(i));bfOut=[];bfHL.clearLayers();drawBufs();try{bfBuild()}catch(_){}}
   markDirty();atSel.clear();atHL.clearLayers();atLayerOpts();atRender();
@@ -3131,7 +3266,7 @@ $('atAdd').onclick=()=>{
     labSig='';draw(false);
   }else{
     impGeo.forEach(f=>{if((f.t==='Line')===(l==='lines')){f.props=f.props||{};f.props[name]=''}});
-    impL.clearLayers();impGeo.forEach(addImp);labSig='';updLabels();
+    impL.clearLayers();impGeoOrd().forEach(addImp);labSig='';updLabels();
   }
   markDirty();$('atNF').value='';atRender();
   toast(B('أُضيف الحقل «'+name+'». عبّئه بالتعديل المباشر أو بزر «تعبئة».','Field "'+name+'" added. Fill it by editing cells or with "Fill".'),3500);
@@ -3615,7 +3750,7 @@ function projSnapshot(){
   ['ctype','cfCrs','cvCustom','cx','cy','cz','clab','ccol','cpath','cfilt'].forEach(id=>cfg[id]=$(id).value);
   ['cchain','cclust'].forEach(id=>cfg[id]=$(id).checked);
   const c=map.getCenter();
-  return{v:1,rows,cfg,layers:layers.map(l=>({name:l.name,color:l.color,visible:l.visible,sym:l.sym,cfg:l.cfg,lab:l.lab||null})),activeL,buf:bufs,ch:{src:$('chSrc').value,start:$('chStart').value,step:$('chStep').value,rev:$('chRev').checked,marks:$('chMarks').checked,max:$('chMax').value},zone:$('zone').value,drawn,imp:impGeo,visits,view:{c:[c.lat,c.lng],z:map.getZoom()}};
+  return{v:1,rows,cfg,layers:layers.map(l=>({name:l.name,color:l.color,visible:l.visible,sym:l.sym,cfg:l.cfg,lab:l.lab||null,g:l.g||null})),groups:layGroups.map(g=>({id:g.id,name:g.name,open:g.open!==false})),activeL,buf:bufs,ch:{src:$('chSrc').value,start:$('chStart').value,step:$('chStep').value,rev:$('chRev').checked,marks:$('chMarks').checked,max:$('chMax').value},zone:$('zone').value,drawn,imp:impGeo,visits,view:{c:[c.lat,c.lng],z:map.getZoom()}};
 }
 function applyProject(o,silent){
   if(!o||o.v!==1)throw Error(T('ملف مشروع غير صالح'));
@@ -3624,7 +3759,7 @@ function applyProject(o,silent){
   rows=o.rows||[];
   const c=o.cfg||{};
   if(c.cvCustom)$('cvCustom').value=c.cvCustom;
-  layers=Array.isArray(o.layers)?o.layers.map(l=>({name:String(l.name),color:l.color||'#1971c2',visible:l.visible!==false,sym:Object.assign({shape:'circle',size:6,weight:3,dash:'',fillOp:.15},l.sym||{}),cfg:l.cfg||null,lab:(l.lab&&typeof l.lab==='object')?Object.assign(labDef(),l.lab,{sel:[...(l.lab.sel||[])],init:false}):null})):[];
+  layers=Array.isArray(o.layers)?o.layers.map(l=>({name:String(l.name),color:l.color||'#1971c2',visible:l.visible!==false,sym:Object.assign({shape:'circle',size:6,weight:3,dash:'',fillOp:.15},l.sym||{}),cfg:l.cfg||null,lab:(l.lab&&typeof l.lab==='object')?Object.assign(labDef(),l.lab,{sel:[...(l.lab.sel||[])],init:false}):null,g:l.g||undefined})):[];layGroups=Array.isArray(o.groups)?o.groups.filter(g=>g&&g.id).map(g=>({id:String(g.id),name:String(g.name||''),open:g.open!==false})):[];layNorm();
   activeL=o.activeL||null;
   {const imp0=o.imp||[];
    if(!layers.length&&(rows.length||imp0.length)){
@@ -3646,7 +3781,7 @@ function applyProject(o,silent){
     ctypeUI();draw(false);
   }
   drawn=o.drawn||[];savedL.clearLayers();savedN=drawn.length;drawn.forEach(renderSaved);
-  impL.clearLayers();impGeo=o.imp||[];impGeo.forEach(addImp);
+  impL.clearLayers();impGeo=o.imp||[];impGeoOrd().forEach(addImp);
   labUIL=null;labSig='';
   chSig='';try{chBuild()}catch(_){}
   if(o.ch){setSel('chSrc',o.ch.src);$('chStart').value=o.ch.start||'0';$('chStep').value=o.ch.step||100;$('chRev').checked=!!o.ch.rev;$('chMarks').checked=!!o.ch.marks;$('chMax').value=o.ch.max||50}
