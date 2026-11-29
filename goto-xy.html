@@ -161,6 +161,10 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 .laygrp.drop-into{outline:2px solid #2e9e4f;background:color-mix(in srgb,#2e9e4f 14%,var(--surface))}
 .layghost{position:fixed;z-index:3000;opacity:.9;pointer-events:none;background:var(--panel);box-shadow:var(--sh2,0 4px 14px rgba(0,0,0,.3));border:1px solid #2e9e4f;border-radius:6px}
 .laygrp.flash{animation:grpflash 1.4s ease-out}@keyframes grpflash{0%,60%{box-shadow:0 0 0 3px #0e7c66;background:#d6f2ea}100%{box-shadow:none}}.dragsrc{opacity:.35}.laytail{min-height:26px}
+#laysec.compact .layrow{grid-template-columns:auto minmax(0,1fr) auto}#laysec.compact .layrow .ln{grid-column:2}
+#laysec.compact .layrow>.lgrip,#laysec.compact .layrow>.lc,#laysec.compact .layrow>.lt,#laysec.compact .layrow>.ld,#laysec.compact .layrow>.lct,#laysec.compact .layrow>.laylg,#laysec.compact .laygrp>.lgrip,#laysec.compact .laygrp>.gx{display:none}
+#laysec.compact .layrow[data-ind="1"]{margin-inline-start:12px}
+.laytools{display:inline-flex;gap:6px;align-items:center}.laydet{min-height:24px;padding:0 8px;font-size:12px;gap:4px;display:inline-flex;align-items:center}.laydet .ic{width:13px;height:13px;transition:transform .12s;transform:rotate(90deg)}.laydet.on .ic{transform:rotate(180deg)}
 .lh2:has(.laygadd){display:flex;align-items:center;justify-content:space-between;gap:8px}.lh2 .laygadd{min-height:24px;padding:0 8px;font-size:12px}
 .layrow{display:flex;align-items:center;gap:6px;padding:4px;border-radius:4px;border:1px solid transparent}
 .layrow.act{background:var(--sel);border-color:var(--line)}
@@ -1090,7 +1094,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.8 · 2026-11-29</span>
+ <span class="appver" title="Build">v2.9.1 · 2026-11-29</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -1947,11 +1951,13 @@ function layLegend(l,c){const it=[];
   if(c.li)it.push(`<span class="lg"><i class="lgl" style="border-top:${Math.min(l.sym.weight,4)}px ${l.sym.dash?'dashed':'solid'} ${esc(l.color)}"></i>${B('خطوط','Lines')}</span>`);
   if(c.po)it.push(`<span class="lg"><i class="lgp" style="border-color:${esc(l.color)};background:${esc(l.color)}${Math.round(Math.max(.08,l.sym.fillOp)*255).toString(16).padStart(2,'0')}"></i>${B('مضلعات','Polygons')}</span>`);
   return it.length?'<div class="laylg">'+it.join('')+'</div>':''}
+var layDet=false;try{layDet=localStorage.getItem('gx_laydet')==='1'}catch(_){}
 function layRender(){
   $('laysec').hidden=!layers.length;$('layEmpty').hidden=!!layers.length;const tv=$('tbView');if(tv)tv.classList.toggle('dis',!rows.length);
   const gh=$('laysec').querySelector('.lh2');
   if(gh&&!gh._lg){gh._lg=1}
-  if(gh)gh.innerHTML=B('الطبقات','Layers')+'<button type="button" class="alt laygadd" title="'+B('مجموعة جديدة (من الطبقة المحددة)','New group (from the selected layer)')+'"><svg class="ic"><use href="#i-plus"/></svg> '+B('مجموعة','Group')+'</button>';
+  $('laysec').classList.toggle('compact',!layDet);
+  if(gh)gh.innerHTML=B('الطبقات','Layers')+'<span class="laytools"><button type="button" class="alt laydet'+(layDet?' on':'')+'" aria-pressed="'+layDet+'" title="'+B('إظهار/إخفاء تفاصيل الطبقات (العين، اللون، الجدول، الحذف، السحب)','Show / hide layer details (eye, colour, table, delete, drag)')+'"><svg class="ic"><use href="#i-chev"/></svg> '+B('تفاصيل','Details')+'</button><button type="button" class="alt laygadd" title="'+B('مجموعة جديدة (من الطبقة المحددة)','New group (from the selected layer)')+'"><svg class="ic"><use href="#i-plus"/></svg> '+B('مجموعة','Group')+'</button></span>';
   const D=layDisp();
   $('layList').innerHTML=D.items.map(it=>{
     if(it.t==='g'){const g=it.g,mem=layers.filter(l=>l.g===g.id),on=mem.filter(l=>l.visible).length;
@@ -2001,6 +2007,7 @@ function layZ(){
 {const d0=draw;draw=function(){const r=d0.apply(this,arguments);try{layZ()}catch(_){}return r}}
 function layReorder(){layNorm();layApply();layRender();markDirty()}
 $('laysec').addEventListener('click',e=>{
+  if(e.target.closest&&e.target.closest('.laydet')){layDet=!layDet;try{localStorage.setItem('gx_laydet',layDet?'1':'0')}catch(_){}layRender();return}
   const add=e.target.closest&&e.target.closest('.laygadd');
   if(add){
     const g={id:layGid(),name:B('مجموعة','Group')+' '+(layGroups.length+1),open:true},al=layerByName(activeL);
@@ -2116,7 +2123,7 @@ $('layList').addEventListener('click',e=>{
     if(layDelI!==i||Date.now()-layDelT>3500){layDelI=i;layDelT=Date.now();e.target.textContent=B('تأكيد؟','Sure?');return}
     layDelI=-1;layDelete(l);return;
   }
-  if(e.target.tagName==='INPUT')return;
+  if(e.target.tagName==='INPUT'&&!e.target.classList.contains('ln'))return;
   laySelect(l);
 });
 function laySelect(l){activeL=l.name;if(l.cfg)cfgToUI(l.cfg);document.querySelectorAll('#layList .layrow').forEach(r=>r.classList.toggle('act',layers[+r.dataset.i]===l));symSync();labSync();labRefresh()}
