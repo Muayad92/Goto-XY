@@ -153,6 +153,7 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 .laygrp{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:4px;margin-top:4px;border-radius:6px;background:var(--surface);border:1px solid var(--line);font-weight:700}
 .laygrp .gn{flex:1 1 70px;min-width:70px;width:auto;min-height:28px;font-weight:700;text-align:start}
 .laygrp button{min-height:26px;height:26px;width:28px;min-width:0;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center}.laygrp .ic{width:14px;height:14px}.laygrp input[type=checkbox]{flex:none}
+.layrow .lv{color:#1f9d55;padding:0;display:inline-flex;align-items:center;justify-content:center}.layrow .lv[data-on="0"]{color:var(--mute)}.layrow .lv .ic{width:17px;height:17px}.layrow.off .ln{opacity:.55}
 .laygrp .gv{color:var(--mute)}.laygrp .gv[data-st="2"]{color:#1f9d55}.laygrp .gv[data-st="1"]{color:#d97706}.laygrp .gv .ic{width:17px;height:17px}
 .laygrp .gt svg{transition:transform .12s;transform:rotate(180deg)}.laygrp .gt.shut svg{transform:rotate(90deg)}[dir=rtl] .laygrp .gt.shut svg{transform:rotate(-90deg)}
 .layrow[data-ind="1"]{margin-inline-start:18px;border-inline-start:2px solid var(--line)}
@@ -709,7 +710,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  #lpanel .layrow{min-height:48px;padding:4px}
  #lpanel .layrow button{min-height:40px;min-width:40px}
  #lpanel .layrow .ln{min-height:40px;font-size:16px}
- #lpanel .layrow input.lv{width:22px;height:22px}
+ #lpanel .layrow .lv .ic{width:20px;height:20px}
  #lpanel .laygrp button{min-height:34px;height:34px;width:36px}
  #lpanel .laygrp .gv .ic{width:20px;height:20px}
  #lsplit{display:none}
@@ -1089,7 +1090,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.7 · 2026-11-29</span>
+ <span class="appver" title="Build">v2.8 · 2026-11-29</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -1958,7 +1959,7 @@ function layRender(){
     const l=it.l,i=it.i;
     const c=layCount(l),p=[];
     if(c.p)p.push(c.p+' '+B('نقطة','pts'));if(c.li)p.push(c.li+' '+B('خط','lines'));if(c.po)p.push(c.po+' '+B('مضلع','polys'));
-    return`<div class="layrow${l.name===activeL?' act':''}" data-i="${i}" data-ind="${l.g?1:0}"><span class="lgrip" title="${B('اسحب لإعادة الترتيب أو النقل إلى مجموعة','Drag to reorder or move into a group')}">⋮⋮</span><input type="checkbox" class="lv"${l.visible?' checked':''} title="${B('إظهار/إخفاء','Show/hide')}"><input type="color" class="lc" value="${esc(l.color)}" title="${B('اللون','Color')}"><input class="ln" value="${esc(l.name)}" dir="auto" title="${B('اسم الطبقة','Layer name')}"><span class="lct">${p.join('، ')}</span><button type="button" class="lz alt" title="${B('تقريب إلى الطبقة','Zoom to layer')}"><svg class="ic"><use href="#i-extent"/></svg></button><button type="button" class="lt alt" title="${B('جدول خصائص الطبقة','Layer attribute table')}"><svg class="ic"><use href="#i-table"/></svg></button><button type="button" class="ld alt" title="${B('حذف الطبقة','Delete layer')}"><svg class="ic"><use href="#i-trash"/></svg></button>${layLegend(l,c)}</div>`;
+    return`<div class="layrow${l.name===activeL?' act':''}${l.visible?'':' off'}" data-i="${i}" data-ind="${l.g?1:0}"><span class="lgrip" title="${B('اسحب لإعادة الترتيب أو النقل إلى مجموعة','Drag to reorder or move into a group')}">⋮⋮</span><button type="button" class="lv alt" data-on="${l.visible?1:0}" title="${B('إظهار/إخفاء الطبقة على الخريطة','Show / hide this layer on the map')}"><svg class="ic"><use href="#i-${l.visible?'eye':'eyeoff'}"/></svg></button><input type="color" class="lc" value="${esc(l.color)}" title="${B('اللون','Color')}"><input class="ln" value="${esc(l.name)}" dir="auto" title="${B('اسم الطبقة','Layer name')}"><span class="lct">${p.join('، ')}</span><button type="button" class="lz alt" title="${B('تقريب إلى الطبقة','Zoom to layer')}"><svg class="ic"><use href="#i-extent"/></svg></button><button type="button" class="lt alt" title="${B('جدول خصائص الطبقة','Layer attribute table')}"><svg class="ic"><use href="#i-table"/></svg></button><button type="button" class="ld alt" title="${B('حذف الطبقة','Delete layer')}"><svg class="ic"><use href="#i-trash"/></svg></button>${layLegend(l,c)}</div>`;
   }).join('')+'<div class="laytail" title="'+B('أفلت هنا لإخراج الطبقة من المجموعة','Drop here to take a layer out of its group')+'"></div>';
   symSync();expOpts();
 }
@@ -2098,8 +2099,7 @@ function layDelete(l){
 }
 $('layList').addEventListener('change',e=>{
   const row=e.target.closest('.layrow');if(!row)return;const l=layers[+row.dataset.i];if(!l)return;
-  if(e.target.classList.contains('lv')){l.visible=e.target.checked;layApply()}
-  else if(e.target.classList.contains('lc')){l.color=e.target.value;layApply()}
+  if(e.target.classList.contains('lc')){l.color=e.target.value;layApply()}
   else if(e.target.classList.contains('ln')){
     const old=l.name,nn=layUnique(e.target.value,l);
     if(nn!==old){rows.forEach(r=>{if(r.Layer===old)r.Layer=nn});impGeo.forEach(f=>{if(f.layer===old)f.layer=nn});l.name=nn;if(activeL===old)activeL=nn;chSig='';bfSig='';layApply()}
@@ -2109,6 +2109,7 @@ $('layList').addEventListener('change',e=>{
 $('layList').addEventListener('input',e=>{if(e.target.classList.contains('lc')){const row=e.target.closest('.layrow'),l=layers[+row.dataset.i];if(l){l.color=e.target.value;layApply();if(l.name===activeL){$('symLc').value=l.color;symDraw()}}}});
 $('layList').addEventListener('click',e=>{
   const row=e.target.closest('.layrow');if(!row)return;const i=+row.dataset.i,l=layers[i];if(!l)return;
+  if(e.target.closest('.lv')){l.visible=!l.visible;layApply();layRender();return}
   if(e.target.classList.contains('lz')){layZoom(l);return}
   if(e.target.classList.contains('lt')){atLF=l.name;const c=layCount(l);atOpen(c.p?'pts':c.li?'lines':c.po?'polys':'pts');return}
   if(e.target.classList.contains('ld')){
