@@ -149,16 +149,17 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 #phView img{flex:1;min-height:0;width:100%;object-fit:contain}
 .phbox{margin-top:6px}.phbox img{height:54px;width:54px;object-fit:cover;border-radius:4px;margin:2px;cursor:pointer;border:1px solid var(--line)}
 .phbox button{min-height:28px;padding:0 10px;font-size:12px}
-.lgrip{flex:none;cursor:grab;touch-action:none;user-select:none;color:var(--mute);padding:0 3px;font-size:14px;line-height:1;letter-spacing:-2px}
+.lgrip{flex:none;cursor:grab;touch-action:none;user-select:none;color:var(--mute);padding:0 1px;font-size:13px;line-height:1;letter-spacing:-3px}
 .laygrp{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:4px;margin-top:4px;border-radius:6px;background:var(--surface);border:1px solid var(--line);font-weight:700}
 .laygrp .gn{flex:1 1 70px;min-width:70px;width:auto;min-height:28px;font-weight:700;text-align:start}
 .laygrp button{min-height:26px;height:26px;width:28px;min-width:0;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center}.laygrp .ic{width:14px;height:14px}.laygrp input[type=checkbox]{flex:none}
+.laygrp .gv{color:var(--mute)}.laygrp .gv[data-st="2"]{color:#1f9d55}.laygrp .gv[data-st="1"]{color:#d97706}.laygrp .gv .ic{width:17px;height:17px}
 .laygrp .gt svg{transition:transform .12s;transform:rotate(180deg)}.laygrp .gt.shut svg{transform:rotate(90deg)}[dir=rtl] .laygrp .gt.shut svg{transform:rotate(-90deg)}
 .layrow[data-ind="1"]{margin-inline-start:18px;border-inline-start:2px solid var(--line)}
 .laydrop{position:absolute;inset-inline:0;height:0;border-top:3px solid #2e9e4f;pointer-events:none;z-index:5}
 .laygrp.drop-into{outline:2px solid #2e9e4f;background:color-mix(in srgb,#2e9e4f 14%,var(--surface))}
 .layghost{position:fixed;z-index:3000;opacity:.9;pointer-events:none;background:var(--panel);box-shadow:var(--sh2,0 4px 14px rgba(0,0,0,.3));border:1px solid #2e9e4f;border-radius:6px}
-.dragsrc{opacity:.35}.laytail{min-height:26px}
+.laygrp.flash{animation:grpflash 1.4s ease-out}@keyframes grpflash{0%,60%{box-shadow:0 0 0 3px #0e7c66;background:#d6f2ea}100%{box-shadow:none}}.dragsrc{opacity:.35}.laytail{min-height:26px}
 .lh2:has(.laygadd){display:flex;align-items:center;justify-content:space-between;gap:8px}.lh2 .laygadd{min-height:24px;padding:0 8px;font-size:12px}
 .layrow{display:flex;align-items:center;gap:6px;padding:4px;border-radius:4px;border:1px solid transparent}
 .layrow.act{background:var(--sel);border-color:var(--line)}
@@ -488,9 +489,9 @@ h2{margin:var(--s4) 0 var(--s2);padding-top:var(--s3);font-size:var(--fs-md);fon
 .tabsec>h2:first-child{padding-top:var(--s2);margin-top:var(--s2)}
 .note{margin-top:var(--s2);line-height:1.5;font-size:var(--fs-sm)}
 #mres{border-radius:var(--r);padding:5px 9px;margin-top:var(--s3);box-shadow:var(--sh1)}
-.layrow{border-radius:var(--r);padding:2px 4px;gap:5px;transition:background .12s,border-color .12s;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto auto;align-items:center;column-gap:var(--s2);row-gap:0;min-height:var(--h-row)}
+.layrow{border-radius:var(--r);padding:2px 4px;gap:5px;transition:background .12s,border-color .12s;display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto auto auto;align-items:center;column-gap:var(--s2);row-gap:0;min-height:var(--h-row)}
 #lpanel .layrow{display:grid;flex-wrap:nowrap;row-gap:0}
-.layrow .ln{grid-column:3;min-height:24px;padding:1px 6px;flex:none}
+.layrow .ln{grid-column:4;min-height:24px;padding:1px 6px;flex:none}
 #lpanel .layrow .ln{flex:none}
 .layrow input[type=color]{width:16px;min-height:16px}
 .layrow button{min-height:24px;min-width:24px;padding:0 4px;font-size:12px}
@@ -709,6 +710,8 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  #lpanel .layrow button{min-height:40px;min-width:40px}
  #lpanel .layrow .ln{min-height:40px;font-size:16px}
  #lpanel .layrow input.lv{width:22px;height:22px}
+ #lpanel .laygrp button{min-height:34px;height:34px;width:36px}
+ #lpanel .laygrp .gv .ic{width:20px;height:20px}
  #lsplit{display:none}
  /* لا تتداخل اللوحات المثبّتة مع الورقة */
  body.msheet #panel{display:none}
@@ -754,6 +757,8 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
 <symbol id="i-image" viewBox="0 0 24 24"><g stroke="none"><g fill="#17998f"><rect x="3" y="4.5" width="18" height="15" rx="3.2"/></g><g fill="#fff" fill-opacity="0.93"><circle cx="8.6" cy="9.4" r="2"/><path d="M4.6 17.8l4.7-5 3.6 3.6 2.7-2.7 3.8 4.1z"/></g></g></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><g stroke="none"><g fill="#dd9712"><circle cx="12" cy="11.5" r="8.8"/></g><g fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 9.4a2.7 2.7 0 015.2.8c0 1.8-2.6 2.2-2.6 4"/></g><g fill="#fff" fill-opacity="0.95"><circle cx="12" cy="17.2" r="1.3"/></g></g></symbol>
 <symbol id="i-panel" viewBox="0 0 24 24"><g stroke="none"><g fill="#dd9712"><rect x="3" y="4" width="18" height="16" rx="3.2"/></g><g fill="#fff" fill-opacity="0.88"><path d="M14 4h4a3 3 0 013 3v10a3 3 0 01-3 3h-4z"/></g></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" opacity=".45"/><path d="M4 4l16 16"/></g></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><g stroke="none"><g fill="none" stroke="#667b8d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g></g></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><g stroke="none"><g fill="none" stroke="#667b8d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></g></g></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><g stroke="none"><g fill="none" stroke="#667b8d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></g></g></symbol>
@@ -1084,7 +1089,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.6 · 2026-11-29</span>
+ <span class="appver" title="Build">v2.7 · 2026-11-29</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -1949,13 +1954,12 @@ function layRender(){
   const D=layDisp();
   $('layList').innerHTML=D.items.map(it=>{
     if(it.t==='g'){const g=it.g,mem=layers.filter(l=>l.g===g.id),on=mem.filter(l=>l.visible).length;
-      return`<div class="laygrp" data-g="${esc(g.id)}"><span class="lgrip" title="${B('اسحب المجموعة لإعادة ترتيبها','Drag the group to reorder it')}">⋮⋮</span><button type="button" class="gt alt${g.open===false?' shut':''}" title="${B('طيّ/فتح المجموعة','Collapse / expand group')}"><svg class="ic"><use href="#i-chev"/></svg></button><input type="checkbox" class="gv" data-st="${mem.length?(on===mem.length?2:on?1:0):0}" title="${B('إظهار/إخفاء كل طبقات المجموعة','Show/hide all layers in the group')}"><input class="gn" value="${esc(g.name)}" dir="auto" title="${B('اسم المجموعة','Group name')}"><span class="lct">${mem.length}</span><button type="button" class="gx alt" title="${B('فك المجموعة (تبقى الطبقات)','Ungroup (layers are kept)')}"><svg class="ic"><use href="#i-x"/></svg></button></div>`}
+      return`<div class="laygrp" data-g="${esc(g.id)}"><span class="lgrip" title="${B('اسحب المجموعة لإعادة ترتيبها','Drag the group to reorder it')}">⋮⋮</span><button type="button" class="gt alt${g.open===false?' shut':''}" title="${B('طيّ/فتح المجموعة','Collapse / expand group')}"><svg class="ic"><use href="#i-chev"/></svg></button><button type="button" class="gv alt" data-st="${mem.length?(on===mem.length?2:on?1:0):0}" title="${B('إظهار/إخفاء كل طبقات المجموعة على الخريطة','Show / hide the whole group on the map')}"><svg class="ic"><use href="#i-${(mem.length?(on===mem.length?2:on?1:0):0)===0?'eyeoff':'eye'}"/></svg></button><input class="gn" value="${esc(g.name)}" dir="auto" title="${B('اسم المجموعة','Group name')}"><span class="lct">${mem.length}</span><button type="button" class="gx alt" title="${B('فك المجموعة (تبقى الطبقات)','Ungroup (layers are kept)')}"><svg class="ic"><use href="#i-x"/></svg></button></div>`}
     const l=it.l,i=it.i;
     const c=layCount(l),p=[];
     if(c.p)p.push(c.p+' '+B('نقطة','pts'));if(c.li)p.push(c.li+' '+B('خط','lines'));if(c.po)p.push(c.po+' '+B('مضلع','polys'));
     return`<div class="layrow${l.name===activeL?' act':''}" data-i="${i}" data-ind="${l.g?1:0}"><span class="lgrip" title="${B('اسحب لإعادة الترتيب أو النقل إلى مجموعة','Drag to reorder or move into a group')}">⋮⋮</span><input type="checkbox" class="lv"${l.visible?' checked':''} title="${B('إظهار/إخفاء','Show/hide')}"><input type="color" class="lc" value="${esc(l.color)}" title="${B('اللون','Color')}"><input class="ln" value="${esc(l.name)}" dir="auto" title="${B('اسم الطبقة','Layer name')}"><span class="lct">${p.join('، ')}</span><button type="button" class="lz alt" title="${B('تقريب إلى الطبقة','Zoom to layer')}"><svg class="ic"><use href="#i-extent"/></svg></button><button type="button" class="lt alt" title="${B('جدول خصائص الطبقة','Layer attribute table')}"><svg class="ic"><use href="#i-table"/></svg></button><button type="button" class="ld alt" title="${B('حذف الطبقة','Delete layer')}"><svg class="ic"><use href="#i-trash"/></svg></button>${layLegend(l,c)}</div>`;
   }).join('')+'<div class="laytail" title="'+B('أفلت هنا لإخراج الطبقة من المجموعة','Drop here to take a layer out of its group')+'"></div>';
-  $('layList').querySelectorAll('.gv').forEach(c=>{const st=+c.dataset.st;c.checked=st===2;c.indeterminate=st===1});
   symSync();expOpts();
 }
 
@@ -1999,16 +2003,18 @@ $('laysec').addEventListener('click',e=>{
   const add=e.target.closest&&e.target.closest('.laygadd');
   if(add){
     const g={id:layGid(),name:B('مجموعة','Group')+' '+(layGroups.length+1),open:true},al=layerByName(activeL);
-    layGroups.push(g);if(al&&!al.g)al.g=g.id;layReorder();return;
+    layGroups.push(g);if(al&&!al.g)al.g=g.id;layReorder();
+    const ne=document.querySelector('.laygrp[data-g="'+g.id+'"]');if(ne){ne.scrollIntoView({block:'center'});ne.classList.add('flash');setTimeout(()=>ne.classList.remove('flash'),1400);const gi=ne.querySelector('.gn');if(gi){try{gi.focus({preventScroll:true});gi.select()}catch(_){}}}
+    return;
   }
   const row=e.target.closest&&e.target.closest('.laygrp');if(!row)return;const g=layGroups.find(x=>x.id===row.dataset.g);if(!g)return;
+  if(e.target.closest('.gv')){const v=+e.target.closest('.gv').dataset.st!==2;layers.forEach(l=>{if(l.g===g.id)l.visible=v});layApply();layRender();markDirty();return}
   if(e.target.closest('.gt')){g.open=g.open===false;layRender();markDirty();return}
   if(e.target.closest('.gx')){layers.forEach(l=>{if(l.g===g.id)delete l.g});layGroups=layGroups.filter(x=>x!==g);layReorder();return}
 });
 $('layList').addEventListener('change',e=>{
   const row=e.target.closest('.laygrp');if(!row)return;const g=layGroups.find(x=>x.id===row.dataset.g);if(!g)return;
-  if(e.target.classList.contains('gv')){const v=e.target.checked;layers.forEach(l=>{if(l.g===g.id)l.visible=v});layApply();layRender()}
-  else if(e.target.classList.contains('gn')){g.name=e.target.value.trim()||g.name;e.target.value=g.name;markDirty()}
+  if(e.target.classList.contains('gn')){g.name=e.target.value.trim()||g.name;e.target.value=g.name;markDirty()}
 });
 /* السحب والإفلات بمؤشر الفأرة/اللمس */
 let layDragged=0;
