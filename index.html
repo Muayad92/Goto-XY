@@ -139,8 +139,8 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 .vrow:hover{background:var(--hover)}
 .vrow.act{background:var(--sel);font-weight:600}.cr #vname{width:150px;min-height:26px;font-size:12px;padding:0 8px}
 .askn{display:flex;gap:6px;align-items:center;font-size:12px;padding:6px 2px;cursor:pointer}.askn input{width:auto}
-.pn{display:flex;gap:6px;margin:6px 0 4px}.pn-in{flex:1;min-width:0;min-height:30px;padding:0 8px;font-size:13px}.pn-ok{min-height:30px;padding:0 10px;font-size:12px}
-.vrow .vm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vrow .vn{align-self:flex-start;padding-top:5px}.vrow .vnm{width:100%;min-height:26px;padding:0 6px;font-size:13px;font-weight:600;background:transparent;border:1px solid transparent;border-radius:6px}.vrow .vnm:hover{border-color:var(--line)}.vrow .vnm:focus{background:var(--bg,#fff);border-color:var(--acc,#0e7c66)}.vrow .vc{flex:none;font-family:var(--mono);direction:ltr;text-align:left;font-weight:400;opacity:.85;padding:0 6px}.vdel{padding:0 8px;min-height:24px;font-size:12px}
+.pn{display:flex;gap:6px;margin:6px 0 4px}.pn-tag{display:inline-block;max-width:100%;margin-inline-start:4px;padding:2px 10px;border-radius:6px;background:var(--acc,#0a6a8a);color:var(--acc-ink,#fff);font-weight:700;font-size:14px;line-height:1.35;overflow-wrap:anywhere;vertical-align:middle}.pn-in{flex:1;min-width:0;min-height:30px;padding:0 8px;font-size:13px;font-weight:700}.pn-in::placeholder{font-weight:400}.pn-ok{min-height:30px;padding:0 10px;font-size:12px}
+.vrow .vm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vrow .vn{align-self:flex-start;padding-top:5px}.vrow .vnm{width:100%;min-height:26px;padding:0 6px;font-size:13px;font-weight:600;background:transparent;border:1px solid transparent;border-radius:6px}.vrow .vnm:hover{border-color:var(--line)}.vrow .vnm:not(:placeholder-shown){background:color-mix(in srgb,var(--acc) 14%,transparent);border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc);font-weight:700}.vrow .vnm::placeholder{font-weight:400}.vrow .vnm:focus{background:var(--bg,#fff);border-color:var(--acc,#0e7c66)}.vrow .vc{flex:none;font-family:var(--mono);direction:ltr;text-align:left;font-weight:400;opacity:.85;padding:0 6px}.vdel{padding:0 8px;min-height:24px;font-size:12px}
 
 /* الخريطة وشريط الحالة */
 #mapwrap{flex:1;position:relative;display:flex;min-width:0}
@@ -1110,7 +1110,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.12 · 2026-12-01</span>
+ <span class="appver" title="Build">v2.12.1 · 2026-12-01</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -1499,8 +1499,8 @@ function vAdd(lat,lon,name){
   visits.push(n);vSave();return visits.length-1;
 }
 function vPopHTML(i,v){
-  return '<b>#'+(i+1)+(v.name?' — '+vEsc(v.name):'')+'</b>'
-   +'<div class="pn" data-i="'+i+'"><input class="pn-in" dir="auto" maxlength="60" value="'+vEsc(v.name||'')+'" placeholder="'+T('سمِّ هذه النقطة')+'" aria-label="'+T('الاسم')+'"><button type="button" class="pn-ok">'+T('حفظ الاسم')+'</button></div>'
+  return '<b>#'+(i+1)+'</b>'+(v.name?' <span class="pn-tag">'+vEsc(v.name)+'</span>':'')
+   +'<div class="pn" data-i="'+i+'"><input class="pn-in" dir="auto" maxlength="60" value="'+vEsc(v.name||'')+'" placeholder="'+T('سمِّ هذه النقطة')+'" aria-label="'+T('الاسم')+'"><button type="button" class="pn-ok alt">'+T('حفظ الاسم')+'</button></div>'
    +info(v.lat,v.lon);
 }
 function vPopSave(inp){
