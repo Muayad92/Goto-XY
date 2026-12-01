@@ -211,6 +211,7 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 #loc.busy svg{animation:pulse 1s ease-in-out infinite}
 .vnum{width:24px;height:24px;border-radius:50%;background:#d9480f;color:#fff;border:2px solid #fff;text-align:center;font:bold 12px/20px Arial;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .vnum.act{background:#1971c2;transform:scale(1.25)}
+.vwrap{position:relative;width:24px;height:24px}.vlab{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis;padding:1px 8px;border-radius:5px;background:var(--acc,#0a6a8a);color:var(--acc-ink,#fff);border:1px solid #fff;font:700 12px/18px system-ui,Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none}
 .pop{direction:ltr;font:12px/1.6 monospace}
 .marker-cluster{background-clip:padding-box;border-radius:20px}.marker-cluster div{width:30px;height:30px;margin-left:5px;margin-top:5px;text-align:center;border-radius:15px;font:12px Arial,sans-serif}.marker-cluster span{line-height:30px}
 .marker-cluster-small{background-color:rgba(181,226,140,.6)}.marker-cluster-small div{background-color:rgba(110,204,57,.6)}
@@ -1110,7 +1111,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.12.1 · 2026-12-01</span>
+ <span class="appver" title="Build">v2.13 · 2026-12-01</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -1478,14 +1479,17 @@ const vEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,
 const visL=L.layerGroup().addTo(map);
 const vKey=v=>v.lat.toFixed(7)+','+v.lon.toFixed(7);
 function vSave(){try{localStorage.setItem('gotoxy_visits',JSON.stringify(visits))}catch(_){}}
-function vRender(){
+function vDrawMarks(){
   visL.clearLayers();vMarks=[];
   visits.forEach((v,i)=>{
-    const m=L.marker([v.lat,v.lon],{icon:L.divIcon({className:'',html:'<div class="vnum'+(i===vi?' act':'')+'">'+(i+1)+'</div>',iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:i===vi?1000:0}).addTo(visL);
+    const m=L.marker([v.lat,v.lon],{icon:L.divIcon({className:'',html:vIconHTML(i,v),iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:i===vi?1000:0}).addTo(visL);
     m.bindPopup(()=>vPopHTML(i,v),{minWidth:240});
     vMarks.push(m);
   });
   marker=vi>=0?(vMarks[vi]||null):null;
+}
+function vRender(){
+  vDrawMarks();
   document.querySelectorAll('.askc').forEach(c=>c.checked=vAskOn);
   $('visBox').hidden=!visits.length;$('visN').textContent=visits.length;
   $('vlist').innerHTML=visits.map((v,i)=>'<div class="vrow'+(i===vi?' act':'')+'" data-i="'+i+'"><span class="vn">'+(i+1)+'.</span><span class="vm"><input class="vnm" dir="auto" maxlength="60" value="'+vEsc(v.name||'')+'" placeholder="'+T('أضف اسمًا')+'" aria-label="'+T('الاسم')+'"><span class="vc" dir="ltr">'+v.lat.toFixed(6)+', '+v.lon.toFixed(6)+'</span></span><button class="vdel alt" data-d="'+i+'" aria-label="'+T('حذف')+'"><svg class="ic"><use href="#i-x"/></svg></button></div>').join('');
@@ -1498,6 +1502,7 @@ function vAdd(lat,lon,name){
   if(name)n.name=name;
   visits.push(n);vSave();return visits.length-1;
 }
+function vIconHTML(i,v){return '<div class="vwrap">'+(v.name?'<span class="vlab">'+vEsc(v.name)+'</span>':'')+'<div class="vnum'+(i===vi?' act':'')+'">'+(i+1)+'</div></div>'}
 function vPopHTML(i,v){
   return '<b>#'+(i+1)+'</b>'+(v.name?' <span class="pn-tag">'+vEsc(v.name)+'</span>':'')
    +'<div class="pn" data-i="'+i+'"><input class="pn-in" dir="auto" maxlength="60" value="'+vEsc(v.name||'')+'" placeholder="'+T('سمِّ هذه النقطة')+'" aria-label="'+T('الاسم')+'"><button type="button" class="pn-ok alt">'+T('حفظ الاسم')+'</button></div>'
@@ -1537,7 +1542,7 @@ $('vlist').onclick=e=>{
   const d=e.target.closest('[data-d]');if(d){vDel(+d.dataset.d);return}
   const r=e.target.closest('.vrow');if(r)vFocus(+r.dataset.i);
 };
-$('vlist').addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('vnm'))return;const i=+t.closest('.vrow').dataset.i;if(!visits[i])return;const nm=t.value.trim();if(nm)visits[i].name=nm;else delete visits[i].name;vSave()});
+$('vlist').addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('vnm'))return;const i=+t.closest('.vrow').dataset.i;if(!visits[i])return;const nm=t.value.trim();if(nm)visits[i].name=nm;else delete visits[i].name;vSave();vDrawMarks()});
 $('vlist').addEventListener('keydown',e=>{if(e.target.classList.contains('vnm')&&e.key==='Enter'){e.preventDefault();e.target.blur();vFocus(+e.target.closest('.vrow').dataset.i)}});
 let vcT;$('vclr').onclick=()=>{
   const b=$('vclr');
