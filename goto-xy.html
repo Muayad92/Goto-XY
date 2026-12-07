@@ -178,7 +178,7 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 #laysec.compact .layrow.open .laydt{display:flex;grid-column:1/-1;grid-row:2;align-items:center;gap:10px;padding:3px 4px 2px}
 #laysec.compact .laygrp:not(.open)>.lgrip,#laysec.compact .laygrp:not(.open)>.gx{display:none}
 #laysec.compact .layrow[data-ind="1"]{margin-inline-start:12px}
-.laytools{display:inline-flex;gap:6px;align-items:center}.laydet{min-height:24px;padding:0 8px;font-size:12px;gap:4px;display:inline-flex;align-items:center}.laydet .ic{width:13px;height:13px;transition:transform .12s;transform:rotate(90deg)}.laydet.on .ic{transform:rotate(180deg)}
+.laytools{display:inline-flex;gap:6px;align-items:center}.laydet{min-height:24px;padding:0 8px;font-size:12px;gap:4px;display:inline-flex;align-items:center}.laydet .ic{width:13px;height:13px;transition:transform .12s;transform:rotate(90deg)}.laydet.open .ic{transform:rotate(180deg)}.laydet.open{background:color-mix(in srgb,var(--acc) 16%,var(--panel));border-color:var(--acc)}
 .lh2:has(.laygadd){display:flex;align-items:center;justify-content:space-between;gap:8px}.lh2 .laygadd{min-height:24px;padding:0 8px;font-size:12px}
 .layrow{display:flex;align-items:center;gap:6px;padding:4px;border-radius:4px;border:1px solid transparent}
 .layrow.act{background:var(--sel);border-color:var(--line)}
@@ -782,6 +782,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
 <symbol id="i-x" viewBox="0 0 24 24"><g stroke="none"><g fill="none" stroke="#667b8d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></g></g></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><g stroke="none"><g fill="none" stroke="#667b8d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></g></g></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><g stroke="none"><g fill="none" stroke="#667b8d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></g></g></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="#5b7380" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g><path d="M12 7.2a3.8 3.8 0 010 7.6z" fill="#17998f"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><g stroke="none"><g fill="#dd9712"><circle cx="12" cy="12" r="4.6"/></g><g fill="none" stroke="#dd9712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></g></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><g stroke="none"><g fill="#17998f"><path d="M20 14.6A8.4 8.4 0 019.4 4a8.4 8.4 0 1010.6 10.6z"/></g></g></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><g stroke="none"><g fill="#d9453a"><path d="M12 21.5c-4.8-4.3-7-8-7-11.3a7 7 0 0114 0c0 3.3-2.2 7-7 11.3z"/></g><g fill="#fff" fill-opacity="0.95"><circle cx="12" cy="10" r="2.6"/></g></g></symbol>
@@ -1111,7 +1112,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.13 · 2026-12-01</span>
+ <span class="appver" title="Build">v2.14 · 2026-12-07</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -2008,7 +2009,7 @@ function layRender(){
   const gh=$('laysec').querySelector('.lh2');
   if(gh&&!gh._lg){gh._lg=1}
   $('laysec').classList.toggle('compact',!layDet);
-  if(gh)gh.innerHTML=B('الطبقات','Layers')+'<span class="laytools"><button type="button" class="alt laydet'+(layDet?' on':'')+'" aria-pressed="'+layDet+'" title="'+B('إظهار/إخفاء تفاصيل الطبقات (العين، اللون، الجدول، الحذف، السحب)','Show / hide layer details (eye, colour, table, delete, drag)')+'"><svg class="ic"><use href="#i-chev"/></svg> '+B('تفاصيل','Details')+'</button><button type="button" class="alt laygadd" title="'+B('مجموعة جديدة (من الطبقة المحددة)','New group (from the selected layer)')+'"><svg class="ic"><use href="#i-plus"/></svg> '+B('مجموعة','Group')+'</button></span>';
+  if(gh)gh.innerHTML=B('الطبقات','Layers')+'<span class="laytools"><button type="button" class="alt laydet'+(layDet?' open':'')+'" aria-pressed="'+layDet+'" title="'+B('إظهار/إخفاء تفاصيل الطبقات (العين، اللون، الجدول، الحذف، السحب)','Show / hide layer details (eye, colour, table, delete, drag)')+'"><svg class="ic"><use href="#i-chev"/></svg> '+B('تفاصيل','Details')+'</button><button type="button" class="alt laygadd" title="'+B('مجموعة جديدة (من الطبقة المحددة)','New group (from the selected layer)')+'"><svg class="ic"><use href="#i-plus"/></svg> '+B('مجموعة','Group')+'</button></span>';
   const D=layDisp();
   $('layList').innerHTML=D.items.map(it=>{
     if(it.t==='g'){const g=it.g,mem=layers.filter(l=>l.g===g.id),on=mem.filter(l=>l.visible).length;
@@ -4079,13 +4080,24 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lsSet=
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet((state()+1)%3)}});
   if(isMob())setSheet(0);
 })();
-/* السمة */
+/* السمة: تلقائي (مثل ويندوز) / فاتح / داكن */
+var themeIc=()=>{};
 (function(){
-  const root=document.documentElement,b=$('themeBtn');
-  const t0=lsGet('gx_theme');if(t0==='dark'||t0==='light')root.setAttribute('data-theme',t0);
-  const dark=()=>root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-  const ic=()=>{b.innerHTML='<svg class="ic"><use href="#i-'+(dark()?'sun':'moon')+'"/></svg>'};ic();
-  b.addEventListener('click',()=>{const n=dark()?'light':'dark';root.setAttribute('data-theme',n);lsSet('gx_theme',n);ic()});
+  const root=document.documentElement,b=$('themeBtn'),mq=matchMedia('(prefers-color-scheme:dark)');
+  const get=()=>{const t=lsGet('gx_theme');return t==='dark'||t==='light'?t:'auto'};
+  const eff=m=>m==='auto'?(mq.matches?'dark':'light'):m;
+  const NAMES={auto:['تلقائي (مثل ويندوز)','Auto (follows Windows)'],light:['فاتح','Light'],dark:['داكن','Dark']};
+  themeIc=()=>{
+    const m=get();
+    b.innerHTML='<svg class="ic"><use href="#i-'+(m==='auto'?'auto':m==='dark'?'moon':'sun')+'"/></svg>';
+    const t=B('السمة: ','Theme: ')+B(NAMES[m][0],NAMES[m][1])+B(' — اضغط للتبديل',' — click to switch');
+    b.title=t;b.setAttribute('aria-label',t);
+    const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=eff(m)==='dark'?'#09141a':'#0f3340';
+  };
+  const apply=m=>{if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m);themeIc()};
+  apply(get());
+  b.addEventListener('click',()=>{const n={auto:'light',light:'dark',dark:'auto'}[get()];lsSet('gx_theme',n);apply(n)});
+  (mq.addEventListener?mq.addEventListener('change',themeIc):mq.addListener(themeIc));
 })();
 if(window.ResizeObserver)new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
 
@@ -4178,7 +4190,7 @@ Object.assign(GUIDE,{
 "symPtc":{ar:["لون النقاط","لون النقاط","لون رموز نقاط هذه الطبقة، مستقل عن لون المسار. يُختار تلقائيًا لونًا مختلفًا ويمكنك تغييره."],en:["Point color","Point color","Color of this layer's point symbols, independent of the path color. A different color is chosen automatically; change it freely."]},
 "symLc":{ar:["لون المسار","لون المسار والخط","لون خط المسار والخطوط والمضلعات لهذه الطبقة."],en:["Path color","Path/line color","Color of this layer's path, lines and polygons."]},
 "cexpL":{ar:["النطاق","نطاق التصدير","صدّر كل الطبقات معًا أو طبقة واحدة فقط (نقاطها وخطوطها ومضلعاتها). عند اختيار طبقة لا تُصدَّر الرسومات والـ Buffer."],en:["Scope","Export scope","Export all layers together or just one layer (its points, lines and polygons). Drawings and buffers are exported only with All layers."]},
-"themeBtn":{ar:["السمة","الوضع الليلي / النهاري","يبدّل بين المظهر الفاتح والداكن، ويتذكّر اختيارك."],en:["Theme","Dark / light mode","Switches between the light and dark look and remembers your choice."]},
+"themeBtn":{ar:["السمة","تلقائي / فاتح / داكن","الافتراضي «تلقائي»: يتبع وضع ويندوز (فاتح أو داكن) ويتغيّر معه فورًا. اضغط للتبديل بين تلقائي ← فاتح ← داكن، ويتذكّر اختيارك."],en:["Theme","Auto / light / dark","Default is Auto: it follows your Windows light or dark setting and changes with it instantly. Click to cycle Auto → Light → Dark; your choice is remembered."]},
 "secToggle":{ar:["طيّ الكل","طيّ / فتح الأقسام","يطوي أو يفتح كل أقسام التبويب الحالي. اضغط على عنوان أي قسم لطيّه أو فتحه، ويُحفظ اختيارك. الخيارات المتقدمة مطويّة افتراضيًا."],en:["Collapse all","Collapse / expand sections","Collapses or expands every section of the current tab. Click any section title to toggle it; your choice is remembered. Advanced options start collapsed."]},
 "symX":{ar:["إغلاق","إغلاق قائمة الرموز","يغلق نافذة رموز الطبقة (أو اضغط Esc)."],en:["Close","Close symbols","Closes the layer symbols window (or press Esc)."]},
 "tbLab":{ar:["التسميات","التسميات على الخريطة","يفتح شريط Labeling تحت الشريط الرئيسي: تشغيل الملصقات، والحقول المعروضة، والحجم واللون والهالة، وأدنى تكبير. اضغطه مرة ثانية للإغلاق."],en:["Labels","Map labels","Opens the Labeling strip under the ribbon: turn labels on, choose fields, size, color, halo and minimum zoom. Click again to close."]},
@@ -4617,6 +4629,7 @@ function relabelOpts(){
   const p=$('cpath').options;if(p.length>1&&p[0].value===''){p[0].textContent=T('بدون مسار');p[1].textContent=T('كل النقاط بترتيب الصفوف');if(p.length>2)p[2].textContent=T('حسب الطبقة')}
 }
 function applyLang(){
+  try{themeIc()}catch(_){}
   document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';
   document.title=T('الانتقال إلى الإحداثي');
   $('langBtn').textContent=LANG==='en'?'العربية':'English';
