@@ -292,7 +292,7 @@ html[dir=ltr] .sec.closed>h2::after{transform:rotate(-90deg)}
 
 .symdlg{position:fixed;z-index:2600;top:250px;inset-inline-end:calc(var(--pw,480px) + 22px);width:340px;max-height:72vh;overflow:auto;padding:10px 14px 14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--c-data);border-radius:6px;box-shadow:var(--shadow)}
 #work.collapsed~.symdlg,#work.collapsed .symdlg{inset-inline-end:100px}
-.syncdlg a{color:var(--acc);font-weight:700;text-decoration:underline}.syncdlg .row a{flex:1}.syncdlg input,.syncdlg textarea{width:100%;margin-top:6px;font-size:13px}.syncdlg textarea{font-family:var(--mono);min-height:110px}.sy-err{color:#c0392b;font-weight:600}.sy-ok{font-weight:700}
+.syncdlg a{color:var(--acc);font-weight:700;text-decoration:underline}.syncdlg .row a{flex:1}.syncdlg input,.syncdlg textarea{width:100%;margin-top:6px;font-size:13px}.syncdlg textarea{font-family:var(--mono);min-height:110px}.sy-err{color:#c0392b;font-weight:600}.vdel.sure,button.sure{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important;font-weight:700}.vdel.sure{width:auto;min-width:0;padding:0 8px;font-size:11px;white-space:nowrap}.sy-ok{font-weight:700}
 #syncBtn::before{content:"●";margin-inline-end:6px;color:#8a99a0}#syncBtn[data-s=ok]::before{color:#1f9d55}#syncBtn[data-s=busy]::before{color:#d97706}#syncBtn[data-s=err]::before{color:#c0392b}
 .symhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .symhd button{min-height:28px;padding:0 9px}
@@ -1118,7 +1118,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.15 · 2026-12-08</span>
+ <span class="appver" title="Build">v2.16 · 2026-12-09</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -1544,9 +1544,18 @@ function vDel(i){
   vSave();vRender();
 }
 $('vprev').onclick=()=>vStep(-1);$('vnext').onclick=()=>vStep(1);
+let vDelI=-1,vDelT=0,vDelTm=0;
 $('vlist').onclick=e=>{
   if(e.target.closest('.vnm'))return;
-  const d=e.target.closest('[data-d]');if(d){vDel(+d.dataset.d);return}
+  const d=e.target.closest('[data-d]');if(d){
+    const i=+d.dataset.d;
+    if(vDelI===i&&Date.now()-vDelT<3500){clearTimeout(vDelTm);vDelI=-1;vDel(i);return}
+    vDelI=i;vDelT=Date.now();clearTimeout(vDelTm);
+    if(!d.dataset.ic)d.dataset.ic=d.innerHTML;
+    d.classList.add('sure');d.textContent=B('متأكد؟','Sure?');
+    vDelTm=setTimeout(()=>{vDelI=-1;if(d.isConnected){d.classList.remove('sure');d.innerHTML=d.dataset.ic}},3500);
+    return;
+  }
   const r=e.target.closest('.vrow');if(r)vFocus(+r.dataset.i);
 };
 $('vlist').addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('vnm'))return;const i=+t.closest('.vrow').dataset.i;if(!visits[i])return;const nm=t.value.trim();if(nm)visits[i].name=nm;else delete visits[i].name;vSave();vDrawMarks()});
@@ -3950,6 +3959,20 @@ $('projDel').onclick=async()=>{
   else{curId=newPid();curName=B('مشروع 1','Project 1');$('projName').value=curName;applyProject({v:1,rows:[],drawn:[],imp:[],visits:[]},true);markDirty();await projFlush()}
   projListRefresh();projSt(()=>B('تم حذف «'+gone+'»','Deleted "'+gone+'"'));
 };
+/* تأكيد قبل المسح: الضغطة الأولى تُظهر «اضغط مرة أخرى» والثانية تنفّذ */
+{
+  const SURE={clrpts:['اضغط مرة أخرى لمسح كل النقاط والطبقات','Tap again to clear all points and layers'],mclrsaved:['اضغط مرة أخرى لمسح الرسومات المحفوظة','Tap again to clear the saved drawings']},st={};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('#clrpts,#mclrsaved');if(!b)return;
+    const id=b.id,s=st[id];
+    if(s&&Date.now()-s.t<3500){clearTimeout(s.tm);s.lab.textContent=s.old;b.classList.remove('sure');delete st[id];return}
+    e.stopImmediatePropagation();e.preventDefault();
+    const lab=b.querySelector('.bl')||b,old=lab.textContent;
+    lab.textContent=B('متأكد؟','Sure?');b.classList.add('sure');
+    toast(B(SURE[id][0],SURE[id][1]),3500);
+    st[id]={t:Date.now(),lab,old,tm:setTimeout(()=>{lab.textContent=old;b.classList.remove('sure');delete st[id]},3500)};
+  },true);
+}
 /* علامات التغيير: كل ما يغيّر المشروع يطلب حفظًا خلال ثوانٍ */
 {
   const wrap=(name)=>{const f=window[name];if(typeof f!=='function')return;};
@@ -3958,9 +3981,11 @@ $('projDel').onclick=async()=>{
   ['clrpts','msave','mclrsaved','vclr','cdraw','cfilt','zone'].forEach(id=>{const e=$(id);if(e)e.addEventListener(id==='cfilt'?'input':id==='zone'?'change':'click',markDirty)});
   ['cfg','labsec'].forEach(id=>{$(id).addEventListener('change',markDirty);$(id).addEventListener('input',markDirty)});
   map.on('moveend',markDirty);
-  setInterval(projFlush,2500);
+  setInterval(projFlush,1500);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)projFlush()});
   window.addEventListener('pagehide',()=>{projFlush()});
+  /* على الكمبيوتر: لو أُغلق التطبيق وفيه تغيير لم يُحفظ بعد يظهر تنبيه (الآيفون لا يسمح بالتنبيه، لكن الحفظ يتم عند الخروج) */
+  window.addEventListener('beforeunload',e=>{const pending=dirty;projFlush();if(pending){e.preventDefault();e.returnValue=''}});
 }
 /* ---------- المزامنة بين الأجهزة (مستودع GitHub خاص) ---------- */
 const SYNC_REPO='Muayad92/goto-xy-data'; /* اسم المستودع الافتراضي */
@@ -4221,7 +4246,8 @@ const SYNC=(()=>{
   /* أحداث */
   window.addEventListener('online',()=>{err='';touch(500);ui()});
   window.addEventListener('offline',ui);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg)touch(500)});
+  document.addEventListener('visibilitychange',()=>{if(cfg)touch(document.hidden?0:500)});
+  window.addEventListener('pagehide',()=>{if(cfg)touch(0)});
   return{start,touch,tomb,open,ui,reconcile,connect,disconnect,get on(){return !!cfg},get cfg(){return cfg},_smap:()=>smap,_remote:()=>remote};
 })();
 $('syncBtn').onclick=()=>SYNC.open();
