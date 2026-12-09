@@ -1118,7 +1118,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.16 · 2026-12-09</span>
+ <span class="appver" title="Build">v2.17 · 2026-12-09</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -3893,19 +3893,20 @@ const DB={
   put(o){return this.run('readwrite',s=>s.put(o))},
   del(id){return this.run('readwrite',s=>s.delete(id))}
 };
-let curId=null,curName='',dirty=false,pready=false,pflush=null;
+let curId=null,curName='',dirty=false,pready=false,pflush=null,storeWarn=null;
 const newPid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function markDirty(){if(!syncMute)dirty=true}
 let projStF=()=>'';
 function projSt(f){projStF=f;projStRender()}
 function projStRender(){try{$('projSt').textContent=projStF()}catch(_){}}
 async function projStorageInfo(){
+  if(storeWarn)return ' — '+storeWarn();
   try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();return B(' — المستخدم '+(e.usage/1048576).toFixed(1)+' ميغابايت من '+Math.round(e.quota/1048576)+' ميغابايت',' — used '+(e.usage/1048576).toFixed(1)+' MB of '+Math.round(e.quota/1048576)+' MB')}}catch(_){}
   return '';
 }
 async function projFlush(){
   if(!pready||!dirty||pflush)return;
-  dirty=false;
+  dirty=false;viewDirty=false;
   pflush=(async()=>{
     try{
       await DB.put({id:curId,name:curName,updated:Date.now(),data:projSnapshot()});
@@ -3927,6 +3928,7 @@ async function projListRefresh(){
   }catch(_){}
 }
 async function projSwitch(id){
+  if(viewDirty){viewDirty=false;markDirty()}
   await projFlush();if(pflush)await pflush;
   const p=await DB.get(id);if(!p)return;
   curId=p.id;curName=p.name;$('projName').value=curName;
@@ -3939,6 +3941,7 @@ $('projName').onchange=()=>{
   const n=$('projName').value.trim()||curName;curName=n;$('projName').value=n;markDirty();projFlush();
 };
 $('projNew').onclick=async()=>{
+  if(viewDirty){viewDirty=false;markDirty()}
   if(pflush)await pflush;await projFlush();if(pflush)await pflush;
   const list=await DB.all().catch(()=>[]);
   curId=newPid();curName=B('مشروع ','Project ')+(list.length+1);$('projName').value=curName;
@@ -3980,12 +3983,15 @@ $('projDel').onclick=async()=>{
   const _vs=vSave;vSave=function(){const r=_vs.apply(this,arguments);markDirty();return r};
   ['clrpts','msave','mclrsaved','vclr','cdraw','cfilt','zone'].forEach(id=>{const e=$(id);if(e)e.addEventListener(id==='cfilt'?'input':id==='zone'?'change':'click',markDirty)});
   ['cfg','labsec'].forEach(id=>{$(id).addEventListener('change',markDirty);$(id).addEventListener('input',markDirty)});
-  map.on('moveend',markDirty);
+  /* تحريك الخريطة لا يُعيد حفظ المشروع كله: نحفظ الموضع وحده في مفتاح خفيف (v2.17) */
+  var viewDirty=false;let vwT=0;
+  window.saveView=()=>{clearTimeout(vwT);try{const c=map.getCenter();localStorage.setItem('gotoxy_view',JSON.stringify({id:curId,c:[c.lat,c.lng],z:map.getZoom()}))}catch(_){}};
+  map.on('moveend',()=>{viewDirty=true;clearTimeout(vwT);vwT=setTimeout(saveView,600)});
   setInterval(projFlush,1500);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)projFlush()});
-  window.addEventListener('pagehide',()=>{projFlush()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){saveView();projFlush()}});
+  window.addEventListener('pagehide',()=>{saveView();projFlush()});
   /* على الكمبيوتر: لو أُغلق التطبيق وفيه تغيير لم يُحفظ بعد يظهر تنبيه (الآيفون لا يسمح بالتنبيه، لكن الحفظ يتم عند الخروج) */
-  window.addEventListener('beforeunload',e=>{const pending=dirty;projFlush();if(pending){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('beforeunload',e=>{saveView();const pending=dirty;projFlush();if(pending){e.preventDefault();e.returnValue=''}});
 }
 /* ---------- المزامنة بين الأجهزة (مستودع GitHub خاص) ---------- */
 const SYNC_REPO='Muayad92/goto-xy-data'; /* اسم المستودع الافتراضي */
@@ -4023,7 +4029,8 @@ const SYNC=(()=>{
     if(err)return err;
     if(!navigator.onLine)return B('بدون إنترنت — ستتم المزامنة عند عودة الاتصال.','Offline — will sync when you are back online.');
     if(busy)return B('جارٍ المزامنة…','Syncing…');
-    return okAt?B('تمت المزامنة ','Synced ')+new Date(okAt).toLocaleTimeString()+' · '+cfg.repo:B('متصل: ','Connected: ')+cfg.repo;
+    const w=big?' ⚠ '+B('المشروع كبير ('+big+' ميغابايت مضغوط) وقارب حد GitHub — احذف الطبقات الكبيرة.','Project is large ('+big+' MB compressed) and nearing the GitHub limit — remove big layers.'):'';
+    return (okAt?B('تمت المزامنة ','Synced ')+new Date(okAt).toLocaleTimeString()+' · '+cfg.repo:B('متصل: ','Connected: ')+cfg.repo)+w;
   }
   function ui(){
     const st=$('syncSt'),b=$('syncBtn');if(st)st.textContent=status();
@@ -4077,7 +4084,11 @@ const SYNC=(()=>{
     throw Error(B('تعذّر تحديث الفهرس على GitHub (تعارض متكرر).','Could not update the index on GitHub (repeated conflict).'));
   }
   /* المزامنة */
-  function touch(ms){clearTimeout(tmr);tmr=setTimeout(reconcile,ms==null?3000:ms)}
+  /* v2.17: الحفظ التلقائي لا يرسل إلى GitHub أكثر من مرة كل 30 ثانية؛ الإغلاق/الإخفاء يرسل فورًا */
+  const MINPUSH=ls('gx_minpush')!=null?+ls('gx_minpush'):30000;let big=0,lastPush=0,tmrA=null;
+  function touch(ms){
+    if(ms==null){if(tmrA)return;tmrA=setTimeout(()=>{tmrA=null;reconcile()},Math.max(3000,lastPush+MINPUSH-Date.now()));return}
+    clearTimeout(tmr);tmr=setTimeout(reconcile,ms)}
   async function push(l){
     const h=hsh(l.name,l.data),s=smap[l.id],r=remote[l.id];
     if(s&&s.h===h&&r&&!r.del&&s.r===r.u){s.l=l.updated;saveMap();return true}
@@ -4095,7 +4106,7 @@ const SYNC=(()=>{
       }else if(g.status===404)res=await put('');
       else await ok(g);
     }
-    await ok(res);const j=await res.json(),k=j.content.sha,u=Date.now();
+    await ok(res);const j=await res.json(),k=j.content.sha,u=Date.now();lastPush=u;big=z.b.length>20*1048576?Math.round(z.b.length/1048576):0;
     await updIndex(m=>{m[l.id]={n:l.name,u,e:z.e,h,k,del:0}});
     delete fails[l.id];smap[l.id]={l:l.updated,r:u,h,k};saveMap();return true;
   }
@@ -4196,7 +4207,7 @@ const SYNC=(()=>{
     if(!prev||prev.repo!==c.repo){smap={};saveMap();switched=false;remote={};idx={sha:'',etag:'',j:'',m:{}};fails={}}
     lw('gx_ghsync',JSON.stringify(c));err='';okAt=0;start();touch(0);ui();
   }
-  function disconnect(){cfg=null;lw('gx_ghsync','');smap={};saveMap();remote={};idx={sha:'',etag:'',j:'',m:{}};switched=false;okAt=0;err='';clearInterval(poller);poller=null;started=false;ui()}
+  function disconnect(){cfg=null;lw('gx_ghsync','');smap={};saveMap();remote={};idx={sha:'',etag:'',j:'',m:{}};switched=false;okAt=0;err='';clearInterval(poller);poller=null;started=false;clearTimeout(tmrA);tmrA=null;big=0;ui()}
   function start(){
     if(!cfg)return;
     if(!started){started=true;
@@ -4259,10 +4270,10 @@ $('syncBtn').onclick=()=>SYNC.open();
     let want=null;try{want=localStorage.getItem('gotoxy_cur')}catch(_){}
     const p=list.find(x=>x.id===want)||list[0];
     if(p){curId=p.id;curName=p.name;$('projName').value=curName;
-      try{applyProject(p.data,true);dirty=false;projSt(()=>B('تم استرجاع «'+curName+'» تلقائيًا ('+new Date(p.updated).toLocaleString()+')','Restored "'+curName+'" automatically ('+new Date(p.updated).toLocaleString()+')'))}catch(x){projSt(()=>B('تعذّر استرجاع المشروع المحفوظ','Could not restore the saved project'))}
+      try{applyProject(p.data,true);dirty=false;try{const sv=JSON.parse(localStorage.getItem('gotoxy_view')||'null');if(sv&&sv.id===curId&&Array.isArray(sv.c)&&isFinite(sv.z))map.setView(sv.c,sv.z)}catch(_){}projSt(()=>B('تم استرجاع «'+curName+'» تلقائيًا ('+new Date(p.updated).toLocaleString()+')','Restored "'+curName+'" automatically ('+new Date(p.updated).toLocaleString()+')'))}catch(x){projSt(()=>B('تعذّر استرجاع المشروع المحفوظ','Could not restore the saved project'))}
     }else{curId=newPid();curName=B('مشروع 1','Project 1');$('projName').value=curName;projSt(()=>B('لا توجد مشاريع محفوظة بعد. كل ما تضيفه سيُحفظ تلقائيًا.','No saved projects yet. Everything you add is saved automatically.'));dirty=true}
     pready=true;projListRefresh();try{SYNC.start()}catch(_){}
-    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(_){}
+    try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(a=>a||navigator.storage.persist()).then(g=>{if(g===false){storeWarn=()=>B('تنبيه: المتصفح لم يضمن بقاء البيانات على هذا الجهاز (قد يمسحها النظام إن لم تفتح التطبيق مدة). فعّل المزامنة أو صدّر المشروع كملف احتياطيًا.','Notice: the browser did not guarantee to keep data on this device (the system may clear it if the app is unused for a while). Turn on sync or export the project to a file as a backup.');projSt(()=>storeWarn())}}).catch(()=>{})}}catch(_){}
   }catch(e){projSt(()=>B('الحفظ التلقائي غير متاح في هذا المتصفح (قد تكون نافذة خاصة). استخدم تصدير المشروع كملف.','Auto-save is not available in this browser (maybe a private window). Use Export project to a file.'))}
 })();
 
