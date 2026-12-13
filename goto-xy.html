@@ -1118,7 +1118,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.20 · 2026-12-09</span>
+ <span class="appver" title="Build">v2.21 · 2026-12-13</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -4891,7 +4891,8 @@ $('qfmt').addEventListener('change',()=>{const v=$('qfmt').value;
 let impToastAt=0,impT=0;
 new MutationObserver(()=>{if(Date.now()-impToastAt>20000)return;clearTimeout(impT);impT=setTimeout(()=>{const t=$('ptinfo').innerText.trim();if(t)toast(t,5000);impToastAt=0},700)}).observe($('ptinfo'),{childList:true,characterData:true,subtree:true});
 /* وسيلة الإيضاح والرسومات المحفوظة داخل Contents */
-new MutationObserver(()=>{$('legBox').hidden=!$('legend').innerHTML.trim()}).observe($('legend'),{childList:true,subtree:true,characterData:true});
+/* v2.21: the panel legend only shows the colour key when colouring by a field; the per-layer list duplicated the Layers list. #legend itself stays (print/PNG legends read it). */
+new MutationObserver(()=>{$('legBox').hidden=!($('ccol').value&&$('legend').querySelector('i.sw'))}).observe($('legend'),{childList:true,subtree:true,characterData:true});
 function drUpd(){$('drN').textContent=drawn.length;$('drBox').hidden=!drawn.length;$('layEmpty').hidden=!!(layers.length||drawn.length)}
 ['msave','mclrsaved'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(drUpd,0)));
 $('drVis').addEventListener('change',()=>{if($('drVis').checked)map.addLayer(savedL);else map.removeLayer(savedL)});
