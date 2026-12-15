@@ -145,6 +145,18 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 /* الخريطة وشريط الحالة */
 #mapwrap{flex:1;position:relative;display:flex;min-width:0}
 #map{flex:1;direction:ltr;background:#cfd8dc}
+/* v2.23: صندوق تنبيه واضح (يُنشأ عند الحاجة) */
+.uns-ov{position:fixed;inset:0;z-index:3600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,20,26,.45);animation:unsfade .18s ease-out}
+@keyframes unsfade{from{opacity:0}to{opacity:1}}
+.uns-card{width:min(440px,100%);box-sizing:border-box;padding:20px 22px 18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--c-help,#e8a317);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-family:var(--font);text-align:start}
+.uns-hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.uns-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c-help,#e8a317) 18%,transparent);color:var(--c-help,#e8a317)}
+.uns-ic svg{width:22px;height:22px}
+.uns-card h3{margin:0;font-size:18px;line-height:1.4;font-weight:700;color:var(--ink)}
+.uns-card p{margin:0 0 10px;font-size:15px;line-height:1.85;font-weight:500;color:var(--ink)}
+.uns-card .uns-tip{margin:0 0 16px;padding:9px 12px;border-radius:7px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;line-height:1.75;font-weight:400;color:var(--mute)}
+.uns-card .uns-ok{display:block;margin-inline-start:auto;min-width:110px;padding:9px 22px;border:0;border-radius:7px;background:var(--acc);color:var(--acc-ink);font:600 15px/1.3 var(--font);cursor:pointer}
+.uns-card .uns-ok:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
 #toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1100;max-width:min(580px,90%);padding:9px 15px;border-radius:4px;background:var(--bar);color:var(--bar-ink);font-size:13px;line-height:1.6;box-shadow:var(--shadow);text-align:center}
 #phView{position:fixed;inset:0;z-index:3600;background:rgba(0,0,0,.9);display:flex;flex-direction:column}
 #phView .phbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;color:#fff;flex-wrap:wrap}
@@ -1118,7 +1130,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.22 · 2026-12-15</span>
+ <span class="appver" title="Build">v2.23 · 2026-12-15</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -3933,7 +3945,25 @@ const DB={
 };
 let curId=null,curName='',dirty=false,pready=false,pflush=null,storeWarn=null;
 const newPid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function markDirty(){if(!syncMute)dirty=true}
+/* v2.23: نسجّل وقت أول تغيير غير محفوظ؛ إن لم يجده الحفظ في قاعدة البيانات عند الفتح التالي نُنبّه المستخدم (يفيد على الآيفون حيث لا يُسمح بتنبيه عند الإغلاق) */
+const prevUnsaved=(()=>{try{const v=JSON.parse(localStorage.getItem('gx_unsaved')||'null');localStorage.removeItem('gx_unsaved');return v}catch(_){return null}})();
+function unsavedBox(){
+  if(document.querySelector('.uns-ov'))return;
+  const ov=document.createElement('div');ov.className='uns-ov';
+  ov.innerHTML='<div class="uns-card" role="alertdialog" aria-modal="true"><div class="uns-hd"><span class="uns-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><h3></h3></div><p class="uns-m"></p><p class="uns-tip"></p><button type="button" class="uns-ok"></button></div>';
+  const q=c=>ov.querySelector(c);
+  q('h3').textContent=B('لم يتم حفظ آخر تغييراتك','Your last changes were not saved');
+  q('.uns-m').textContent=B('تم إغلاق التطبيق قبل أن يكتمل حفظ آخر تغييراتك. راجع آخر ما عملته وأعد ما ينقص.','The app was closed before your last changes finished saving. Check your latest work and redo anything that is missing.');
+  q('.uns-tip').textContent=B('نصيحة: انتظر ظهور «تم الحفظ تلقائيًا» في تبويب «المشروع» قبل إغلاق التطبيق.','Tip: wait for “Auto-saved” in the Project tab before you close the app.');
+  q('.uns-ok').textContent=B('حسنًا','OK');
+  const close=()=>{ov.remove();document.removeEventListener('keydown',key,true)};
+  const key=e=>{if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();e.stopPropagation();close()}};
+  q('.uns-ok').onclick=close;ov.addEventListener('pointerdown',e=>{if(e.target===ov)close()});
+  document.addEventListener('keydown',key,true);document.body.appendChild(ov);
+  try{q('.uns-ok').focus({preventScroll:true})}catch(_){}
+}
+const cleanDirty=()=>{dirty=false;try{localStorage.removeItem('gx_unsaved')}catch(_){}};
+function markDirty(){if(!syncMute){if(!dirty){try{localStorage.setItem('gx_unsaved',JSON.stringify({id:curId,t:Date.now()}))}catch(_){}}dirty=true}}
 let projStF=()=>'';
 function projSt(f){projStF=f;projStRender()}
 function projStRender(){try{$('projSt').textContent=projStF()}catch(_){}}
@@ -3972,7 +4002,7 @@ async function projSwitch(id){
   curId=p.id;curName=p.name;$('projName').value=curName;
   try{localStorage.setItem('gotoxy_cur',curId)}catch(_){}
   try{applyProject(p.data,true)}catch(x){projSt(()=>B('تعذّر فتح المشروع','Could not open the project'))}
-  dirty=false;projSt(()=>B('تم فتح «'+curName+'»','Opened "'+curName+'"'));
+  cleanDirty();projSt(()=>B('تم فتح «'+curName+'»','Opened "'+curName+'"'));
 }
 $('projSel').onchange=()=>projSwitch($('projSel').value);
 $('projName').onchange=()=>{
@@ -4029,7 +4059,7 @@ $('projDel').onclick=async()=>{
   document.addEventListener('visibilitychange',()=>{if(document.hidden){saveView();projFlush()}});
   window.addEventListener('pagehide',()=>{saveView();projFlush()});
   /* على الكمبيوتر: لو أُغلق التطبيق وفيه تغيير لم يُحفظ بعد يظهر تنبيه (الآيفون لا يسمح بالتنبيه، لكن الحفظ يتم عند الخروج) */
-  window.addEventListener('beforeunload',e=>{saveView();const pending=dirty;projFlush();if(pending){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('beforeunload',e=>{saveView();const pending=dirty||!!pflush;projFlush();if(pending){e.preventDefault();e.returnValue=''}});
 }
 /* ---------- المزامنة بين الأجهزة (مستودع GitHub خاص) ---------- */
 const SYNC_REPO='Muayad92/goto-xy-data'; /* اسم المستودع الافتراضي */
@@ -4173,7 +4203,7 @@ const SYNC=(()=>{
     syncMute=true;
     try{curName=m.n;$('projName').value=curName;applyProject(data,true);map.setView(c,z,{animate:false})}
     catch(x){console.warn(x)}
-    syncMute=false;dirty=false;
+    syncMute=false;cleanDirty();
     projSt(()=>B('تم تحديث «'+curName+'» من جهاز آخر ','Updated "'+curName+'" from another device ')+new Date().toLocaleTimeString());
   }
   async function dropLocal(pid){
@@ -4308,9 +4338,10 @@ $('syncBtn').onclick=()=>SYNC.open();
     let want=null;try{want=localStorage.getItem('gotoxy_cur')}catch(_){}
     const p=list.find(x=>x.id===want)||list[0];
     if(p){curId=p.id;curName=p.name;$('projName').value=curName;
-      try{applyProject(p.data,true);dirty=false;try{const sv=JSON.parse(localStorage.getItem('gotoxy_view')||'null');if(sv&&sv.id===curId&&Array.isArray(sv.c)&&isFinite(sv.z))map.setView(sv.c,sv.z)}catch(_){}projSt(()=>B('تم استرجاع «'+curName+'» تلقائيًا ('+new Date(p.updated).toLocaleString()+')','Restored "'+curName+'" automatically ('+new Date(p.updated).toLocaleString()+')'))}catch(x){projSt(()=>B('تعذّر استرجاع المشروع المحفوظ','Could not restore the saved project'))}
+      try{applyProject(p.data,true);cleanDirty();try{const sv=JSON.parse(localStorage.getItem('gotoxy_view')||'null');if(sv&&sv.id===curId&&Array.isArray(sv.c)&&isFinite(sv.z))map.setView(sv.c,sv.z)}catch(_){}projSt(()=>B('تم استرجاع «'+curName+'» تلقائيًا ('+new Date(p.updated).toLocaleString()+')','Restored "'+curName+'" automatically ('+new Date(p.updated).toLocaleString()+')'))}catch(x){projSt(()=>B('تعذّر استرجاع المشروع المحفوظ','Could not restore the saved project'))}
     }else{curId=newPid();curName=B('مشروع 1','Project 1');$('projName').value=curName;projSt(()=>B('لا توجد مشاريع محفوظة بعد. كل ما تضيفه سيُحفظ تلقائيًا.','No saved projects yet. Everything you add is saved automatically.'));dirty=true}
     pready=true;projListRefresh();try{SYNC.start()}catch(_){}
+    try{const u=prevUnsaved,q=u&&u.id&&list.find(x=>x.id===u.id);if(q&&q.updated<u.t)setTimeout(unsavedBox,1200)}catch(_){}
     try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(a=>a||navigator.storage.persist()).then(g=>{if(g===false){storeWarn=()=>B('تنبيه: المتصفح لم يضمن بقاء البيانات على هذا الجهاز (قد يمسحها النظام إن لم تفتح التطبيق مدة). فعّل المزامنة أو صدّر المشروع كملف احتياطيًا.','Notice: the browser did not guarantee to keep data on this device (the system may clear it if the app is unused for a while). Turn on sync or export the project to a file as a backup.');projSt(()=>storeWarn())}}).catch(()=>{})}}catch(_){}
   }catch(e){projSt(()=>B('الحفظ التلقائي غير متاح في هذا المتصفح (قد تكون نافذة خاصة). استخدم تصدير المشروع كملف.','Auto-save is not available in this browser (maybe a private window). Use Export project to a file.'))}
 })();
