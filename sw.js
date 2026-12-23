@@ -37,17 +37,25 @@ async function trim(c) {
   const ks = await c.keys();
   if (ks.length > MAXT) for (const k of ks.slice(0, ks.length - MAXT + 500)) await c.delete(k);
 }
+/* v2.24: كل بلاطة محفوظة تُجدَّد من الإنترنت إذا مرّ عليها أكثر من 7 أيام (حتى تصل تحديثات صور Esri/OSM)، وبدون إنترنت تبقى القديمة تعمل. بلاطات Google لا تُخزَّن أصلًا فهي دائمًا الأحدث. */
+const FRESH = 7 * 24 * 3600 * 1000;
+async function stamp(r) {
+  const h = new Headers(r.headers); h.set('x-sw-t', String(Date.now()));
+  return new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: h });
+}
 async function tile(req) {
   const c = await caches.open(T), hit = await c.match(req.url);
-  if (hit) return hit;
+  const age = hit ? Date.now() - (+hit.headers.get('x-sw-t') || 0) : Infinity;
+  if (hit && age < FRESH) return hit;
   const u = new URL(req.url);
   if (CORSOK.test(u.host)) {
     try {
       const r = await fetch(req.url, { mode: 'cors' });
-      if (r.ok) { c.put(req.url, r.clone()); if (Math.random() < 0.02) trim(c); }
-      return r;
+      if (r.ok) { stamp(r.clone()).then(x => c.put(req.url, x)).catch(() => {}); if (Math.random() < 0.02) trim(c); return r; }
+      if (!hit) return r;
     } catch (_) {}
-  }
+    if (hit) return hit;
+  } else if (hit) return hit;
   return fetch(req);
 }
 async function lib(req) {
