@@ -146,6 +146,9 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 #mapwrap{flex:1;position:relative;display:flex;min-width:0}
 #map{flex:1;direction:ltr;background:#cfd8dc}
 /* v2.23: صندوق تنبيه واضح (يُنشأ عند الحاجة) */
+.drop-ov{position:fixed;inset:0;z-index:3700;display:flex;align-items:center;justify-content:center;pointer-events:none;background:color-mix(in srgb,var(--acc) 22%,rgba(8,20,26,.55));box-shadow:inset 0 0 0 4px var(--acc)}
+.drop-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 34px;border:3px dashed var(--acc);border-radius:14px;background:var(--panel);color:var(--ink);font-family:var(--font);text-align:center;max-width:min(460px,88vw)}
+.drop-card svg{width:46px;height:46px;color:var(--acc)}.drop-card b{font-size:19px;line-height:1.5;font-weight:700}.drop-card small{font-size:13px;color:var(--mute)}
 .uns-ov{position:fixed;inset:0;z-index:3600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,20,26,.45);animation:unsfade .18s ease-out}
 @keyframes unsfade{from{opacity:0}to{opacity:1}}
 .uns-card{width:min(440px,100%);box-sizing:border-box;padding:20px 22px 18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--c-help,#e8a317);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-family:var(--font);text-align:start}
@@ -1130,7 +1133,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.24 · 2026-12-23</span>
+ <span class="appver" title="Build">v2.25 · 2026-12-28</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -2756,15 +2759,35 @@ async function importFiles(all){
   else throw Error(B('صيغة غير مدعومة: .'+ext+' — المدعوم: xlsx, xls, csv, kml, kmz, geojson, json, zip (شيب), gpkg, أو shp+dbf+prj معًا','Unsupported format: .'+ext+' — supported: xlsx, xls, csv, kml, kmz, geojson, json, zip (shapefile), gpkg, or shp+dbf+prj together'));
   if(skipped.length)$('ptinfo').innerHTML+='<br><small>'+B('تم تجاهل ملفات macOS الوصفية: ','Ignored macOS metadata files: ')+esc(skipped.join(', '))+'</small>';
 }
-$('file').onchange=async e=>{
-  const fs=[...e.target.files];if(!fs.length)return;
-  e.target.value='';
+async function fileImport(fs){
+  if(!fs.length)return;
   try{
     $('ptinfo').textContent=T('جارٍ قراءة الملف…');
     await importFiles(fs);
     $('layName').value='';
   }catch(x){$('ptinfo').textContent=T('تعذّر قراءة الملف')+(x&&x.message?' ('+x.message+')':'')}
-};
+}
+$('file').onchange=async e=>{const fs=[...e.target.files];e.target.value='';await fileImport(fs)};
+/* v2.25: اسحب الملفات وأفلتها على التطبيق لإضافتها كطبقات (دائمًا بوضع الإضافة كي لا يُستبدل ما هو موجود) */
+(function(){
+  let depth=0,ov=null;
+  const hasFiles=e=>!!(e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files'));
+  const own=e=>!!(e.target&&e.target.closest&&e.target.closest('input[type=file]'));
+  const show=()=>{if(ov)return;ov=document.createElement('div');ov.className='drop-ov';
+    ov.innerHTML='<div class="drop-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b></b><small dir="ltr">KML · KMZ · Excel · CSV · GeoJSON · Shapefile (ZIP) · GPKG</small></div>';
+    ov.querySelector('b').textContent=B('أفلت الملفات هنا لإضافتها كطبقات','Drop files here to add them as layers');document.body.appendChild(ov)};
+  const hide=()=>{depth=0;if(ov){ov.remove();ov=null}};
+  window.addEventListener('dragenter',e=>{if(!hasFiles(e)||own(e))return;e.preventDefault();depth++;show()});
+  window.addEventListener('dragover',e=>{if(!hasFiles(e)||own(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy'});
+  window.addEventListener('dragleave',e=>{if(!hasFiles(e)||own(e))return;if(--depth<=0)hide()});
+  window.addEventListener('drop',async e=>{
+    if(!hasFiles(e)||own(e))return;e.preventDefault();hide();
+    const fs=[...e.dataTransfer.files];if(!fs.length)return;
+    impToastAt=Date.now();const ia=$('impAdd'),prev=ia.checked;ia.checked=true;
+    try{await fileImport(fs)}finally{ia.checked=prev}
+  });
+  window.addEventListener('blur',hide);
+})();
 $('clrpts').onclick=()=>{layers=[];activeL=null;layRender();qcL.clearLayers();$('qc').innerHTML='';ptsPlain.clearLayers();if(ptsCluster)ptsCluster.clearLayers();impL.clearLayers();impGeo=[];pathL.clearLayers();rows=[];shown=[];$('cfg').hidden=true;$('tbl').innerHTML='';$('ptinfo').textContent='';$('file').value='';updLabels()};
 /* ---------- فحص الجودة ---------- */
 const qcL=L.layerGroup().addTo(map);
