@@ -70,8 +70,42 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .qs-t{font:600 14px var(--mono);direction:ltr;text-align:start}.qs-s{font-size:12px;color:var(--mute)}
 .qs-dup{margin-inline-start:8px;font:500 11px var(--font);padding:1px 7px;border-radius:9px;background:color-mix(in srgb,var(--c-help,#e8a317) 24%,transparent);color:var(--ink)}
 .qs-more{padding:7px 12px;font-size:12px;color:var(--mute);background:var(--surface);border-top:1px solid var(--line)}
+/* دبوس الـTag الذي بُحث عنه */
+.srch-pin{cursor:pointer}
+.srch-pin svg{display:block;width:34px;height:44px;overflow:visible;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));}
+.srch-pin.new svg{animation:srchd .32s cubic-bezier(.2,.9,.3,1.25)}
+.srch-pin path{fill:#d92d20;stroke:#fff;stroke-width:2.5}.srch-pin circle{fill:#fff}
+@keyframes srchd{from{transform:translateY(-26px);opacity:0}to{transform:none;opacity:1}}
+.srch-chip{position:absolute;top:54px;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;background:#d92d20;color:#fff;border:1.5px solid #fff;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.srch-chip b{font:700 13px/1 var(--mono);padding:0 2px 0 9px}
+.srch-chip i{font-style:normal;font-weight:500;opacity:.92}
+.srch-chip button{all:unset;box-sizing:border-box;width:28px;height:26px;text-align:center;font:600 17px/25px var(--font);color:#fff;cursor:pointer}
+@media(pointer:coarse){.srch-chip button{width:38px;height:34px;line-height:33px}}
+.qs-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;font-size:12px;color:var(--mute);background:var(--surface);border-bottom:1px solid var(--line)}
+.qs-hd button{all:unset;cursor:pointer;color:var(--hot);font-weight:600;padding:5px 4px}
+.qs-scr{max-height:300px;overflow:auto}.qs-sv{position:relative;padding-inline-end:52px}
+.qs-del{all:unset;position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;text-align:center;font-size:19px;line-height:38px;color:var(--mute);cursor:pointer;border-radius:6px}.qs-del:hover{color:var(--ink)}
+.srch-chip button:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:6px}
+/* نافذة تخطيط الخريطة */
+.ly-ov{position:fixed;inset:0;z-index:3500;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);font-family:var(--font);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.ly-hd{display:flex;align-items:center;gap:14px;height:46px;flex:none;padding:0 14px;background:var(--bar);color:var(--bar-ink)}.ly-hd b{font-size:15px}.ly-hint{font-size:12.5px;opacity:.85;margin-inline-end:auto}
+.ly-x{all:unset;box-sizing:border-box;width:34px;height:34px;text-align:center;font-size:20px;line-height:34px;cursor:pointer;border-radius:6px;flex:none}.ly-x:hover{background:rgba(127,150,160,.25)}.ly-x:focus-visible,.ly-gr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.ly-bd{flex:1;min-height:0;display:flex}.ly-pv{flex:1;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px;background:var(--bg);overflow:hidden}
+.ly-pv canvas{background:#fff;box-shadow:0 3px 16px rgba(0,0,0,.35);cursor:grab;touch-action:none}.ly-pv canvas.grab{cursor:grabbing}
+.ly-sd{width:372px;flex:none;display:flex;flex-direction:column;border-inline-start:1px solid var(--line);min-height:0}.ly-fm{flex:1;min-height:0;overflow:auto;padding:4px 16px 14px}
+.ly-fm fieldset{border:0;margin:0;padding:10px 0 12px;border-bottom:1px solid var(--line);min-width:0}.ly-fm fieldset:last-child{border-bottom:0}.ly-fm legend{float:inline-start;width:100%;padding:0;font-size:14px;font-weight:600;color:var(--ink)}.ly-fm legend+*{clear:both}
+.ly-fm label{margin:7px 0 0;font-size:12.5px}.ly-fm label>input:not([type=checkbox]),.ly-fm label>select,.ly-fm textarea{margin-top:3px;width:100%}.ly-fm input:not([type=checkbox]),.ly-fm textarea{text-align:start}.ly-fm textarea{font:inherit;font-size:13px;padding:6px 8px;resize:vertical;direction:inherit}
+.ly-2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.ly-2>*{min-width:0}.ly-rw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}.ly-rw button{flex:none;width:auto}
+.ly-fm .ly-ck{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:13px;margin:0;min-height:30px}.ly-cks{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:6px}
+.ly-leg{margin-top:9px;display:flex;flex-direction:column;gap:5px}.ly-li{display:grid;grid-template-columns:24px 18px 24px minmax(0,1fr);gap:7px;align-items:center;border-radius:5px;background:var(--panel)}.ly-li.drag{outline:2px solid var(--acc);opacity:.85}
+.ly-gr{all:unset;cursor:grab;text-align:center;color:var(--mute);line-height:32px;height:32px;touch-action:none;letter-spacing:-2px;border-radius:4px}
+.ly-sw{display:block;width:24px;height:14px;box-sizing:border-box}.ly-dot{width:12px;height:12px;border-radius:50%;background:var(--c);margin:auto}.ly-line{height:4px;background:var(--c)}.ly-box{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}.ly-pin{width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);margin:auto}
+.ly-bk{margin-top:8px;display:flex;flex-direction:column;gap:5px}.ly-br{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 34px;gap:6px;align-items:center}.ly-lg{max-height:44px;max-width:150px;background:#fff;padding:3px;border-radius:4px}
+.ly-ft{flex:none;padding:10px 16px 14px;border-top:1px solid var(--line)}.ly-st{font-size:12.5px;line-height:1.5;color:var(--mute);overflow-wrap:anywhere}.ly-st:not(:empty){margin-bottom:8px}.ly-st.err{color:var(--err)}.ly-ex{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ly-ex button{min-height:40px;font-weight:600;justify-content:center}
+@media(max-width:760px){.ly-bd{flex-direction:column}.ly-pv{flex:0 0 40%;padding:10px}.ly-sd{width:auto;flex:1;border-inline-start:0;border-top:1px solid var(--line)}.ly-li{grid-template-columns:32px 22px 24px minmax(0,1fr)}.ly-gr{height:44px;line-height:44px}.ly-ft{padding:8px 14px 10px}.ly-br{grid-template-columns:minmax(0,2fr) minmax(0,3fr) 40px}}
 .srch-pulse i{display:block;width:46px;height:46px;border-radius:50%;border:3px solid #e8a317;box-sizing:border-box;animation:srchp 1.1s ease-out 4}
 @keyframes srchp{from{transform:scale(.35);opacity:1}to{transform:scale(1.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.srch-pin.new svg{animation:none}}
 #qgo::placeholder{color:var(--bar-ink);opacity:.55;font-family:var(--font)}
 #qgo:focus{outline:2px solid var(--acc);background:rgba(255,255,255,.16)}
 .datum{margin-inline-start:auto;font:11.5px var(--mono);opacity:.75;white-space:nowrap;direction:ltr}
@@ -416,8 +450,8 @@ button.tb{position:relative}
 #camPanel.symdlg{width:420px}
 #shPick.symdlg{top:270px}
 #qcDlg #qc,#qcDlg #pathinfo{margin-top:6px}
-#mcard{position:absolute;z-index:1000;bottom:34px;left:50%;transform:translateX(-50%);max-width:min(560px,86%);min-width:220px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--c-meas);border-radius:6px;box-shadow:var(--shadow);padding:8px 12px 8px 36px}
-html[dir=rtl] #mcard{padding:8px 36px 8px 12px}
+#mcard{position:absolute;z-index:1000;bottom:34px;left:50%;transform:translateX(-50%);max-width:min(560px,86%);min-width:220px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--c-meas);border-radius:6px;box-shadow:var(--shadow);padding:8px 12px 8px 46px}
+html[dir=rtl] #mcard{padding:8px 46px 8px 12px}
 #mcard #mres{margin:0;padding:0;border:0;background:none}
 #mcardX{position:absolute;top:6px;inset-inline-start:6px;min-height:22px;padding:0 7px;font-size:11px}
 #lpanel .lbody{width:var(--lw,300px)!important}
@@ -938,9 +972,10 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
   <div class="cg"><div class="cr"><span data-mv="psave"></span></div><div class="cr"><label class="cl">استيراد مشروع من ملف <span data-mv="pload"></span></label></div><div class="cc">نسخة احتياطية</div></div>
  </div>
  <div class="ctxp" data-ctx="img" hidden>
+  <div class="cg cg-keep"><div class="cr"><button type="button" id="lyOpen" class="it"><svg class="ic"><use href="#i-map"/></svg><span class="bl">تخطيط الخريطة PDF / PNG</span></button></div><div class="cc">تصدير الخريطة</div></div>
   <div class="cg"><div class="cr"><label class="cl">عنوان الخريطة <span data-mv="mtitle"></span></label><label class="cl"><span data-mv="imgLeg"></span> وسيلة إيضاح على الصورة</label></div><div class="cr"><span data-mv="imgexp"></span><span data-mv="imgst"></span></div><div class="cc">صورة الخريطة PNG</div></div>
-  <div class="cg"><div class="cr"><label class="cl">عنوان الورقة <span data-mv="rpTitle"></span></label><label class="cl">الجهة / المشروع <span data-mv="rpSub"></span></label></div><div class="cr"><label class="cl">ملاحظات <span data-mv="rpNote"></span></label><label class="cl">الورقة <span data-mv="rpPaper"></span></label><label class="cl"><span data-mv="rpTbl"></span> جدول الملخص</label></div><div class="cc">ورقة الطباعة</div></div>
-  <div class="cg"><div class="cr"><span data-mv="rpPng"></span><span data-mv="rpPrint"></span></div><div class="cr"><span data-mv="rpXls"></span></div><div class="cr"><span data-mv="rpSt"></span></div><div class="cc">تقرير وطباعة</div></div>
+  <div class="cg"><div class="cr"><span data-mv="rpXls"></span></div><div class="cr"><span data-mv="rpSt"></span></div><div class="cc">تقرير</div></div>
+  <div hidden><span data-mv="rpTitle"></span><span data-mv="rpSub"></span><span data-mv="rpNote"></span><span data-mv="rpPaper"></span><span data-mv="rpTbl"></span><span data-mv="rpPng"></span><span data-mv="rpPrint"></span></div>
  </div>
  <div class="ctxp" data-ctx="ph" hidden>
   <div class="cg"><div class="cr"><span data-mv="wbload"></span><span data-mv="wbbox"></span></div><div class="cr"><span data-mv="wbst"></span></div><div class="cc">صور جوية تاريخية (Wayback)</div></div>
@@ -1141,7 +1176,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.26 · 2026-12-28</span>
+ <span class="appver" title="Build">v2.28 · 2026-12-28</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -1275,7 +1310,7 @@ const EN={
 "انتقال سريع إلى إحداثي": "Quick go to a coordinate",
 "انتقال سريع: 30.5081, 47.7835": "Quick go-to: 30.5081, 47.7835","انتقال سريع أو Tag: 30.5081, 47.7835": "Go to or Tag: 30.5081, 47.7835","انتقال سريع إلى إحداثي أو البحث برقم Tag": "Quick go to a coordinate or search by tag number",
 "انتقل": "Go",
-"انقر على نقطتين أو أكثر على الخريطة، أو أضف النقاط من الإحداثيات أعلاه.": "Click two or more points on the map, or add points from the coordinates above.",
+"تخطيط الخريطة PDF / PNG":"Map layout PDF / PNG","تصدير الخريطة":"Export map","تقرير":"Report","انقر على نقطتين أو أكثر على الخريطة، أو أضف النقاط من الإحداثيات أعلاه.": "Click two or more points on the map, or add points from the coordinates above.",
 "بحث / فلترة": "Search / filter",
 "بدون": "None",
 "بدون مسار": "No path",
@@ -1505,6 +1540,7 @@ function getPoint(){
 const dot=(ll,c)=>L.circleMarker(ll,{radius:8,color:'#fff',weight:2,fillColor:c,fillOpacity:1});
 /* ---------- سجل الإحداثيات ---------- */
 let visits=[],vi=-1,marker=null,vMarks=[];
+let qsPins=[];const qsPinL=L.layerGroup().addTo(map);map.createPane('pins').style.zIndex=660;
 let vAskOn=true,vAsk=-1;try{vAskOn=localStorage.getItem('gx_askname')!=='0'}catch(_){}
 const vEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const visL=L.layerGroup().addTo(map);
@@ -2206,7 +2242,7 @@ $('layList').addEventListener('change',e=>{
   if(e.target.classList.contains('lc')){l.color=e.target.value;layApply()}
   else if(e.target.classList.contains('ln')){
     const old=l.name,nn=layUnique(e.target.value,l);
-    if(nn!==old){rows.forEach(r=>{if(r.Layer===old)r.Layer=nn});impGeo.forEach(f=>{if(f.layer===old)f.layer=nn});l.name=nn;if(activeL===old)activeL=nn;chSig='';bfSig='';layApply()}
+    if(nn!==old){rows.forEach(r=>{if(r.Layer===old)r.Layer=nn});impGeo.forEach(f=>{if(f.layer===old)f.layer=nn});lyRenamed(old,nn);l.name=nn;if(activeL===old)activeL=nn;chSig='';bfSig='';layApply()}
     e.target.value=l.name;
   }
 });
@@ -3915,7 +3951,7 @@ function projSnapshot(){
   ['ctype','cfCrs','cvCustom','cx','cy','cz','clab','ccol','cpath','cfilt'].forEach(id=>cfg[id]=$(id).value);
   ['cchain','cclust'].forEach(id=>cfg[id]=$(id).checked);
   const c=map.getCenter();
-  return{v:1,rows,cfg,layers:layers.map(l=>({name:l.name,color:l.color,visible:l.visible,sym:l.sym,cfg:l.cfg,lab:l.lab||null,g:l.g||null})),groups:layGroups.map(g=>({id:g.id,name:g.name,open:g.open!==false})),activeL,buf:bufs,ch:{src:$('chSrc').value,start:$('chStart').value,step:$('chStep').value,rev:$('chRev').checked,marks:$('chMarks').checked,max:$('chMax').value},zone:$('zone').value,drawn,imp:impGeo,visits,view:{c:[c.lat,c.lng],z:map.getZoom()}};
+  return{v:1,rows,cfg,layers:layers.map(l=>({name:l.name,color:l.color,visible:l.visible,sym:l.sym,cfg:l.cfg,lab:l.lab||null,g:l.g||null})),groups:layGroups.map(g=>({id:g.id,name:g.name,open:g.open!==false})),activeL,buf:bufs,ch:{src:$('chSrc').value,start:$('chStart').value,step:$('chStep').value,rev:$('chRev').checked,marks:$('chMarks').checked,max:$('chMax').value},zone:$('zone').value,drawn,imp:impGeo,visits,pins:qsPins,lay:lyS,view:{c:[c.lat,c.lng],z:map.getZoom()}};
 }
 function applyProject(o,silent){
   if(!o||o.v!==1)throw Error(T('ملف مشروع غير صالح'));
@@ -3954,7 +3990,7 @@ function applyProject(o,silent){
   bufs=Array.isArray(o.buf)?o.buf:[];bfOut=[];bfHL.clearLayers();$('bfRes').textContent='';bfSig='';drawBufs();
   {const al=layerByName(activeL);if(al&&al.cfg)cfgToUI(al.cfg);layRender()}
   updLabels();
-  visits=(o.visits||[]).filter(v=>v&&isFinite(v.lat)&&isFinite(v.lon));vi=-1;vSave();vRender();
+  visits=(o.visits||[]).filter(v=>v&&isFinite(v.lat)&&isFinite(v.lon));vi=-1;vSave();vRender();qsPinSet(o.pins);lyLoad(o.lay);
   if(o.view)map.setView(o.view.c,o.view.z);
   if(!silent)$('ptinfo').textContent=T('تم فتح المشروع');
 }
@@ -4595,7 +4631,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.mapctl'))$('bmenu')
 bmRender();
 
 /* ---------- الدليل: سطر قصير تحت كل زر + شرح مفصّل لكل زر وقائمة في وضع الدليل ---------- */
-const GUIDE={"qgo": {"ar": ["", "الانتقال السريع", "اكتب أو الصق إحداثيًا ثم اضغط Enter للانتقال إليه فورًا.<br>• Lat, Long عشري: <span dir=\"ltr\">30.5081, 47.7835</span><br>• DMS: <span dir=\"ltr\">30°30'29\"N 47°47'00\"E</span><br>• UTM: الشرق ثم الشمال (مثل <span dir=\"ltr\">766000 3375000</span>)، والمنطقة تؤخذ من خانة «المنطقة» في تبويب الإحداثي.<br>يُحفظ كل إحداثي في السجل.<br><b>البحث برقم Tag:</b> اكتب بداية الـTag (مثل <span dir=\"ltr\">RDX-0</span>) فتظهر قائمة بالمطابقات من كل الطبقات مع اسم الطبقة والمسافة التراكمية. اختر واحدة بالفأرة أو بالأسهم وEnter لتقترب الخريطة منها وتظهر بياناتها. التطابق من بداية الـTag فقط ولا تهم الأحرف الكبيرة ولا الشرطة. أضف مقاس الأنبوب أو اسمه بعد مسافة (مثل <span dir=\"ltr\">RDX-005 12</span> أو <span dir=\"ltr\">RDX-005 LPG</span>) فيظهر الـTag نفسه على ذلك الأنبوب فقط. بدون ذلك يُبحث في كل الأنابيب. إذا لم تُفهم الصيغة تظهر رسالة خطأ."], "en": ["", "Quick go-to", "Type or paste a coordinate and press Enter to jump straight to it.<br>• Decimal Lat, Long: <span dir=\"ltr\">30.5081, 47.7835</span><br>• DMS: <span dir=\"ltr\">30°30'29\"N 47°47'00\"E</span><br>• UTM: Easting then Northing (e.g. <span dir=\"ltr\">766000 3375000</span>); the zone comes from the Zone box in the Coordinate tab.<br>Every coordinate is saved to the log.<br><b>Search by tag:</b> type the start of a tag (e.g. <span dir=\"ltr\">RDX-0</span>) and a list of matches from every layer appears, with the layer name and chainage. Pick one with the mouse, or the arrow keys and Enter, and the map zooms to it and shows its data. Matching is from the start of the tag only; capitals and dashes do not matter. Add the pipe size or name after a space (e.g. <span dir=\"ltr\">RDX-005 12</span> or <span dir=\"ltr\">RDX-005 LPG</span>) to get that exact tag on that pipeline only. Without it, every pipeline is searched. If the format is not understood an error message appears."]}, "langBtn": {"ar": ["", "تبديل اللغة", "يبدّل لغة الواجهة بين العربية والإنجليزية ويقلب الاتجاه (يمين-يسار أو يسار-يمين). يشمل الأزرار والقوائم والرسائل وهذا الدليل. يُحفظ اختيارك في المتصفح."], "en": ["", "Switch language", "Switches the interface between Arabic and English and flips the layout direction (right-to-left or left-to-right). It covers buttons, menus, messages and this guide. Your choice is remembered in the browser."]}, "tbGo": {"ar": ["إلى إحداثي", "الانتقال إلى إحداثي", "يفتح تبويب «الإحداثي» ويضع المؤشر في خانة الإدخال.<br>1) اختر الصيغة (Lat/Long أو UTM).<br>2) اكتب الإحداثي أو الصقه.<br>3) اضغط «انتقل» أو Enter: تقفز الخريطة إلى النقطة ويظهر دبوس مرقّم.<br>تُحفظ النقطة في السجل تلقائيًا."], "en": ["to coordinate", "Go to coordinate", "Opens the Coordinate tab and puts the cursor in the input box.<br>1) Pick the format (Lat/Long or UTM).<br>2) Type or paste the coordinate.<br>3) Press Go or Enter: the map jumps to the point and a numbered pin appears.<br>The point is saved to the log automatically."]}, "tbLoc": {"ar": ["GPS", "موقعي الحالي", "يحدد موقعك الحالي. يتابع القراءات ويعتمد الأدق، ويتوقف تلقائيًا عند ±5 م أو بعد 30 ثانية. تظهر دائرة الدقة حول موقعك.<br>• يحتاج إلى إذن الموقع في المتصفح.<br>• على حاسوب بلا GPS تكون الدقة عشرات الأمتار أو أكثر لأن الموقع يأتي من Wi-Fi والشبكة.<br>• اضغط الزر مرة ثانية أثناء التحديد لاعتماد أفضل قراءة الآن."], "en": ["GPS", "My current location", "Finds your current position. It keeps collecting readings, uses the most accurate one, and stops automatically at ±5 m or after 30 seconds. An accuracy circle is drawn around you.<br>• Needs the browser location permission.<br>• On a computer without GPS the accuracy is tens of metres or worse because the position comes from Wi-Fi and the network.<br>• Press the button again while it is working to accept the best reading now."]}, "tbCam": {"ar": ["من صورة", "قراءة إحداثي من صورة", "يقرأ إحداثيًا مكتوبًا في صورة (OCR).<br>1) اختر صورة أو التقطها.<br>2) ارسم مربعًا حول الإحداثي المطلوب فقط.<br>3) اضغط «اقرأ المربع المحدد» وصحّح النص إن لزم.<br>4) اضغط «استخرج الإحداثي من النص».<br>تنبيه: يقرأ الأرقام اللاتينية (1 2 3) فقط. راجع الأرقام قبل الاعتماد عليها."], "en": ["from photo", "Read a coordinate from a photo", "Reads a coordinate written in a photo (OCR).<br>1) Choose or take a photo.<br>2) Draw a box around only the coordinate you want.<br>3) Press Read selected box and correct the text if needed.<br>4) Press Extract coordinate from text.<br>Note: it reads Latin digits (1 2 3) only. Check the numbers before relying on them."]}, "tbLog": {"ar": ["نقاطك", "سجل الإحداثيات", "يفتح سجل الإحداثيات: كل نقطة انتقلت إليها تُحفظ تلقائيًا في متصفحك. تنتقل بينها بزري السابق والتالي أو بالنقر على الصف، وتصدّرها CSV أو KML أو تفتحها كجدول. يبقى السجل بعد إغلاق الصفحة."], "en": ["your points", "Coordinate log", "Opens the coordinate log: every point you jump to is saved automatically in your browser. Move through them with Previous and Next or by clicking a row, export them as CSV or KML, or open them as a table. The log stays after you close the page."]}, "tlPan": {"ar": ["تنقّل", "تحريك الخريطة", "الوضع العادي: اسحب الخريطة، قرّب وبعّد، وانقر على النقاط لفتح تفاصيلها. زر Esc يعيدك إليه من أي أداة.<br>يضيء الزر عندما لا تكون أي أداة قياس مفعّلة."], "en": ["navigate", "Pan the map", "Normal mode: drag the map, zoom, and click points to open their details. Esc returns you here from any tool.<br>The button is highlighted when no measuring tool is active."]}, "tlLine": {"ar": ["بين نقاط", "قياس مسافة", "انقر نقطتين أو أكثر على الخريطة. يظهر طول كل مقطع والاتجاه والإجمالي في تبويب «القياس». يمكنك النقر على دبوس ليُقاس من مركزه تمامًا (لا تُفتح نافذته أثناء القياس). لإنهاء القياس اضغط «تحريك» أو Esc."], "en": ["between points", "Measure distance", "Click two or more points on the map. The length of each segment, the bearing and the total appear in the Measure tab. You can click a pin to measure from its exact centre (its popup does not open while measuring). To finish press Pan or Esc."]}, "tlPoly": {"ar": ["ومحيط", "قياس مساحة", "انقر ثلاث نقاط أو أكثر. تظهر المساحة بالمتر المربع والهكتار والدونم مع المحيط. المساحة تُحسب على إسقاط UTM فهي دقيقة لمنطقتك."], "en": ["and perimeter", "Measure area", "Click three or more points. The area is shown in square metres, hectares and dunums, together with the perimeter. The area is computed on a UTM projection so it is accurate for your region."]}, "tlP2L": {"ar": ["أقرب مسافة", "نقطة إلى المسار", "يحسب أقصر مسافة بين نقطة تنقر عليها ومسار مرسوم من ملف Excel. ارسم المسار أولًا من تبويب «البيانات» (اختر «كل النقاط بترتيب الصفوف» ثم «ارسم»). تظهر المسافة والمسافة التراكمية على المسار للنقطة الأقرب."], "en": ["nearest", "Point to path", "Calculates the shortest distance between a point you click and a path drawn from an Excel file. Draw the path first from the Data tab (choose All points in row order, then Draw). The distance and the chainage along the path of the nearest point are shown."]}, "tbSaveDraw": {"ar": ["للتصدير", "حفظ الرسم", "يثبّت الخط أو المضلع الحالي كرسم محفوظ: يبقى على الخريطة ويدخل في تصدير KML للرسومات ويُحفظ مع المشروع."], "en": ["to export", "Save drawing", "Keeps the current line or polygon as a saved drawing: it stays on the map, is included in the drawings KML export and is saved with the project."]}, "tbClearDraw": {"ar": ["القياس", "مسح القياس", "يمسح القياس الجاري فقط. الرسومات المحفوظة لا تتأثر، وتُمسح من تبويب «القياس» بزر «مسح المحفوظ»."], "en": ["measure", "Clear measurement", "Clears only the measurement in progress. Saved drawings are not affected; delete them with Clear saved in the Measure tab."]}, "tbWb": {"ar": ["صور قديمة", "صور جوية تاريخية", "صور جوية تاريخية من Esri Wayback. يفتح تبويب «الصور والمشروع» ويحمّل قائمة الإصدارات. اختر إصدارًا لعرضه وغيّر الشفافية لمقارنته بالصورة الحالية. التاريخ المعروض هو تاريخ نشر الإصدار وليس تاريخ التقاط الصورة. يضيء الزر عندما تكون صورة تاريخية معروضة."], "en": ["past imagery", "Historical imagery", "Historical aerial imagery from Esri Wayback. Opens the Imagery and project tab and loads the list of releases. Pick a release to show it and change the opacity to compare it with current imagery. The date shown is the release date, not the capture date. The button is highlighted while a historical layer is shown."]}, "tbExt": {"ar": ["كل النقاط", "المدى الكامل", "يكبّر الخريطة لتشمل كل النقاط المستوردة والسجل والرسومات المحفوظة."], "en": ["all points", "Zoom to all", "Zooms the map to include all imported points, the log and the saved drawings."]}, "tbImp": {"ar": ["ملف نقاط", "استيراد ملف", "يستورد نقاطًا من ملف: Excel (xlsx/xls) أو CSV أو KML أو KMZ أو GeoJSON أو GeoPackage (gpkg) أو Shapefile (ملف ZIP، أو حدّد .shp و .dbf و .prj معًا). بعد الاستيراد اختر عمودي الإحداثي ونوعه (Lat/Long أو UTM) ثم «ارسم». يمكنك استخدام أي عمود كملصق أو للتلوين، وتجميع النقاط وفلترتها."], "en": ["points file", "Import file", "Imports points from a file: Excel (xlsx/xls), CSV, KML, KMZ, GeoJSON or Shapefile (ZIP). After importing, choose the coordinate columns and their type (Lat/Long or UTM) then press Draw. Any column can be used as a label or for colouring, and points can be clustered and filtered."]}, "tbQc": {"ar": ["تدقيق", "فحص الجودة", "يفحص جودة النقاط المستوردة: الصفوف غير الصالحة والنقاط المكررة والنقاط الشاذة البعيدة والقفزات غير الطبيعية بين نقطتين متتاليتين، مع روابط للصفوف المعنية. يحتاج إلى ملف مستورد."], "en": ["check", "Quality check", "Checks the quality of the imported points: invalid rows, duplicate points, distant outliers and unusual jumps between consecutive points, with links to the rows concerned. Needs an imported file."]}, "tbExp": {"ar": ["النقاط", "تصدير النقاط", "يصدّر النقاط المستوردة إلى Excel أو CSV أو KML أو GeoJSON مع إحداثياتها بصيغتي Lat/Long وUTM. اختر الصيغة من تبويب «البيانات» قبل الضغط."], "en": ["points", "Export points", "Exports the imported points to Excel, CSV, KML or GeoJSON with their coordinates in both Lat/Long and UTM. Choose the format in the Data tab before pressing."]}, "tbPsave": {"ar": ["المشروع", "حفظ المشروع", "يحفظ كل شيء في ملف JSON: النقاط المستوردة وإعداداتها والرسومات والسجل وموضع الخريطة، لتفتحه لاحقًا بزر «فتح»."], "en": ["project", "Save project", "Saves everything into a JSON file: imported points and their settings, drawings, the log and the map view, so you can reopen it later with Open."]}, "tbPopen": {"ar": ["مشروع", "فتح مشروع", "يفتح ملف مشروع حفظته سابقًا ويعيد النقاط والرسومات والسجل وموضع الخريطة."], "en": ["project", "Open project", "Opens a project file you saved earlier and restores the points, drawings, log and map view."]}, "tbImg": {"ar": ["للتقارير", "صورة الخريطة", "ينشئ صورة PNG للخريطة المعروضة مع سهم الشمال ومقياس الرسم وعنوان اختياري (من تبويب «الصور والمشروع»). مناسبة للتقارير. قد تمنع بعض المتصفحات التقاط صور الخرائط."], "en": ["for reports", "Map image", "Creates a PNG of the map in view with a north arrow, scale bar and an optional title (set in the Imagery and project tab). Suitable for reports. Some browsers may block capturing map images."]}, "tbPanel": {"ar": ["إخفاء/إظهار", "اللوحة الجانبية", "يخفي اللوحة الجانبية أو يظهرها لتوسيع الخريطة. يضيء الزر عندما تكون اللوحة ظاهرة."], "en": ["show/hide", "Side panel", "Hides or shows the side panel to give the map more room. The button is highlighted while the panel is visible."]}, "tbHelp": {"ar": ["شرح الأزرار", "الدليل", ""], "en": ["guide", "Guide", ""]}, "zoomIn": {"ar": ["", "تكبير", "يقرّب الخريطة مستوى واحدًا. يمكنك أيضًا استخدام عجلة الفأرة أو التقريب بإصبعين. أقصى تفصيل للصور الجوية حوالي المستوى 19–20."], "en": ["", "Zoom in", "Zooms in one level. You can also use the mouse wheel or pinch with two fingers. The most detailed aerial imagery is around zoom level 19–20."]}, "zoomOut": {"ar": ["", "تصغير", "يبعّد الخريطة مستوى واحدًا."], "en": ["", "Zoom out", "Zooms out one level."]}, "loc": {"ar": ["", "موقعي الحالي (على الخريطة)", "نفس زر «موقعي» في الشريط العلوي: يحدد موقعك الحالي بدقة متحسنة ويرسم دائرة الدقة."], "en": ["", "My location (on the map)", "The same as the My location button in the ribbon: finds your position with improving accuracy and draws the accuracy circle."]}, "bmBtn": {"ar": ["", "قائمة الخرائط", "يفتح قائمة خرائط الأساس: صورة Esri، صورة Google، Google هجين، OpenStreetMap، شوارع Esri، طبوغرافية Esri. تحت كل خيار سطر شرح قصير، وزر «تفاصيل» يعرض شرحًا أوسع. في وضع الدليل اضغط أي خيار لقراءة تفاصيله."], "en": ["", "Maps menu", "Opens the basemap list: Esri imagery, Google imagery, Google hybrid, OpenStreetMap, Esri streets, Esri topographic. Each option has a short description and a Details button for more. In guide mode click any option to read its details."]}, "namesBtn": {"ar": ["", "أسماء الأماكن", "يضيف أسماء الأماكن فوق الصور الجوية (Esri وGoogle). يكون الزر معتمًا مع الخرائط التي تحتوي الأسماء أصلًا ويضيء عند التشغيل."], "en": ["", "Place names", "Adds place names over the aerial imagery (Esri and Google). The button is dimmed on maps that already contain names and is highlighted when on."]}, "tab_go": {"ar": ["", "تبويب الإحداثي", "إدخال الإحداثي والانتقال إليه، وسجل النقاط، وقراءة الإحداثي من صورة."], "en": ["", "Coordinate tab", "Enter a coordinate and jump to it, the points log, and reading a coordinate from a photo."]}, "tab_measure": {"ar": ["", "تبويب القياس", "أدوات المسافة والمساحة والنقطة إلى المسار، والرسومات المحفوظة وتصديرها، ونتائج القياس."], "en": ["", "Measure tab", "Distance, area and point-to-path tools, saved drawings and their export, and the measurement results."]}, "tab_data": {"ar": ["", "تبويب البيانات", "استيراد الملفات (Excel وغيره)، اختيار الأعمدة، الملصقات والتلوين والمسار والتجميع، فحص الجودة، التصدير، وجدول النقاط."], "en": ["", "Data tab", "Import files (Excel and others), choose columns, labels, colouring, path and clustering, quality check, export, and the points table."]}, "tab_img": {"ar": ["", "تبويب الصور والمشروع", "الصور الجوية التاريخية (Wayback)، حفظ المشروع وفتحه، وتصدير صورة الخريطة."], "en": ["", "Imagery and project tab", "Historical imagery (Wayback), saving and opening projects, and exporting the map image."]}, "mode": {"ar": ["", "صيغة الإحداثي", "اختر طريقة الإدخال: Lat/Long (عشري أو درجات ودقائق وثوانٍ) أو UTM (منطقة وشرق وشمال)."], "en": ["", "Coordinate format", "Choose how you enter coordinates: Lat/Long (decimal or degrees-minutes-seconds) or UTM (zone, easting, northing)."]}, "ll": {"ar": ["", "خانة Lat, Long", "اكتب الإحداثي: <span dir=\"ltr\">30.5081, 47.7835</span> أو بالدرجات <span dir=\"ltr\">30°30'29\"N 47°47'00\"E</span>. الأول خط العرض ثم خط الطول. يمكنك لصق عدة أسطر دفعة واحدة فتُضاف كلها إلى السجل. تقبل الخانة أيضًا إحداثي UTM إذا كتبت رقمين كبيرين."], "en": ["", "Lat, Long box", "Enter the coordinate: <span dir=\"ltr\">30.5081, 47.7835</span> or in degrees <span dir=\"ltr\">30°30'29\"N 47°47'00\"E</span>. Latitude comes first, then longitude. You can paste several lines at once and all are added to the log. The box also accepts a UTM coordinate if you type two large numbers."]}, "zone": {"ar": ["", "المنطقة (Zone)", "منطقة UTM. العراق غالبًا في 38 (37 غربًا و39 شرقًا). اختيار منطقة خاطئة يزيح الموقع مئات الكيلومترات."], "en": ["", "Zone", "The UTM zone. Iraq is mostly in 38 (37 in the west, 39 in the east). A wrong zone shifts the location by hundreds of kilometres."]}, "e": {"ar": ["", "Easting (X)", "الإحداثي الشرقي بالمتر، من 6 أرقام عادةً (مثل 766000). يمكنك لصق الإحداثيين معًا في هذه الخانة."], "en": ["", "Easting (X)", "The easting in metres, usually 6 digits (e.g. 766000). You can paste both values together into this box."]}, "n": {"ar": ["", "Northing (Y)", "الإحداثي الشمالي بالمتر، من 7 أرقام (مثل 3375000). إذا عكست الشرق والشمال يصحح التطبيق ذلك تلقائيًا."], "en": ["", "Northing (Y)", "The northing in metres, 7 digits (e.g. 3375000). If you swap easting and northing the app corrects it automatically."]}, "go": {"ar": ["", "انتقل", "ينتقل إلى الإحداثي المُدخل، ويضع دبوسًا مرقّمًا، ويحفظه في السجل، ويعرض إحداثياته بكل الصيغ (عشري وDMS وUTM) في نافذة الدبوس."], "en": ["", "Go", "Jumps to the entered coordinate, drops a numbered pin, saves it in the log and shows its coordinates in every format (decimal, DMS, UTM) in the pin popup."]}, "addm": {"ar": ["", "أضف للقياس", "يضيف الإحداثي المُدخل كنقطة قياس دون الحاجة إلى النقر على الخريطة."], "en": ["", "Add to measurement", "Adds the entered coordinate as a measurement point without clicking on the map."]}, "camb": {"ar": ["", "زر الكاميرا", "يختار صورة لقراءة الإحداثي منها (OCR)، مثل زر «كاميرا» في الشريط. ارسم مربعًا حول الإحداثي المطلوب."], "en": ["", "Camera button", "Chooses a photo to read the coordinate from (OCR), like the Camera button in the ribbon. Draw a box around the coordinate you want."]}, "vprev": {"ar": ["", "السابق", "ينتقل إلى النقطة السابقة في سجل الإحداثيات ويكبّر عليها. مفيد عند فحص عدة نقاط متتالية."], "en": ["", "Previous", "Moves to the previous point in the coordinate log and zooms to it. Useful when checking several points in a row."]}, "vnext": {"ar": ["", "التالي", "ينتقل إلى النقطة التالية في سجل الإحداثيات ويكبّر عليها."], "en": ["", "Next", "Moves to the next point in the coordinate log and zooms to it."]}, "vlist": {"ar": ["", "قائمة السجل", "اضغط على صف للانتقال إلى نقطته، وعلى ✕ لحذفها من السجل."], "en": ["", "Log list", "Click a row to jump to its point and ✕ to remove it from the log."]}, "vcsv": {"ar": ["", "تصدير السجل CSV", "ينزّل السجل ملف CSV بالإحداثيات بصيغتي Lat/Long وUTM."], "en": ["", "Export log as CSV", "Downloads the log as a CSV file with coordinates in both Lat/Long and UTM."]}, "vkml": {"ar": ["", "تصدير السجل KML", "ينزّل السجل ملف KML يُفتح في Google Earth مع نقطة لكل إحداثي."], "en": ["", "Export log as KML", "Downloads the log as a KML file that opens in Google Earth with one placemark per coordinate."]}, "vtbl": {"ar": ["", "فتح السجل كجدول", "يفتح السجل كجدول في تبويب «البيانات» لتستخدم أدوات الملصقات والتلوين وفحص الجودة والتصدير عليه."], "en": ["", "Open log as table", "Opens the log as a table in the Data tab so you can use labels, colouring, quality check and export on it."]}, "vclr": {"ar": ["", "مسح السجل", "يمسح السجل بالكامل. اضغط مرتين للتأكيد حتى لا تحذفه بالخطأ."], "en": ["", "Clear log", "Clears the whole log. Press twice to confirm so you do not delete it by accident."]}, "ocrsel": {"ar": ["", "اقرأ المربع المحدد", "يقرأ ما داخل المربع الذي رسمته فقط، وهو الأدق. إن لم تنجح القراءة جرّب مربعًا أكبر قليلًا أو أصغر."], "en": ["", "Read selected box", "Reads only what is inside the box you drew, which is the most accurate. If it fails try a slightly larger or smaller box."]}, "ocrall": {"ar": ["", "اقرأ الصورة كاملة", "يقرأ الصورة كلها. قد يخلط الأرقام إذا كانت فيها نصوص كثيرة، فالمربع المحدد أفضل."], "en": ["", "Read whole image", "Reads the whole image. It may mix up numbers when there is a lot of text, so the selected box works better."]}, "ocrtxt": {"ar": ["", "النص المقروء", "النص كما قرأه البرنامج. صحّحه يدويًا إذا كان ناقصًا أو فيه خطأ ثم اضغط «استخرج الإحداثي من النص»."], "en": ["", "Recognised text", "The text as the program read it. Correct it by hand if something is missing or wrong, then press Extract coordinate from text."]}, "ocrgo": {"ar": ["", "استخرج الإحداثي من النص", "يستخرج الإحداثي من النص (UTM أو Lat/Long) ويملأ الخانات وينتقل إليه ويحفظه في السجل."], "en": ["", "Extract coordinate from text", "Extracts the coordinate from the text (UTM or Lat/Long), fills the boxes, jumps to it and saves it in the log."]}, "camclose": {"ar": ["", "إغلاق لوحة الصورة", "يغلق لوحة قراءة الصورة ويفرّغ الصورة من الذاكرة."], "en": ["", "Close photo panel", "Closes the photo-reading panel and releases the image."]}, "mmode": {"ar": ["", "نوع أداة القياس", "مسافة (خط)، مساحة (مضلع)، أو نقطة إلى المسار. يمكنك أيضًا اختيارها من الشريط العلوي."], "en": ["", "Measuring tool", "Distance (line), area (polygon) or point to path. You can also pick it from the ribbon."]}, "mtoggle": {"ar": ["", "بدء القياس بالنقر", "يشغّل القياس بالنقر على الخريطة أو يوقفه. يضيء الزر باللون البرتقالي عندما يكون القياس فعالًا."], "en": ["", "Start measuring by clicking", "Turns click-to-measure on or off. The button turns orange while measuring is active."]}, "mclear": {"ar": ["", "مسح", "يمسح القياس الجاري ويبدأ من جديد."], "en": ["", "Clear", "Clears the current measurement so you can start again."]}, "msave": {"ar": ["", "احفظ الرسم للتصدير", "يثبّت الخط أو المضلع الحالي كرسم محفوظ (برتقالي) يبقى على الخريطة ويُصدَّر ويُحفظ مع المشروع."], "en": ["", "Save drawing for export", "Keeps the current line or polygon as a saved (orange) drawing that stays on the map, can be exported and is saved with the project."]}, "mclrsaved": {"ar": ["", "مسح المحفوظ", "يحذف كل الرسومات المحفوظة من الخريطة ومن التصدير."], "en": ["", "Clear saved", "Deletes all saved drawings from the map and from the export."]}, "mexp": {"ar": ["", "تصدير الرسومات KML", "يصدّر الرسومات المحفوظة (خطوط ومضلعات) إلى ملف KML يفتح في Google Earth. هذا غير تصدير النقاط المستوردة الذي تجده في تبويب «البيانات»."], "en": ["", "Export drawings KML", "Exports the saved drawings (lines and polygons) to a KML file that opens in Google Earth. This is separate from exporting imported points, which is in the Data tab."]}, "file": {"ar": ["", "ملف النقاط", "اختر ملف Excel أو CSV أو KML أو KMZ أو GeoJSON أو Shapefile مضغوطًا (ZIP). بعد القراءة تظهر خيارات الأعمدة والعرض."], "en": ["", "Points file", "Choose an Excel, CSV, KML, KMZ, GeoJSON or zipped Shapefile. After reading, the column and display options appear."]}, "tpl": {"ar": ["", "تحميل قالب Excel", "ينزّل ملف Excel جاهزًا فيه الأعمدة المعتمدة (Name, Latitude, Longitude, Zone, Easting, Northing) وصفّان مثاليان، لتملأه بنقاطك."], "en": ["", "Download Excel template", "Downloads a ready Excel file with the supported columns (Name, Latitude, Longitude, Zone, Easting, Northing) and two example rows for you to fill with your points."]}, "clrpts": {"ar": ["", "مسح النقاط", "يمسح النقاط المستوردة والجدول والمسار وفحص الجودة من الخريطة. لا يمسح السجل ولا الرسومات المحفوظة."], "en": ["", "Clear points", "Removes the imported points, the table, the path and the quality check from the map. It does not clear the log or the saved drawings."]}, "ctype": {"ar": ["", "نوع الإحداثي في الملف", "اختر ما إذا كان الملف يحتوي Lat/Long أو UTM. يحاول التطبيق اكتشافه من أسماء الأعمدة."], "en": ["", "Coordinate type in the file", "Choose whether the file holds Lat/Long or UTM. The app tries to detect it from the column names."]}, "cx": {"ar": ["", "عمود الإحداثي الأول", "Latitude (أو Easting مع UTM). اختر العمود الذي يحتوي القيمة الأولى."], "en": ["", "First coordinate column", "Latitude (or Easting for UTM). Pick the column that holds the first value."]}, "cy": {"ar": ["", "عمود الإحداثي الثاني", "Longitude (أو Northing مع UTM). اختر العمود الذي يحتوي القيمة الثانية."], "en": ["", "Second coordinate column", "Longitude (or Northing for UTM). Pick the column that holds the second value."]}, "cz": {"ar": ["", "عمود المنطقة (Zone)", "لإحداثيات UTM: عمود فيه رقم المنطقة لكل صف. إذا اخترت «منطقة اللوحة» تُستخدم المنطقة المحددة في تبويب «الإحداثي»."], "en": ["", "Zone column", "For UTM coordinates: a column holding the zone number of each row. If you choose Panel zone, the zone selected in the Coordinate tab is used."]}, "clab": {"ar": ["", "عمود الملصق (Label)", "القيمة التي تُعرض كنص فوق كل نقطة على الخريطة (مثل Tag أو رقم النقطة). فعّل «إظهار الملصقات» لرؤيتها عند التكبير."], "en": ["", "Label column", "The value shown as text over each point on the map (such as a tag or point number). Turn on Show labels to see them when zoomed in."]}, "ccol": {"ar": ["", "تلوين حسب عمود", "يلوّن النقاط بحسب قيم عمود (مثل النوع). يظهر دليل الألوان تحت الأزرار."], "en": ["", "Colour by column", "Colours the points by the values of a column (such as the type). A colour legend appears under the buttons."]}, "cpath": {"ar": ["", "رسم مسار", "«كل النقاط بترتيب الصفوف» يربط النقاط بخط واحد بترتيب الصفوف ويحسب أطوال المقاطع والمسافة التراكمية، وهو ما تحتاجه أداة «نقطة إلى المسار»."], "en": ["", "Draw path", "All points in row order joins the points into one line in row order and calculates segment lengths and chainage, which the Point to path tool needs."]}, "cfilt": {"ar": ["", "بحث / فلترة", "اكتب جزءًا من أي قيمة في الصف لإظهار الصفوف المطابقة فقط على الخريطة وفي الجدول."], "en": ["", "Search / filter", "Type part of any value in the row to show only matching rows on the map and in the table."]}, "clabon": {"ar": ["", "إظهار الملصقات", "يعرض ملصق كل نقطة على الخريطة عند التكبير الكافي حتى لا تزدحم الشاشة."], "en": ["", "Show labels", "Shows each point label on the map when zoomed in enough so the screen does not get crowded."]}, "cchain": {"ar": ["", "المسافة التراكمية في الملصق", "يضيف المسافة التراكمية على المسار إلى ملصق كل نقطة. يعمل مع مسار «كل النقاط بترتيب الصفوف»."], "en": ["", "Chainage in label", "Adds the chainage along the path to each point label. Works with the All points in row order path."]}, "cclust": {"ar": ["", "تجميع النقاط", "يجمع النقاط المتقاربة في دوائر مرقّمة عند التبعيد، وتنفصل عند التكبير. مفيد مع مئات النقاط."], "en": ["", "Cluster points", "Groups nearby points into numbered circles when zoomed out; they separate as you zoom in. Useful with hundreds of points."]}, "cdraw": {"ar": ["", "ارسم", "يرسم النقاط على الخريطة بحسب الأعمدة والإعدادات المختارة. اضغطه بعد أي تغيير في الأعمدة أو الفلتر."], "en": ["", "Draw", "Draws the points on the map using the chosen columns and settings. Press it after changing columns or the filter."]}, "cqc": {"ar": ["", "فحص الجودة", "يعرض عدد الصفوف المرفوضة والمكررة والشاذة والقفزات غير الطبيعية، مع روابط للنقاط على الخريطة. أرقام الصفوف كما في Excel."], "en": ["", "Quality check", "Shows the number of rejected, duplicate, outlier rows and unusual jumps, with links to the points on the map. Row numbers match Excel."]}, "cfmt": {"ar": ["", "صيغة التصدير", "Excel أو CSV أو KML (Google Earth) أو GeoJSON. يضاف إلى كل نقطة إحداثياتها بصيغتي Lat/Long وUTM."], "en": ["", "Export format", "Excel, CSV, KML (Google Earth) or GeoJSON. Each point also gets its coordinates in Lat/Long and UTM."]}, "cexp": {"ar": ["", "تصدير", "ينزّل النقاط الظاهرة بالصيغة المختارة مع كل أعمدتها الأصلية وإحداثياتها المحوّلة."], "en": ["", "Export", "Downloads the visible points in the chosen format with all their original columns and converted coordinates."]}, "wbload": {"ar": ["", "تحميل قائمة الإصدارات", "يحمّل قائمة إصدارات Esri Wayback من الإنترنت. بعدها اختر إصدارًا من القائمة."], "en": ["", "Load release list", "Loads the list of Esri Wayback releases from the internet. Then pick a release from the list."]}, "wbsel": {"ar": ["", "إصدار الصور", "اختر إصدارًا لعرضه فوق الخريطة. التاريخ هو تاريخ نشر الإصدار وليس تاريخ التقاط الصورة، وقد تتشابه الصور بين إصدارات متتالية."], "en": ["", "Imagery release", "Pick a release to show over the map. The date is the release date, not the capture date, and consecutive releases may look the same."]}, "wbop": {"ar": ["", "الشفافية", "حرّك المنزلق لتجعل الصورة التاريخية شفافة وترى الصورة الحالية تحتها للمقارنة."], "en": ["", "Opacity", "Move the slider to make the historical imagery transparent and see the current imagery beneath it for comparison."]}, "wboff": {"ar": ["", "إيقاف الصور التاريخية", "يزيل طبقة الصور التاريخية ويعود إلى الخريطة الأساسية."], "en": ["", "Turn off historical imagery", "Removes the historical imagery layer and returns to the basemap."]}, "psave": {"ar": ["", "حفظ المشروع", "ينزّل ملف مشروع (JSON) فيه النقاط المستوردة وإعداداتها والرسومات والسجل وموضع الخريطة."], "en": ["", "Save project", "Downloads a project file (JSON) containing the imported points and their settings, drawings, the log and the map view."]}, "pload": {"ar": ["", "فتح مشروع محفوظ", "اختر ملف مشروع حفظته سابقًا لاستعادة كل ما فيه."], "en": ["", "Open saved project", "Choose a project file you saved earlier to restore everything in it."]}, "mtitle": {"ar": ["", "عنوان الخريطة", "نص اختياري يظهر في أعلى صورة الخريطة المصدّرة."], "en": ["", "Map title", "Optional text shown at the top of the exported map image."]}, "imgexp": {"ar": ["", "تصدير صورة الخريطة PNG", "ينشئ صورة PNG للخريطة الحالية مع سهم الشمال ومقياس الرسم والعنوان. قد تمنع بعض المتصفحات التقاط صور الخرائط."], "en": ["", "Export map image PNG", "Creates a PNG of the current map with a north arrow, scale bar and the title. Some browsers may block capturing map images."]}};
+const GUIDE={"qgo": {"ar": ["", "الانتقال السريع", "اكتب أو الصق إحداثيًا ثم اضغط Enter للانتقال إليه فورًا.<br>• Lat, Long عشري: <span dir=\"ltr\">30.5081, 47.7835</span><br>• DMS: <span dir=\"ltr\">30°30'29\"N 47°47'00\"E</span><br>• UTM: الشرق ثم الشمال (مثل <span dir=\"ltr\">766000 3375000</span>)، والمنطقة تؤخذ من خانة «المنطقة» في تبويب الإحداثي.<br>يُحفظ كل إحداثي في السجل.<br><b>البحث برقم Tag:</b> اكتب بداية الـTag (مثل <span dir=\"ltr\">RDX-0</span>) فتظهر قائمة بالمطابقات من كل الطبقات مع اسم الطبقة والمسافة التراكمية. اختر واحدة بالفأرة أو بالأسهم وEnter لتقترب الخريطة منها وتظهر بياناتها. التطابق من بداية الـTag فقط ولا تهم الأحرف الكبيرة ولا الشرطة. أضف مقاس الأنبوب أو اسمه بعد مسافة (مثل <span dir=\"ltr\">RDX-005 12</span> أو <span dir=\"ltr\">RDX-005 LPG</span>) فيظهر الـTag نفسه على ذلك الأنبوب فقط. بدون ذلك يُبحث في كل الأنابيب. الأصفار في بداية الرقم لا تهم: <span dir=\"ltr\">RDX-002 = RDX-02 = RDX-2</span>. كل Tag تفتحه يوضع عليه دبوس أحمر. الدبابيس تُحفظ مع المشروع وتبقى حتى تحذفها: اضغط × على الدبوس، أو انقر الخانة وهي فارغة لتظهر قائمة الدبابيس المحفوظة وفيها «حذف الكل». إذا لم تُفهم الصيغة تظهر رسالة خطأ."], "en": ["", "Quick go-to", "Type or paste a coordinate and press Enter to jump straight to it.<br>• Decimal Lat, Long: <span dir=\"ltr\">30.5081, 47.7835</span><br>• DMS: <span dir=\"ltr\">30°30'29\"N 47°47'00\"E</span><br>• UTM: Easting then Northing (e.g. <span dir=\"ltr\">766000 3375000</span>); the zone comes from the Zone box in the Coordinate tab.<br>Every coordinate is saved to the log.<br><b>Search by tag:</b> type the start of a tag (e.g. <span dir=\"ltr\">RDX-0</span>) and a list of matches from every layer appears, with the layer name and chainage. Pick one with the mouse, or the arrow keys and Enter, and the map zooms to it and shows its data. Matching is from the start of the tag only; capitals and dashes do not matter. Add the pipe size or name after a space (e.g. <span dir=\"ltr\">RDX-005 12</span> or <span dir=\"ltr\">RDX-005 LPG</span>) to get that exact tag on that pipeline only. Without it, every pipeline is searched. Leading zeros do not matter: RDX-002, RDX-02 and RDX-2 are the same tag. Every tag you open gets a red pin. Pins are saved with the project and stay until you delete them: press × on the pin, or click the empty box to see the list of saved pins and Delete all. If the format is not understood an error message appears."]}, "langBtn": {"ar": ["", "تبديل اللغة", "يبدّل لغة الواجهة بين العربية والإنجليزية ويقلب الاتجاه (يمين-يسار أو يسار-يمين). يشمل الأزرار والقوائم والرسائل وهذا الدليل. يُحفظ اختيارك في المتصفح."], "en": ["", "Switch language", "Switches the interface between Arabic and English and flips the layout direction (right-to-left or left-to-right). It covers buttons, menus, messages and this guide. Your choice is remembered in the browser."]}, "tbGo": {"ar": ["إلى إحداثي", "الانتقال إلى إحداثي", "يفتح تبويب «الإحداثي» ويضع المؤشر في خانة الإدخال.<br>1) اختر الصيغة (Lat/Long أو UTM).<br>2) اكتب الإحداثي أو الصقه.<br>3) اضغط «انتقل» أو Enter: تقفز الخريطة إلى النقطة ويظهر دبوس مرقّم.<br>تُحفظ النقطة في السجل تلقائيًا."], "en": ["to coordinate", "Go to coordinate", "Opens the Coordinate tab and puts the cursor in the input box.<br>1) Pick the format (Lat/Long or UTM).<br>2) Type or paste the coordinate.<br>3) Press Go or Enter: the map jumps to the point and a numbered pin appears.<br>The point is saved to the log automatically."]}, "tbLoc": {"ar": ["GPS", "موقعي الحالي", "يحدد موقعك الحالي. يتابع القراءات ويعتمد الأدق، ويتوقف تلقائيًا عند ±5 م أو بعد 30 ثانية. تظهر دائرة الدقة حول موقعك.<br>• يحتاج إلى إذن الموقع في المتصفح.<br>• على حاسوب بلا GPS تكون الدقة عشرات الأمتار أو أكثر لأن الموقع يأتي من Wi-Fi والشبكة.<br>• اضغط الزر مرة ثانية أثناء التحديد لاعتماد أفضل قراءة الآن."], "en": ["GPS", "My current location", "Finds your current position. It keeps collecting readings, uses the most accurate one, and stops automatically at ±5 m or after 30 seconds. An accuracy circle is drawn around you.<br>• Needs the browser location permission.<br>• On a computer without GPS the accuracy is tens of metres or worse because the position comes from Wi-Fi and the network.<br>• Press the button again while it is working to accept the best reading now."]}, "tbCam": {"ar": ["من صورة", "قراءة إحداثي من صورة", "يقرأ إحداثيًا مكتوبًا في صورة (OCR).<br>1) اختر صورة أو التقطها.<br>2) ارسم مربعًا حول الإحداثي المطلوب فقط.<br>3) اضغط «اقرأ المربع المحدد» وصحّح النص إن لزم.<br>4) اضغط «استخرج الإحداثي من النص».<br>تنبيه: يقرأ الأرقام اللاتينية (1 2 3) فقط. راجع الأرقام قبل الاعتماد عليها."], "en": ["from photo", "Read a coordinate from a photo", "Reads a coordinate written in a photo (OCR).<br>1) Choose or take a photo.<br>2) Draw a box around only the coordinate you want.<br>3) Press Read selected box and correct the text if needed.<br>4) Press Extract coordinate from text.<br>Note: it reads Latin digits (1 2 3) only. Check the numbers before relying on them."]}, "tbLog": {"ar": ["نقاطك", "سجل الإحداثيات", "يفتح سجل الإحداثيات: كل نقطة انتقلت إليها تُحفظ تلقائيًا في متصفحك. تنتقل بينها بزري السابق والتالي أو بالنقر على الصف، وتصدّرها CSV أو KML أو تفتحها كجدول. يبقى السجل بعد إغلاق الصفحة."], "en": ["your points", "Coordinate log", "Opens the coordinate log: every point you jump to is saved automatically in your browser. Move through them with Previous and Next or by clicking a row, export them as CSV or KML, or open them as a table. The log stays after you close the page."]}, "tlPan": {"ar": ["تنقّل", "تحريك الخريطة", "الوضع العادي: اسحب الخريطة، قرّب وبعّد، وانقر على النقاط لفتح تفاصيلها. زر Esc يعيدك إليه من أي أداة.<br>يضيء الزر عندما لا تكون أي أداة قياس مفعّلة."], "en": ["navigate", "Pan the map", "Normal mode: drag the map, zoom, and click points to open their details. Esc returns you here from any tool.<br>The button is highlighted when no measuring tool is active."]}, "tlLine": {"ar": ["بين نقاط", "قياس مسافة", "انقر نقطتين أو أكثر على الخريطة. يظهر طول كل مقطع والاتجاه والإجمالي في تبويب «القياس». يمكنك النقر على دبوس ليُقاس من مركزه تمامًا (لا تُفتح نافذته أثناء القياس). لإنهاء القياس اضغط «تحريك» أو Esc."], "en": ["between points", "Measure distance", "Click two or more points on the map. The length of each segment, the bearing and the total appear in the Measure tab. You can click a pin to measure from its exact centre (its popup does not open while measuring). To finish press Pan or Esc."]}, "tlPoly": {"ar": ["ومحيط", "قياس مساحة", "انقر ثلاث نقاط أو أكثر. تظهر المساحة بالمتر المربع والهكتار والدونم مع المحيط. المساحة تُحسب على إسقاط UTM فهي دقيقة لمنطقتك."], "en": ["and perimeter", "Measure area", "Click three or more points. The area is shown in square metres, hectares and dunums, together with the perimeter. The area is computed on a UTM projection so it is accurate for your region."]}, "tlP2L": {"ar": ["أقرب مسافة", "نقطة إلى المسار", "يحسب أقصر مسافة بين نقطة تنقر عليها ومسار مرسوم من ملف Excel. ارسم المسار أولًا من تبويب «البيانات» (اختر «كل النقاط بترتيب الصفوف» ثم «ارسم»). تظهر المسافة والمسافة التراكمية على المسار للنقطة الأقرب."], "en": ["nearest", "Point to path", "Calculates the shortest distance between a point you click and a path drawn from an Excel file. Draw the path first from the Data tab (choose All points in row order, then Draw). The distance and the chainage along the path of the nearest point are shown."]}, "tbSaveDraw": {"ar": ["للتصدير", "حفظ الرسم", "يثبّت الخط أو المضلع الحالي كرسم محفوظ: يبقى على الخريطة ويدخل في تصدير KML للرسومات ويُحفظ مع المشروع."], "en": ["to export", "Save drawing", "Keeps the current line or polygon as a saved drawing: it stays on the map, is included in the drawings KML export and is saved with the project."]}, "tbClearDraw": {"ar": ["القياس", "مسح القياس", "يمسح القياس الجاري فقط. الرسومات المحفوظة لا تتأثر، وتُمسح من تبويب «القياس» بزر «مسح المحفوظ»."], "en": ["measure", "Clear measurement", "Clears only the measurement in progress. Saved drawings are not affected; delete them with Clear saved in the Measure tab."]}, "tbWb": {"ar": ["صور قديمة", "صور جوية تاريخية", "صور جوية تاريخية من Esri Wayback. يفتح تبويب «الصور والمشروع» ويحمّل قائمة الإصدارات. اختر إصدارًا لعرضه وغيّر الشفافية لمقارنته بالصورة الحالية. التاريخ المعروض هو تاريخ نشر الإصدار وليس تاريخ التقاط الصورة. يضيء الزر عندما تكون صورة تاريخية معروضة."], "en": ["past imagery", "Historical imagery", "Historical aerial imagery from Esri Wayback. Opens the Imagery and project tab and loads the list of releases. Pick a release to show it and change the opacity to compare it with current imagery. The date shown is the release date, not the capture date. The button is highlighted while a historical layer is shown."]}, "tbExt": {"ar": ["كل النقاط", "المدى الكامل", "يكبّر الخريطة لتشمل كل النقاط المستوردة والسجل والرسومات المحفوظة."], "en": ["all points", "Zoom to all", "Zooms the map to include all imported points, the log and the saved drawings."]}, "tbImp": {"ar": ["ملف نقاط", "استيراد ملف", "يستورد نقاطًا من ملف: Excel (xlsx/xls) أو CSV أو KML أو KMZ أو GeoJSON أو GeoPackage (gpkg) أو Shapefile (ملف ZIP، أو حدّد .shp و .dbf و .prj معًا). بعد الاستيراد اختر عمودي الإحداثي ونوعه (Lat/Long أو UTM) ثم «ارسم». يمكنك استخدام أي عمود كملصق أو للتلوين، وتجميع النقاط وفلترتها."], "en": ["points file", "Import file", "Imports points from a file: Excel (xlsx/xls), CSV, KML, KMZ, GeoJSON or Shapefile (ZIP). After importing, choose the coordinate columns and their type (Lat/Long or UTM) then press Draw. Any column can be used as a label or for colouring, and points can be clustered and filtered."]}, "tbQc": {"ar": ["تدقيق", "فحص الجودة", "يفحص جودة النقاط المستوردة: الصفوف غير الصالحة والنقاط المكررة والنقاط الشاذة البعيدة والقفزات غير الطبيعية بين نقطتين متتاليتين، مع روابط للصفوف المعنية. يحتاج إلى ملف مستورد."], "en": ["check", "Quality check", "Checks the quality of the imported points: invalid rows, duplicate points, distant outliers and unusual jumps between consecutive points, with links to the rows concerned. Needs an imported file."]}, "tbExp": {"ar": ["النقاط", "تصدير النقاط", "يصدّر النقاط المستوردة إلى Excel أو CSV أو KML أو GeoJSON مع إحداثياتها بصيغتي Lat/Long وUTM. اختر الصيغة من تبويب «البيانات» قبل الضغط."], "en": ["points", "Export points", "Exports the imported points to Excel, CSV, KML or GeoJSON with their coordinates in both Lat/Long and UTM. Choose the format in the Data tab before pressing."]}, "tbPsave": {"ar": ["المشروع", "حفظ المشروع", "يحفظ كل شيء في ملف JSON: النقاط المستوردة وإعداداتها والرسومات والسجل وموضع الخريطة، لتفتحه لاحقًا بزر «فتح»."], "en": ["project", "Save project", "Saves everything into a JSON file: imported points and their settings, drawings, the log and the map view, so you can reopen it later with Open."]}, "tbPopen": {"ar": ["مشروع", "فتح مشروع", "يفتح ملف مشروع حفظته سابقًا ويعيد النقاط والرسومات والسجل وموضع الخريطة."], "en": ["project", "Open project", "Opens a project file you saved earlier and restores the points, drawings, log and map view."]}, "tbImg": {"ar": ["للتقارير", "صورة الخريطة", "ينشئ صورة PNG للخريطة المعروضة مع سهم الشمال ومقياس الرسم وعنوان اختياري (من تبويب «الصور والمشروع»). مناسبة للتقارير. قد تمنع بعض المتصفحات التقاط صور الخرائط."], "en": ["for reports", "Map image", "Creates a PNG of the map in view with a north arrow, scale bar and an optional title (set in the Imagery and project tab). Suitable for reports. Some browsers may block capturing map images."]}, "tbPanel": {"ar": ["إخفاء/إظهار", "اللوحة الجانبية", "يخفي اللوحة الجانبية أو يظهرها لتوسيع الخريطة. يضيء الزر عندما تكون اللوحة ظاهرة."], "en": ["show/hide", "Side panel", "Hides or shows the side panel to give the map more room. The button is highlighted while the panel is visible."]}, "tbHelp": {"ar": ["شرح الأزرار", "الدليل", ""], "en": ["guide", "Guide", ""]}, "zoomIn": {"ar": ["", "تكبير", "يقرّب الخريطة مستوى واحدًا. يمكنك أيضًا استخدام عجلة الفأرة أو التقريب بإصبعين. أقصى تفصيل للصور الجوية حوالي المستوى 19–20."], "en": ["", "Zoom in", "Zooms in one level. You can also use the mouse wheel or pinch with two fingers. The most detailed aerial imagery is around zoom level 19–20."]}, "zoomOut": {"ar": ["", "تصغير", "يبعّد الخريطة مستوى واحدًا."], "en": ["", "Zoom out", "Zooms out one level."]}, "loc": {"ar": ["", "موقعي الحالي (على الخريطة)", "نفس زر «موقعي» في الشريط العلوي: يحدد موقعك الحالي بدقة متحسنة ويرسم دائرة الدقة."], "en": ["", "My location (on the map)", "The same as the My location button in the ribbon: finds your position with improving accuracy and draws the accuracy circle."]}, "bmBtn": {"ar": ["", "قائمة الخرائط", "يفتح قائمة خرائط الأساس: صورة Esri، صورة Google، Google هجين، OpenStreetMap، شوارع Esri، طبوغرافية Esri. تحت كل خيار سطر شرح قصير، وزر «تفاصيل» يعرض شرحًا أوسع. في وضع الدليل اضغط أي خيار لقراءة تفاصيله."], "en": ["", "Maps menu", "Opens the basemap list: Esri imagery, Google imagery, Google hybrid, OpenStreetMap, Esri streets, Esri topographic. Each option has a short description and a Details button for more. In guide mode click any option to read its details."]}, "namesBtn": {"ar": ["", "أسماء الأماكن", "يضيف أسماء الأماكن فوق الصور الجوية (Esri وGoogle). يكون الزر معتمًا مع الخرائط التي تحتوي الأسماء أصلًا ويضيء عند التشغيل."], "en": ["", "Place names", "Adds place names over the aerial imagery (Esri and Google). The button is dimmed on maps that already contain names and is highlighted when on."]}, "tab_go": {"ar": ["", "تبويب الإحداثي", "إدخال الإحداثي والانتقال إليه، وسجل النقاط، وقراءة الإحداثي من صورة."], "en": ["", "Coordinate tab", "Enter a coordinate and jump to it, the points log, and reading a coordinate from a photo."]}, "tab_measure": {"ar": ["", "تبويب القياس", "أدوات المسافة والمساحة والنقطة إلى المسار، والرسومات المحفوظة وتصديرها، ونتائج القياس."], "en": ["", "Measure tab", "Distance, area and point-to-path tools, saved drawings and their export, and the measurement results."]}, "tab_data": {"ar": ["", "تبويب البيانات", "استيراد الملفات (Excel وغيره)، اختيار الأعمدة، الملصقات والتلوين والمسار والتجميع، فحص الجودة، التصدير، وجدول النقاط."], "en": ["", "Data tab", "Import files (Excel and others), choose columns, labels, colouring, path and clustering, quality check, export, and the points table."]}, "tab_img": {"ar": ["", "تبويب الصور والمشروع", "الصور الجوية التاريخية (Wayback)، حفظ المشروع وفتحه، وتصدير صورة الخريطة."], "en": ["", "Imagery and project tab", "Historical imagery (Wayback), saving and opening projects, and exporting the map image."]}, "mode": {"ar": ["", "صيغة الإحداثي", "اختر طريقة الإدخال: Lat/Long (عشري أو درجات ودقائق وثوانٍ) أو UTM (منطقة وشرق وشمال)."], "en": ["", "Coordinate format", "Choose how you enter coordinates: Lat/Long (decimal or degrees-minutes-seconds) or UTM (zone, easting, northing)."]}, "ll": {"ar": ["", "خانة Lat, Long", "اكتب الإحداثي: <span dir=\"ltr\">30.5081, 47.7835</span> أو بالدرجات <span dir=\"ltr\">30°30'29\"N 47°47'00\"E</span>. الأول خط العرض ثم خط الطول. يمكنك لصق عدة أسطر دفعة واحدة فتُضاف كلها إلى السجل. تقبل الخانة أيضًا إحداثي UTM إذا كتبت رقمين كبيرين."], "en": ["", "Lat, Long box", "Enter the coordinate: <span dir=\"ltr\">30.5081, 47.7835</span> or in degrees <span dir=\"ltr\">30°30'29\"N 47°47'00\"E</span>. Latitude comes first, then longitude. You can paste several lines at once and all are added to the log. The box also accepts a UTM coordinate if you type two large numbers."]}, "zone": {"ar": ["", "المنطقة (Zone)", "منطقة UTM. العراق غالبًا في 38 (37 غربًا و39 شرقًا). اختيار منطقة خاطئة يزيح الموقع مئات الكيلومترات."], "en": ["", "Zone", "The UTM zone. Iraq is mostly in 38 (37 in the west, 39 in the east). A wrong zone shifts the location by hundreds of kilometres."]}, "e": {"ar": ["", "Easting (X)", "الإحداثي الشرقي بالمتر، من 6 أرقام عادةً (مثل 766000). يمكنك لصق الإحداثيين معًا في هذه الخانة."], "en": ["", "Easting (X)", "The easting in metres, usually 6 digits (e.g. 766000). You can paste both values together into this box."]}, "n": {"ar": ["", "Northing (Y)", "الإحداثي الشمالي بالمتر، من 7 أرقام (مثل 3375000). إذا عكست الشرق والشمال يصحح التطبيق ذلك تلقائيًا."], "en": ["", "Northing (Y)", "The northing in metres, 7 digits (e.g. 3375000). If you swap easting and northing the app corrects it automatically."]}, "go": {"ar": ["", "انتقل", "ينتقل إلى الإحداثي المُدخل، ويضع دبوسًا مرقّمًا، ويحفظه في السجل، ويعرض إحداثياته بكل الصيغ (عشري وDMS وUTM) في نافذة الدبوس."], "en": ["", "Go", "Jumps to the entered coordinate, drops a numbered pin, saves it in the log and shows its coordinates in every format (decimal, DMS, UTM) in the pin popup."]}, "addm": {"ar": ["", "أضف للقياس", "يضيف الإحداثي المُدخل كنقطة قياس دون الحاجة إلى النقر على الخريطة."], "en": ["", "Add to measurement", "Adds the entered coordinate as a measurement point without clicking on the map."]}, "camb": {"ar": ["", "زر الكاميرا", "يختار صورة لقراءة الإحداثي منها (OCR)، مثل زر «كاميرا» في الشريط. ارسم مربعًا حول الإحداثي المطلوب."], "en": ["", "Camera button", "Chooses a photo to read the coordinate from (OCR), like the Camera button in the ribbon. Draw a box around the coordinate you want."]}, "vprev": {"ar": ["", "السابق", "ينتقل إلى النقطة السابقة في سجل الإحداثيات ويكبّر عليها. مفيد عند فحص عدة نقاط متتالية."], "en": ["", "Previous", "Moves to the previous point in the coordinate log and zooms to it. Useful when checking several points in a row."]}, "vnext": {"ar": ["", "التالي", "ينتقل إلى النقطة التالية في سجل الإحداثيات ويكبّر عليها."], "en": ["", "Next", "Moves to the next point in the coordinate log and zooms to it."]}, "vlist": {"ar": ["", "قائمة السجل", "اضغط على صف للانتقال إلى نقطته، وعلى ✕ لحذفها من السجل."], "en": ["", "Log list", "Click a row to jump to its point and ✕ to remove it from the log."]}, "vcsv": {"ar": ["", "تصدير السجل CSV", "ينزّل السجل ملف CSV بالإحداثيات بصيغتي Lat/Long وUTM."], "en": ["", "Export log as CSV", "Downloads the log as a CSV file with coordinates in both Lat/Long and UTM."]}, "vkml": {"ar": ["", "تصدير السجل KML", "ينزّل السجل ملف KML يُفتح في Google Earth مع نقطة لكل إحداثي."], "en": ["", "Export log as KML", "Downloads the log as a KML file that opens in Google Earth with one placemark per coordinate."]}, "vtbl": {"ar": ["", "فتح السجل كجدول", "يفتح السجل كجدول في تبويب «البيانات» لتستخدم أدوات الملصقات والتلوين وفحص الجودة والتصدير عليه."], "en": ["", "Open log as table", "Opens the log as a table in the Data tab so you can use labels, colouring, quality check and export on it."]}, "vclr": {"ar": ["", "مسح السجل", "يمسح السجل بالكامل. اضغط مرتين للتأكيد حتى لا تحذفه بالخطأ."], "en": ["", "Clear log", "Clears the whole log. Press twice to confirm so you do not delete it by accident."]}, "ocrsel": {"ar": ["", "اقرأ المربع المحدد", "يقرأ ما داخل المربع الذي رسمته فقط، وهو الأدق. إن لم تنجح القراءة جرّب مربعًا أكبر قليلًا أو أصغر."], "en": ["", "Read selected box", "Reads only what is inside the box you drew, which is the most accurate. If it fails try a slightly larger or smaller box."]}, "ocrall": {"ar": ["", "اقرأ الصورة كاملة", "يقرأ الصورة كلها. قد يخلط الأرقام إذا كانت فيها نصوص كثيرة، فالمربع المحدد أفضل."], "en": ["", "Read whole image", "Reads the whole image. It may mix up numbers when there is a lot of text, so the selected box works better."]}, "ocrtxt": {"ar": ["", "النص المقروء", "النص كما قرأه البرنامج. صحّحه يدويًا إذا كان ناقصًا أو فيه خطأ ثم اضغط «استخرج الإحداثي من النص»."], "en": ["", "Recognised text", "The text as the program read it. Correct it by hand if something is missing or wrong, then press Extract coordinate from text."]}, "ocrgo": {"ar": ["", "استخرج الإحداثي من النص", "يستخرج الإحداثي من النص (UTM أو Lat/Long) ويملأ الخانات وينتقل إليه ويحفظه في السجل."], "en": ["", "Extract coordinate from text", "Extracts the coordinate from the text (UTM or Lat/Long), fills the boxes, jumps to it and saves it in the log."]}, "camclose": {"ar": ["", "إغلاق لوحة الصورة", "يغلق لوحة قراءة الصورة ويفرّغ الصورة من الذاكرة."], "en": ["", "Close photo panel", "Closes the photo-reading panel and releases the image."]}, "mmode": {"ar": ["", "نوع أداة القياس", "مسافة (خط)، مساحة (مضلع)، أو نقطة إلى المسار. يمكنك أيضًا اختيارها من الشريط العلوي."], "en": ["", "Measuring tool", "Distance (line), area (polygon) or point to path. You can also pick it from the ribbon."]}, "mtoggle": {"ar": ["", "بدء القياس بالنقر", "يشغّل القياس بالنقر على الخريطة أو يوقفه. يضيء الزر باللون البرتقالي عندما يكون القياس فعالًا."], "en": ["", "Start measuring by clicking", "Turns click-to-measure on or off. The button turns orange while measuring is active."]}, "mclear": {"ar": ["", "مسح", "يمسح القياس الجاري ويبدأ من جديد."], "en": ["", "Clear", "Clears the current measurement so you can start again."]}, "msave": {"ar": ["", "احفظ الرسم للتصدير", "يثبّت الخط أو المضلع الحالي كرسم محفوظ (برتقالي) يبقى على الخريطة ويُصدَّر ويُحفظ مع المشروع."], "en": ["", "Save drawing for export", "Keeps the current line or polygon as a saved (orange) drawing that stays on the map, can be exported and is saved with the project."]}, "mclrsaved": {"ar": ["", "مسح المحفوظ", "يحذف كل الرسومات المحفوظة من الخريطة ومن التصدير."], "en": ["", "Clear saved", "Deletes all saved drawings from the map and from the export."]}, "mexp": {"ar": ["", "تصدير الرسومات KML", "يصدّر الرسومات المحفوظة (خطوط ومضلعات) إلى ملف KML يفتح في Google Earth. هذا غير تصدير النقاط المستوردة الذي تجده في تبويب «البيانات»."], "en": ["", "Export drawings KML", "Exports the saved drawings (lines and polygons) to a KML file that opens in Google Earth. This is separate from exporting imported points, which is in the Data tab."]}, "file": {"ar": ["", "ملف النقاط", "اختر ملف Excel أو CSV أو KML أو KMZ أو GeoJSON أو Shapefile مضغوطًا (ZIP). بعد القراءة تظهر خيارات الأعمدة والعرض."], "en": ["", "Points file", "Choose an Excel, CSV, KML, KMZ, GeoJSON or zipped Shapefile. After reading, the column and display options appear."]}, "tpl": {"ar": ["", "تحميل قالب Excel", "ينزّل ملف Excel جاهزًا فيه الأعمدة المعتمدة (Name, Latitude, Longitude, Zone, Easting, Northing) وصفّان مثاليان، لتملأه بنقاطك."], "en": ["", "Download Excel template", "Downloads a ready Excel file with the supported columns (Name, Latitude, Longitude, Zone, Easting, Northing) and two example rows for you to fill with your points."]}, "clrpts": {"ar": ["", "مسح النقاط", "يمسح النقاط المستوردة والجدول والمسار وفحص الجودة من الخريطة. لا يمسح السجل ولا الرسومات المحفوظة."], "en": ["", "Clear points", "Removes the imported points, the table, the path and the quality check from the map. It does not clear the log or the saved drawings."]}, "ctype": {"ar": ["", "نوع الإحداثي في الملف", "اختر ما إذا كان الملف يحتوي Lat/Long أو UTM. يحاول التطبيق اكتشافه من أسماء الأعمدة."], "en": ["", "Coordinate type in the file", "Choose whether the file holds Lat/Long or UTM. The app tries to detect it from the column names."]}, "cx": {"ar": ["", "عمود الإحداثي الأول", "Latitude (أو Easting مع UTM). اختر العمود الذي يحتوي القيمة الأولى."], "en": ["", "First coordinate column", "Latitude (or Easting for UTM). Pick the column that holds the first value."]}, "cy": {"ar": ["", "عمود الإحداثي الثاني", "Longitude (أو Northing مع UTM). اختر العمود الذي يحتوي القيمة الثانية."], "en": ["", "Second coordinate column", "Longitude (or Northing for UTM). Pick the column that holds the second value."]}, "cz": {"ar": ["", "عمود المنطقة (Zone)", "لإحداثيات UTM: عمود فيه رقم المنطقة لكل صف. إذا اخترت «منطقة اللوحة» تُستخدم المنطقة المحددة في تبويب «الإحداثي»."], "en": ["", "Zone column", "For UTM coordinates: a column holding the zone number of each row. If you choose Panel zone, the zone selected in the Coordinate tab is used."]}, "clab": {"ar": ["", "عمود الملصق (Label)", "القيمة التي تُعرض كنص فوق كل نقطة على الخريطة (مثل Tag أو رقم النقطة). فعّل «إظهار الملصقات» لرؤيتها عند التكبير."], "en": ["", "Label column", "The value shown as text over each point on the map (such as a tag or point number). Turn on Show labels to see them when zoomed in."]}, "ccol": {"ar": ["", "تلوين حسب عمود", "يلوّن النقاط بحسب قيم عمود (مثل النوع). يظهر دليل الألوان تحت الأزرار."], "en": ["", "Colour by column", "Colours the points by the values of a column (such as the type). A colour legend appears under the buttons."]}, "cpath": {"ar": ["", "رسم مسار", "«كل النقاط بترتيب الصفوف» يربط النقاط بخط واحد بترتيب الصفوف ويحسب أطوال المقاطع والمسافة التراكمية، وهو ما تحتاجه أداة «نقطة إلى المسار»."], "en": ["", "Draw path", "All points in row order joins the points into one line in row order and calculates segment lengths and chainage, which the Point to path tool needs."]}, "cfilt": {"ar": ["", "بحث / فلترة", "اكتب جزءًا من أي قيمة في الصف لإظهار الصفوف المطابقة فقط على الخريطة وفي الجدول."], "en": ["", "Search / filter", "Type part of any value in the row to show only matching rows on the map and in the table."]}, "clabon": {"ar": ["", "إظهار الملصقات", "يعرض ملصق كل نقطة على الخريطة عند التكبير الكافي حتى لا تزدحم الشاشة."], "en": ["", "Show labels", "Shows each point label on the map when zoomed in enough so the screen does not get crowded."]}, "cchain": {"ar": ["", "المسافة التراكمية في الملصق", "يضيف المسافة التراكمية على المسار إلى ملصق كل نقطة. يعمل مع مسار «كل النقاط بترتيب الصفوف»."], "en": ["", "Chainage in label", "Adds the chainage along the path to each point label. Works with the All points in row order path."]}, "cclust": {"ar": ["", "تجميع النقاط", "يجمع النقاط المتقاربة في دوائر مرقّمة عند التبعيد، وتنفصل عند التكبير. مفيد مع مئات النقاط."], "en": ["", "Cluster points", "Groups nearby points into numbered circles when zoomed out; they separate as you zoom in. Useful with hundreds of points."]}, "cdraw": {"ar": ["", "ارسم", "يرسم النقاط على الخريطة بحسب الأعمدة والإعدادات المختارة. اضغطه بعد أي تغيير في الأعمدة أو الفلتر."], "en": ["", "Draw", "Draws the points on the map using the chosen columns and settings. Press it after changing columns or the filter."]}, "cqc": {"ar": ["", "فحص الجودة", "يعرض عدد الصفوف المرفوضة والمكررة والشاذة والقفزات غير الطبيعية، مع روابط للنقاط على الخريطة. أرقام الصفوف كما في Excel."], "en": ["", "Quality check", "Shows the number of rejected, duplicate, outlier rows and unusual jumps, with links to the points on the map. Row numbers match Excel."]}, "cfmt": {"ar": ["", "صيغة التصدير", "Excel أو CSV أو KML (Google Earth) أو GeoJSON. يضاف إلى كل نقطة إحداثياتها بصيغتي Lat/Long وUTM."], "en": ["", "Export format", "Excel, CSV, KML (Google Earth) or GeoJSON. Each point also gets its coordinates in Lat/Long and UTM."]}, "cexp": {"ar": ["", "تصدير", "ينزّل النقاط الظاهرة بالصيغة المختارة مع كل أعمدتها الأصلية وإحداثياتها المحوّلة."], "en": ["", "Export", "Downloads the visible points in the chosen format with all their original columns and converted coordinates."]}, "wbload": {"ar": ["", "تحميل قائمة الإصدارات", "يحمّل قائمة إصدارات Esri Wayback من الإنترنت. بعدها اختر إصدارًا من القائمة."], "en": ["", "Load release list", "Loads the list of Esri Wayback releases from the internet. Then pick a release from the list."]}, "wbsel": {"ar": ["", "إصدار الصور", "اختر إصدارًا لعرضه فوق الخريطة. التاريخ هو تاريخ نشر الإصدار وليس تاريخ التقاط الصورة، وقد تتشابه الصور بين إصدارات متتالية."], "en": ["", "Imagery release", "Pick a release to show over the map. The date is the release date, not the capture date, and consecutive releases may look the same."]}, "wbop": {"ar": ["", "الشفافية", "حرّك المنزلق لتجعل الصورة التاريخية شفافة وترى الصورة الحالية تحتها للمقارنة."], "en": ["", "Opacity", "Move the slider to make the historical imagery transparent and see the current imagery beneath it for comparison."]}, "wboff": {"ar": ["", "إيقاف الصور التاريخية", "يزيل طبقة الصور التاريخية ويعود إلى الخريطة الأساسية."], "en": ["", "Turn off historical imagery", "Removes the historical imagery layer and returns to the basemap."]}, "psave": {"ar": ["", "حفظ المشروع", "ينزّل ملف مشروع (JSON) فيه النقاط المستوردة وإعداداتها والرسومات والسجل وموضع الخريطة."], "en": ["", "Save project", "Downloads a project file (JSON) containing the imported points and their settings, drawings, the log and the map view."]}, "pload": {"ar": ["", "فتح مشروع محفوظ", "اختر ملف مشروع حفظته سابقًا لاستعادة كل ما فيه."], "en": ["", "Open saved project", "Choose a project file you saved earlier to restore everything in it."]}, "mtitle": {"ar": ["", "عنوان الخريطة", "نص اختياري يظهر في أعلى صورة الخريطة المصدّرة."], "en": ["", "Map title", "Optional text shown at the top of the exported map image."]}, "imgexp": {"ar": ["", "تصدير صورة الخريطة PNG", "ينشئ صورة PNG للخريطة الحالية مع سهم الشمال ومقياس الرسم والعنوان. قد تمنع بعض المتصفحات التقاط صور الخرائط."], "en": ["", "Export map image PNG", "Creates a PNG of the current map with a north arrow, scale bar and the title. Some browsers may block capturing map images."]}};
 Object.assign(GUIDE,{
 "symShape":{ar:["الشكل","شكل النقطة","اختر شكل نقاط هذه الطبقة: دائرة أو مربع أو مثلث أو معيّن أو علامة + أو × أو نجمة. مناسب لتمييز التقاطعات عن غيرها."],en:["Shape","Point shape","Choose the shape of this layer's points: circle, square, triangle, diamond, +, × or star. Useful to tell crossings from other points."]},
 "symPtc":{ar:["لون النقاط","لون النقاط","لون رموز نقاط هذه الطبقة، مستقل عن لون المسار. يُختار تلقائيًا لونًا مختلفًا ويمكنك تغييره."],en:["Point color","Point color","Color of this layer's point symbols, independent of the path color. A different color is chosen automatically; change it freely."]},
@@ -4668,6 +4704,7 @@ Object.assign(GUIDE,{
 });
 
 Object.assign(GUIDE,{
+"lyOpen":{ar:["تخطيط الخريطة","تخطيط الخريطة PDF / PNG","يفتح نافذة فيها معاينة حية للورقة قبل التصدير.<br>• <b>وسيلة الإيضاح:</b> غيّر اسم كل عنصر أو أخفه أو اسحبه لترتيبه. أسماء الطبقات نفسها لا تتغير.<br>• <b>النصوص:</b> العنوان والملاحظات وجدول المخطط (الرقم، المراجعة، إعداد…) والشعار.<br>• <b>الصفحة:</b> A4 أو A3، ومقياس ثابت مثل 1:10,000 أو ملاءمة المشهد. اسحب الخريطة داخل المعاينة لتحريكها.<br>• سهم الشمال ومقياس الرسم وشبكة UTM أو Lat/Long.<br>للقياس بالمسطرة اطبع ملف PDF بحجم 100%. الإعدادات تُحفظ مع المشروع."],en:["Map layout","Map layout PDF / PNG","Opens a window with a live preview of the sheet before you export it.<br>• <b>Legend:</b> rename, hide or drag each item to reorder it. Your layer names do not change.<br>• <b>Text:</b> title, notes, title block (number, revision, prepared by…) and logo.<br>• <b>Page:</b> A4 or A3, with a fixed scale such as 1:10,000 or fit to view. Drag the map inside the preview to move it.<br>• North arrow, scale bar and a UTM or Lat/Long grid.<br>To measure with a ruler, print the PDF at 100%. The settings are saved with the project."]},
 "rpTitle":{ar:["العنوان","عنوان الورقة","يظهر في أعلى ورقة الخريطة. إن تركته فارغًا يُستخدم عنوان الخريطة أعلاه."],en:["Title","Sheet title","Shown at the top of the map sheet. If empty, the map title above is used."]},
 "rpSub":{ar:["الجهة","الجهة أو المشروع","سطر ثانٍ تحت العنوان، مثل اسم الشركة أو المشروع. يُستخدم اسم المشروع الحالي إن تركته فارغًا."],en:["Organization","Organization or project","A second line under the title, such as the company or project. The current project name is used if empty."]},
 "rpNote":{ar:["ملاحظات","ملاحظات الورقة","نص قصير يظهر أسفل اللوحة الجانبية (مثل المرجع أو التاريخ أو التحفظات)."],en:["Notes","Sheet notes","A short text shown at the bottom of the side panel (reference, date, remarks)."]},
@@ -4965,8 +5002,8 @@ $('qfmt').addEventListener('change',()=>{const v=$('qfmt').value;
   $('qgo').placeholder=v==='ll'?T('انتقال سريع أو Tag: 30.5081, 47.7835'):'UTM '+v+'N: 750123 3375123 / Tag';lsSet('gx_qfmt',v)});
 (function(){const v=lsGet('gx_qfmt');if(v&&[...$('qfmt').options].some(o=>o.value===v)&&v!=='ll'){$('qfmt').value=v;$('qfmt').dispatchEvent(new Event('change'))}})();
 /* بطاقة نتيجة القياس على الخريطة */
-(function(){const card=$('mcard'),r=$('mres'),def=r.textContent.trim();let closed='';
-  const upd=()=>{const t=r.textContent.trim();card.hidden=!(measuring||(t&&t!==def))||closed===t};
+(function(){const card=$('mcard'),r=$('mres'),AR0='انقر على نقطتين أو أكثر على الخريطة، أو أضف النقاط من الإحداثيات أعلاه.',def=r.textContent.trim(),isDef=t=>t===def||t===AR0||t===T(AR0);let closed='';
+  const upd=()=>{const t=r.textContent.trim();card.hidden=!(measuring||(t&&!isDef(t)))||closed===t};
   new MutationObserver(()=>{closed='';upd()}).observe(r,{childList:true,characterData:true,subtree:true});
   ['tlPan','tlLine','tlPoly','tlP2L'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(upd,0)));
   $('mcardX').addEventListener('click',()=>{closed=r.textContent.trim();card.hidden=true});window.mcardUpd=upd;upd();})();
@@ -5009,13 +5046,16 @@ on('tbProj',()=>ctxShow('proj'));on('tbImg',()=>ctxShow('img'));on('tbPh',()=>ct
 /* v2.26: البحث برقم Tag من نفس الخانة (تطابق من بداية الـTag، حقل Tag فقط، وإن لم يوجد في الطبقة فالاسم/المعرّف) */
 const QS={idx:null,items:[],n:0,sel:-1,dd:null};let qsT=0;
 const qsNorm=x=>String(x==null?'':x).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+/* v2.27: الأصفار في بداية الرقم لا تهم: RDX-002 = RDX-02 = RDX-2 */
+const qsKey=x=>String(x==null?'':x).toLowerCase().replace(/\d+/g,d=>d.replace(/^0+(?=\d)/,'')).replace(/(\d)[^\p{L}\p{N}]+(?=\d)/gu,'$1~').replace(/[^\p{L}\p{N}~]/gu,'');
+const qsNumHit=(k,q)=>k.startsWith(q)&&!(/\d$/.test(q)&&/^\d/.test(k.slice(q.length)));
 const qsTagKey=o=>Object.keys(o||{}).find(k=>k.trim().toLowerCase()==='tag')||null;
 const qsNameKey=o=>Object.keys(o||{}).find(k=>['name','id','الاسم','اسم'].includes(k.trim().toLowerCase()))||null;
 function qsBuild(){
   const idx=[];
   layers.forEach(l=>{
     const rs=rows.filter(r=>r.Layer===l.name),fs=impGeo.filter(f=>f.layer===l.name);
-    const add=(arr,get,kind)=>arr.forEach(o=>{const t=get(o);if(t==null||String(t).trim()==='')return;const po=kind==='p'?o:(o.props||{}),pk=Object.keys(po).find(k=>/^pipeline$/i.test(k.trim())),pipe=pk&&po[pk]!=null?String(po[pk]).trim():'';idx.push({tag:String(t).trim(),nt:qsNorm(t),layer:l.name,pipe,kind,ref:o})});
+    const add=(arr,get,kind)=>arr.forEach(o=>{const t=get(o);if(t==null||String(t).trim()==='')return;const po=kind==='p'?o:(o.props||{}),pk=Object.keys(po).find(k=>/^pipeline$/i.test(k.trim())),pipe=pk&&po[pk]!=null?String(po[pk]).trim():'';idx.push({tag:String(t).trim(),nt:qsNorm(t),nk:qsKey(t),layer:l.name,pipe,kind,ref:o})});
     const rk=rs.length?qsTagKey(rs[0]):null,gk=fs.length?qsTagKey(fs[0].props):null;let used=false;
     if(rk){add(rs,r=>r[rk],'p');used=true}
     if(gk){add(fs,f=>(f.props||{})[gk],'g');used=true}
@@ -5031,36 +5071,90 @@ function qsPipeOk(it,hint){
   const txt=it.layer+' '+(it.pipe||'');
   return hint.every(h=>{
     const m=h.match(/^(\d+(?:\.\d+)?)\s*(?:"|”|″|''|in|inch|inches|انش|إنش)?$/i);
-    if(m){const n=m[1].replace(/\./g,'\\.');return new RegExp('(?<![A-Za-z0-9.])'+n+'(?![0-9]|\\.\\d)','i').test(txt)}
+    if(m){const n=m[1].replace(/\./g,'\\.');return new RegExp('(?:^|[^A-Za-z0-9.])'+n+'(?![0-9]|\\.\\d)','i').test(txt)}
     const nh=qsNorm(h);return !nh||qsNorm(txt).includes(nh)});
 }
 function qsFind(q){
-  const parts=String(q).trim().split(/[\s,;،]+/).filter(Boolean),nq=qsNorm(parts[0]||''),hint=parts.slice(1);
+  const parts=String(q).trim().split(/[\s,;،]+/).filter(Boolean),nq=qsNorm(parts[0]||''),kq=qsKey(parts[0]||''),hint=parts.slice(1);
   if(!nq)return{list:[],n:0};
   if(!QS.idx)QS.idx=qsBuild();
-  let m=QS.idx.filter(it=>it.nt.startsWith(nq));
-  if(hint.length){const f=m.filter(it=>qsPipeOk(it,hint)),ex=f.filter(it=>it.nt===nq);m=ex.length?ex:f}
+  const same=it=>it.nk===kq;
+  /* رقم كامل (RDX-2) = نفس الرقم بأي عدد أصفار ومعه الفرعي RDX-002A. وإن لم يوجد، أو كان الرقم أصفارًا فقط (RDX-0)، فالبحث ببداية النص */
+  let m=/\d/.test(kq)&&!/(^|\D)0$/.test(kq)?QS.idx.filter(it=>qsNumHit(it.nk,kq)):[];
+  if(!m.length)m=QS.idx.filter(it=>it.nt.startsWith(nq));
+  if(hint.length){const f=m.filter(it=>qsPipeOk(it,hint)),ex=f.filter(same);m=ex.length?ex:f}
   const cnt={};
   m.forEach(it=>{const k=it.layer+'|'+it.nt;cnt[k]=(cnt[k]||0)+1});
-  m.sort((a,b)=>(a.nt===nq?0:1)-(b.nt===nq?0:1)||a.tag.localeCompare(b.tag,undefined,{numeric:true,sensitivity:'base'})||a.layer.localeCompare(b.layer));
+  m.sort((a,b)=>(same(a)?0:1)-(same(b)?0:1)||a.tag.localeCompare(b.tag,undefined,{numeric:true,sensitivity:'base'})||a.layer.localeCompare(b.layer));
   return{list:m.slice(0,8).map(it=>({...it,dup:cnt[it.layer+'|'+it.nt]>1})),n:m.length};
 }
 function qsSub(it){
   const o=it.kind==='p'?it.ref:(it.ref.props||{}),k=Object.keys(o).find(x=>/^chainage$/i.test(x.trim()));
   return k&&o[k]!=null&&String(o[k]).trim()!==''?k.trim()+' '+o[k]:'';
 }
-function qsClose(){if(QS.dd)QS.dd.hidden=true;QS.items=[];QS.sel=-1;$('qgo').setAttribute('aria-expanded','false')}
+function qsClose(){clearTimeout(qsT);if(QS.dd)QS.dd.hidden=true;QS.items=[];QS.sel=-1;$('qgo').setAttribute('aria-expanded','false')}
 function qsRender(){
   if(!QS.dd){QS.dd=document.createElement('div');QS.dd.className='qs-dd';QS.dd.setAttribute('role','listbox');QS.dd.hidden=true;$('qgoBox').appendChild(QS.dd);
-    QS.dd.addEventListener('pointerdown',e=>{const it=e.target.closest('.qs-it');if(!it)return;e.preventDefault();qsGo(QS.items[+it.dataset.i])})}
+    QS.dd.addEventListener('pointerdown',e=>{const it=e.target.closest('.qs-it');if(!it){const c=e.target.closest('.qs-clr');if(c){e.preventDefault();
+      if(c.dataset.sure!=='1'){c.dataset.sure='1';c.textContent=B('اضغط مرة أخرى للتأكيد','Press again to confirm');setTimeout(()=>{c.dataset.sure='';c.textContent=B('حذف الكل','Delete all')},3000);return}
+      map.closePopup();qsPinSet([]);markDirty();qsClose()}return}
+    e.preventDefault();const o=QS.items[+it.dataset.i];
+    if(e.target.closest('.qs-del')){qsPinDel(o.saved);qsUpdate();return}qsPick(o)})}
   const dd=QS.dd;if(!QS.items.length){dd.hidden=true;return}
+  if(QS.items[0].saved){
+    const del=B('حذف الدبوس','Delete pin');
+    dd.innerHTML='<div class="qs-hd"><span>'+B('الدبابيس المحفوظة','Saved pins')+' ('+QS.items.length+')</span><button type="button" class="qs-clr">'+B('حذف الكل','Delete all')+'</button></div><div class="qs-scr">'+QS.items.map((o,i)=>'<div class="qs-it qs-sv'+(i===QS.sel?' on':'')+'" role="option" aria-selected="'+(i===QS.sel)+'" data-i="'+i+'"><span class="qs-t">'+esc(o.saved.tag)+'</span><span class="qs-s" dir="auto">'+esc(o.saved.pipe||o.saved.layer)+'</span><button type="button" class="qs-del" aria-label="'+del+'" title="'+del+'">×</button></div>').join('')+'</div>';
+    dd.hidden=false;$('qgo').setAttribute('aria-expanded','true');const w=dd.querySelector('.qs-it.on');if(w)w.scrollIntoView({block:'nearest'});return}
   dd.innerHTML=QS.items.map((it,i)=>{const sub=qsSub(it);return '<div class="qs-it'+(i===QS.sel?' on':'')+'" role="option" aria-selected="'+(i===QS.sel)+'" data-i="'+i+'"><span class="qs-t">'+esc(it.tag)+(it.dup?'<span class="qs-dup">'+B('مكرّر','duplicate')+'</span>':'')+'</span><span class="qs-s" dir="auto">'+esc(it.pipe||it.layer)+(sub?' · '+esc(sub):'')+'</span></div>'}).join('')+(QS.n>QS.items.length?'<div class="qs-more">'+B('و '+(QS.n-QS.items.length)+' نتيجة أخرى. اكتب أكثر لتضييق البحث.','+ '+(QS.n-QS.items.length)+' more. Type more to narrow the search.')+'</div>':'');
   dd.hidden=false;$('qgo').setAttribute('aria-expanded','true');
   const on=dd.querySelector('.qs-it.on');if(on)on.scrollIntoView({block:'nearest'});
 }
+const qsPick=o=>{if(o)o.saved?qsPinGo(o.saved):qsGo(o)};
 function qsUpdate(){
-  const v=$('qgo').value.trim();if(!v){qsClose();return}
+  const v=$('qgo').value.trim();if(!v){if(!qsPins.length){qsClose();return}QS.items=qsPins.slice().reverse().map(p=>({saved:p}));QS.n=0;QS.sel=-1;qsRender();return}
   const r=qsFind(v);QS.items=r.list;QS.n=r.n;QS.sel=-1;qsRender();
+}
+/* v2.27: دبابيس الـTags التي بُحث عنها. تُحفظ مع المشروع وتبقى حتى يحذفها المستخدم */
+function qsPinSize(p){const m=String(p.pipe||p.layer||'').match(/^\s*(\d+(?:\.\d+)?)\s*(?:"|”|″|''|in(?![a-z]))/i);return m?m[1]+'"':''}
+const qsAt=(p,c)=>!!c&&Math.abs(c[0]-p.lat)<1e-7&&Math.abs(c[1]-p.lng)<1e-7;
+function qsPinDraw(){
+  qsPinL.clearLayers();
+  qsPins.forEach(p=>{
+    const z=qsPinSize(p),del=B('حذف الدبوس','Delete pin');
+    const m=L.marker([p.lat,p.lng],{pane:'pins',keyboard:false,zIndexOffset:p===qsPinNew?3000:2000,icon:L.divIcon({className:'srch-pin'+(p===qsPinNew?' new':''),iconSize:[34,44],iconAnchor:[17,44],
+      html:'<svg viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C17 43 32 26 32 16A15 15 0 0 0 2 16C2 26 17 43 17 43Z"/><circle cx="17" cy="16" r="5.5"/></svg><span class="srch-chip" dir="ltr"><b>'+esc(p.tag)+(z?' <i>'+esc(z)+'</i>':'')+'</b><button type="button" aria-label="'+del+'" title="'+del+'">×</button></span>'})});
+    m.on('click',e=>{const t=e.originalEvent&&e.originalEvent.target;if(t&&t.closest&&t.closest('button'))qsPinDel(p);else qsPinPop(p)});
+    m.addTo(qsPinL);
+  });
+}
+let qsPinNew=null;
+function qsPinDel(p){map.closePopup();qsPins=qsPins.filter(x=>x!==p);if(qsPinNew===p)qsPinNew=null;qsPinDraw();markDirty()}
+function qsPinOn(it,pos){
+  let p=qsPins.find(x=>x.tag===it.tag&&qsAt(x,pos));
+  if(!p){p={tag:it.tag,pipe:it.pipe||'',layer:it.layer,lat:+pos[0],lng:+pos[1]};qsPins.push(p);markDirty()}
+  qsPinNew=p;qsPinDraw();return p;
+}
+function qsPinSet(a){qsPins=(Array.isArray(a)?a:[]).filter(p=>p&&isFinite(p.lat)&&isFinite(p.lng)).map(p=>({tag:String(p.tag||''),pipe:String(p.pipe||''),layer:String(p.layer||''),lat:+p.lat,lng:+p.lng}));qsPinNew=null;qsPinDraw()}
+/* بيانات النقطة تُفتح فوق الدبوس حتى لا تغطيه */
+map.on('popupopen',e=>{
+  const o=e.popup,ll=o.getLatLng(),on=ll&&qsPins.some(p=>qsAt(p,[ll.lat,ll.lng]));
+  if(on===!!o._gxUp)return;
+  if(on){o._gxOff=o.options.offset;o.options.offset=L.point(0,-42)}else o.options.offset=o._gxOff;
+  o._gxUp=on;o.update();
+});
+function qsPinPop(p){
+  const at=shown.filter(s=>qsAt(p,s.c)),x=at.find(s=>Object.values(s.r).some(v=>String(v).trim()===p.tag))||at[0];
+  if(x){if(typeof ptsCluster!=='undefined'&&ptsCluster&&map.hasLayer(ptsCluster)&&ptsCluster.zoomToShowLayer)ptsCluster.zoomToShowLayer(x.m,()=>x.m.openPopup());else x.m.openPopup();return}
+  let lay=null;impL.eachLayer(g=>{if(!lay&&g._f){const c=labGeo(g._f).pos;if(c&&qsAt(p,[c.lat??c[0],c.lng??c[1]]))lay=g}});
+  if(lay){lay.openPopup(L.latLng(p.lat,p.lng));return}
+  L.popup({maxWidth:320}).setLatLng([p.lat,p.lng]).setContent('<div dir="auto" style="font:12px sans-serif"><b>'+esc(p.tag)+'</b><br>'+esc(p.pipe||p.layer)+'</div>'+info(p.lat,p.lng)).openOn(map);
+}
+/* فتح دبوس محفوظ من القائمة: يُظهر طبقته إن كانت مخفية */
+function qsPinGo(p){
+  qsClose();QS.idx=qsBuild();
+  const it=QS.idx.find(i=>i.tag===p.tag&&i.layer===p.layer&&(i.kind!=='p'||qsAt(p,coord(i.ref))));
+  if(it){qsGo(it);return}
+  map.setView([p.lat,p.lng],Math.max(map.getZoom(),17));setTimeout(()=>qsPinPop(p),350);
 }
 function qsGo(it){
   if(!it)return;qsClose();
@@ -5073,12 +5167,13 @@ function qsGo(it){
     let x=shown.find(s=>s.r===it.ref);
     if(!x){$('cfilt').value='';draw(false);x=shown.find(s=>s.r===it.ref)}
     map.setView(pos,Math.max(map.getZoom(),17));
-    if(x)after=()=>{if(typeof ptsCluster!=='undefined'&&ptsCluster&&map.hasLayer(ptsCluster)&&ptsCluster.zoomToShowLayer)ptsCluster.zoomToShowLayer(x.m,()=>x.m.openPopup());else x.m.openPopup()};
+    if(x)after=()=>qsPinPop(pin);
   }else{
     const g=labGeo(it.ref);pos=g.pos;let lay=null;impL.eachLayer(q=>{if(q._f===it.ref)lay=q});
     if(lay&&lay.getBounds)map.fitBounds(lay.getBounds().pad(.3),{maxZoom:17});else map.setView(pos,Math.max(map.getZoom(),16));
-    if(lay)after=()=>lay.openPopup(L.latLng(pos));
+    if(lay)after=()=>qsPinPop(pin);
   }
+  const ps=L.latLng(pos),pin=qsPinOn(it,[ps.lat,ps.lng]);
   const ring=L.marker(pos,{icon:L.divIcon({className:'srch-pulse',html:'<i></i>',iconSize:[46,46],iconAnchor:[23,23]}),interactive:false,keyboard:false,zIndexOffset:1000}).addTo(map);
   setTimeout(()=>ring.remove(),5200);
   if(after)setTimeout(after,350);
@@ -5086,7 +5181,8 @@ function qsGo(it){
 }
 $('qgo').setAttribute('aria-autocomplete','list');$('qgo').setAttribute('aria-expanded','false');
 $('qgo').addEventListener('input',()=>{clearTimeout(qsT);qsT=setTimeout(qsUpdate,60)});
-$('qgo').addEventListener('focus',()=>{QS.idx=null;if($('qgo').value.trim())qsUpdate()});
+$('qgo').addEventListener('focus',()=>{QS.idx=null;qsUpdate()});
+$('qgo').addEventListener('click',()=>{if(!QS.items.length)qsUpdate()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#qgoBox'))qsClose()});
 $('qgo').addEventListener('keydown',e=>{
   const k=e.key;
@@ -5095,8 +5191,9 @@ $('qgo').addEventListener('keydown',e=>{
     let n=QS.sel+(k==='ArrowDown'?1:-1);if(n>=QS.items.length)n=-1;if(n<-1)n=QS.items.length-1;QS.sel=n;qsRender();return}
   if(k==='Escape'){qsClose();return}
   if(k!=='Enter')return;
-  const v=$('qgo').value.trim();if(!v)return;
-  if(QS.sel>=0&&QS.items[QS.sel]){qsGo(QS.items[QS.sel]);return}
+  const v=$('qgo').value.trim();
+  if(QS.sel>=0&&QS.items[QS.sel]){qsPick(QS.items[QS.sel]);return}
+  if(!v)return;
   const r0=qsFind(v),coordLike=/^[\s\d.,;،°'"′″NSEWnsew+\-–:/]+$/.test(v);
   if(!coordLike&&r0.list.length){qsGo(r0.list[0]);return}
   if(!coordLike&&!/\b(utm|zone|east|north|e|n)\b\s*[:=]?\s*\d/i.test(v)){toast(B('لا يوجد Tag يبدأ بـ «'+v+'»'+(v.split(/[\s,;،]+/).length>1?' على هذا الأنبوب.':'.'),'No tag starts with “'+v+'”'+(v.split(/[\s,;،]+/).length>1?' on that pipeline.':'.')),4500);return}
@@ -5108,6 +5205,374 @@ $('qgo').addEventListener('keydown',e=>{
     else toast(x.message,4000);
   }
 });
+
+/* ---------- v2.28: نافذة تخطيط الخريطة (معاينة حية + وسيلة إيضاح قابلة للتعديل + PDF/PNG) ---------- */
+/* الورقة تُرسم مباشرة على canvas من البيانات نفسها (لا لقطة شاشة)، فالمقياس والدقة صحيحان على الورق */
+let lyS=null,lyOv=null,lyV=null,lyGen=0;
+const LYMM={a4:[210,297],a3:[297,420]},LYSC=[250,500,1000,2000,2500,5000,7500,10000,15000,20000,25000,50000,75000,100000,200000,250000,500000,1000000];
+const lyRow=(k,a)=>({k,v:'',a:a||''});
+function lyDefault(){
+  let o={};try{o=JSON.parse(localStorage.getItem('gx_ly')||'{}')||{}}catch(_){}
+  return{paper:o.paper==='a3'?'a3':'a4',ori:o.ori==='p'?'p':'l',title:null,sub:'',note:'',scale:'fit',legPos:o.legPos||'side',legTitle:'',leg:[],cnt:false,near:true,bg:'cur',labels:true,pins:true,log:true,north:true,bar:true,grid:o.grid||'none',logo:typeof o.logo==='string'?o.logo:'',dpi:200,
+    block:Array.isArray(o.block)&&o.block.length?o.block.map(r=>lyRow(String(r.k||''),r.a)):[lyRow(B('رقم المخطط','Drawing no.')),lyRow(B('المراجعة','Revision')),lyRow(B('إعداد','Prepared by')),lyRow(B('تدقيق','Checked by')),lyRow(B('التاريخ','Date'),'date'),lyRow(B('المقياس','Scale'),'scale'),lyRow(B('نظام الإحداثيات','Coordinates'),'crs')]};
+}
+/* قراءة ما حُفظ مع المشروع (قد يأتي من ملف خارجي فنتحقق من كل قيمة) */
+function lyLoad(o){
+  if(!o||typeof o!=='object'){lyS=null;return}
+  const d=lyDefault(),s=v=>String(v==null?'':v).slice(0,400),pick=(v,a,x)=>a.includes(v)?v:x;
+  lyS={paper:pick(o.paper,['a4','a3'],'a4'),ori:pick(o.ori,['l','p'],'l'),title:o.title==null?null:s(o.title),sub:s(o.sub),note:s(o.note),scale:+o.scale>0?+o.scale:'fit',legPos:pick(o.legPos,['side','tl','tr','bl','br','none'],'side'),legTitle:s(o.legTitle),
+    leg:(Array.isArray(o.leg)?o.leg:[]).filter(x=>x&&x.k).map(x=>({k:String(x.k),n:x.n==null?null:s(x.n),on:x.on!==false})),cnt:!!o.cnt,near:o.near!==false,bg:pick(o.bg,['cur','none',...Object.keys(BASES)],'cur'),
+    labels:o.labels!==false,pins:o.pins!==false,log:o.log!==false,north:o.north!==false,bar:o.bar!==false,grid:pick(o.grid,['none','utm','ll'],'none'),logo:/^data:image\//.test(o.logo||'')?o.logo:'',dpi:pick(+o.dpi,[150,200,300],200),
+    block:Array.isArray(o.block)?o.block.map(r=>({k:s(r&&r.k),v:s(r&&r.v),a:pick(r&&r.a,['date','scale','crs'],'')})):d.block};
+}
+function lyKeep(){
+  markDirty();
+  try{localStorage.setItem('gx_ly',JSON.stringify({paper:lyS.paper,ori:lyS.ori,legPos:lyS.legPos,grid:lyS.grid,logo:lyS.logo,block:lyS.block.map(r=>({k:r.k,a:r.a}))}))}catch(_){}
+}
+/* إعادة تسمية طبقة: تعديلات وسيلة الإيضاح تتبع الاسم الجديد */
+function lyRenamed(a,b){if(lyS)lyS.leg.forEach(x=>{if(x.k.slice(2)===a&&/^[plg]\|/.test(x.k))x.k=x.k.slice(0,2)+b})}
+const lyNice=n=>{const p=Math.pow(10,Math.floor(Math.log10(n)));for(const k of[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10])if(k*p>=n*.999)return k*p;return n};
+const lyMerc=c=>L.Projection.SphericalMercator.project(L.latLng(c));
+const lyClean=n=>String(n).replace(/_/g,' ').replace(/\s+/g,' ').trim();
+/* عناصر وسيلة الإيضاح من الطبقات الظاهرة، ثم تطبيق الأسماء والترتيب والإخفاء */
+function lyLegend(all){
+  const a=[],cat=$('ccol').value?[...$('legend').querySelectorAll('i.sw')]:[];
+  layers.filter(l=>l.visible).forEach(l=>{
+    const c=layCount(l),np=shown.filter(x=>x.r.Layer===l.name).length,many=((np&&!cat.length?1:0)+(c.li?1:0)+(c.po?1:0))>1,nm=w=>lyClean(l.name)+(many?' — '+w:'');
+    if(np&&!cat.length)a.push({k:'p|'+l.name,t:'dot',c:ptCol(l),sh:l.sym.shape,def:nm(B('نقاط','points')),n:np});
+    if(c.li)a.push({k:'l|'+l.name,t:'line',c:l.color,w:l.sym.weight,d:l.sym.dash,def:nm(B('خطوط','lines')),n:c.li});
+    if(c.po)a.push({k:'g|'+l.name,t:'box',c:l.color,w:Math.min(l.sym.weight,4),d:l.sym.dash,f:l.sym.fillOp,def:nm(B('مضلعات','polygons')),n:c.po});
+  });
+  cat.forEach(i=>{const x=(i.parentElement.textContent||'').trim();a.push({k:'c|'+x,t:'dot',c:i.style.backgroundColor||'#0b5d7a',sh:'circle',def:x})});
+  if(!layers.length&&shown.length&&!cat.length)a.push({k:'x|pts',t:'dot',c:'#0b5d7a',sh:'circle',def:B('نقاط','Points'),n:shown.length});
+  if(drawn.length)a.push({k:'x|drawn',t:'line',c:'#f08c00',w:3,def:B('مرسوم','Drawn'),n:drawn.length});
+  if(bufs.length)a.push({k:'x|buf',t:'box',c:bufs[0].col||'#e8590c',w:2,f:.2,def:B('منطقة Buffer','Buffer'),n:bufs.length});
+  if(lyS.pins&&qsPins.length)a.push({k:'x|pin',t:'pin',c:'#d92d20',def:B('موقع محدّد','Marked location'),n:qsPins.length});
+  a.forEach((x,i)=>{const j=lyS.leg.findIndex(q=>q.k===x.k),q=lyS.leg[j];x.o=j<0?1e4+i:j;x.on=q?q.on:true;x.name=q&&q.n!=null&&q.n!==''?q.n:x.def});
+  a.sort((p,q)=>p.o-q.o);
+  return all?a:a.filter(x=>x.on&&(!lyS.near||!lyV.see||lyV.see(x)));
+}
+/* هل للعنصر شيء داخل إطار الخريطة؟ (مقارنة بحدود كل عنصر) */
+function lySee(L0,D){
+  const c0=lyMerc(lyV.c),u=D/1000/Math.cos(lyV.c[0]*Math.PI/180),w=L0.map.w*u/2,h=L0.map.h*u/2,a=L.Projection.SphericalMercator.unproject(L.point(c0.x-w,c0.y-h)),b=L.Projection.SphericalMercator.unproject(L.point(c0.x+w,c0.y+h)),
+    pt=(y,x)=>y>=a.lat&&y<=b.lat&&x>=a.lng&&x<=b.lng,geo=c=>{let s=90,n=-90,e=-180,v=180;c.forEach(p=>{s=Math.min(s,p[0]);n=Math.max(n,p[0]);v=Math.min(v,p[1]);e=Math.max(e,p[1])});return n>=a.lat&&s<=b.lat&&e>=a.lng&&v<=b.lng};
+  const on={};shown.forEach(x=>{if(pt(x.c[0],x.c[1])){on['p|'+x.r.Layer]=1;const cc=$('ccol').value;if(cc)on['c|'+String(x.r[cc]).trim()]=1;on['x|pts']=1}});
+  impGeo.forEach(f=>{const k=(f.t==='Line'?'l|':'g|')+f.layer;if(!on[k]&&geo(f.c))on[k]=1});
+  if(drawn.some(d=>geo(d.pts)))on['x|drawn']=1;if(bufs.some(d=>geo(d.ring)))on['x|buf']=1;if(qsPins.some(p=>pt(p.lat,p.lng)))on['x|pin']=1;
+  return x=>!!on[x.k];
+}
+const lyAuto={date:()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},scale:D=>'1:'+Math.round(D).toLocaleString('en'),crs:()=>{const u=toUTM(lyV.c[0],lyV.c[1]);return'WGS 84 / UTM '+u.z+(u.s?'S':'N')}};
+/* توزيع الورقة بالمليمتر */
+function lyLayout(g,mm){
+  const s=lyS,[a,b]=LYMM[s.paper],PW=s.ori==='l'?b:a,PH=s.ori==='l'?a:b,f=s.paper==='a3'?1.25:1,M=8*f,ar=LANG!=='en',land=s.ori==='l';
+  const title=(s.title==null?curName:s.title)||'',sub=s.sub.trim();
+  const hh=(title.trim()?8.5*f:0)+(sub?6*f:0),head=Math.max(hh,s.logo?14*f:0),y0=M+(head?head+2.5*f:0),y1=PH-M-5*f;
+  const rows=s.block.map(r=>({k:r.k,v:r.v.trim()||(r.a?lyAuto[r.a](lyV.D||1):'')})).filter(r=>r.v),side=s.legPos==='side',leg=s.legPos==='none'?[]:lyLegend();
+  const need=(side&&leg.length)||rows.length||s.note.trim();let map={x:M,y:y0,w:PW-2*M,h:y1-y0},pan=null;
+  const hasL=side&&leg.length,rail=need&&land&&hasL,nc=Math.min(land?3:2,Math.max(1,rows.length));
+  if(rail){const w=(s.paper==='a3'?86:64);pan={x:ar?M:PW-M-w,y:y0,w,h:y1-y0};map.w-=w+3*f;if(ar)map.x=M+w+3*f}
+  else if(need){const h=hasL?Math.min((y1-y0)*.38,Math.max((11+leg.length*5.6)*f,(rows.length*5.4+(s.note.trim()?16:0))*f)):Math.max(Math.ceil(rows.length/nc)*5.4*f,s.note.trim()?16*f:0);pan={x:M,y:y1-h,w:PW-2*M,h};map.h-=h+3*f}
+  return{PW,PH,f,M,ar,land,rail,nc,title,sub,head,hh,map,pan,rows,leg,side};
+}
+/* المقياس: مقام المقياس عند مركز الخريطة. «ملاءمة» تُقرَّب لأعلى إلى رقم مناسب */
+function lyScale(L0){
+  if(lyS.scale!=='fit')return lyS.scale;
+  const a=lyMerc(lyV.b.getSouthWest()),b=lyMerc(lyV.b.getNorthEast()),cs=Math.cos(lyV.c[0]*Math.PI/180);
+  return Math.max(50,lyNice(Math.max((b.x-a.x)/L0.map.w,(b.y-a.y)/L0.map.h,.0001)*cs*1000));
+}
+/* البلاطات: تُحمَّل بصلاحية CORS حتى يُسمح بالتصدير. إن رفضها مصدر الخلفية نستعمل Esri تلقائيًا */
+const lyTC=new Map();
+function lyTile(u,again){
+  let p=lyTC.get(u);if(p)return p;
+  p={img:null,done:false};p.wait=new Promise(ok=>{
+    const go=(src,last)=>{const im=new Image();im.crossOrigin='anonymous';let t=setTimeout(()=>fin(false),15000);
+      const fin=y=>{clearTimeout(t);im.onload=im.onerror=null;if(!y&&!last){go(src+(src.includes('?')?'&':'?')+'gx=1',true);return}p.img=y?im:null;p.done=true;ok(p)};
+      im.onload=()=>fin(true);im.onerror=()=>fin(false);im.src=src};go(u,!again)});
+  if(lyTC.size>900)for(const k of[...lyTC.keys()].slice(0,300))lyTC.delete(k);
+  lyTC.set(u,p);return p;
+}
+let lyBad=new Set();
+function lyBases(){
+  const a=[];
+  if(lyS.bg==='none')return a;
+  if(lyS.bg==='cur'){
+    Object.values(BASES).forEach(t=>{if(map.hasLayer(t))a.push(t)});
+    try{if(wbLayer&&map.hasLayer(wbLayer))a.push(wbLayer)}catch(_){}
+    if(map.hasLayer(lab))a.push(lab);
+  }else a.push(BASES[lyS.bg]);
+  const o=[];a.forEach(t=>{const u=lyBad.has(t)?img:t;if(!lyBad.has(u)&&!o.includes(u))o.push(u)});return o;
+}
+function lyTiles(t,box,res){
+  const o=t.options,R0=2*Math.PI*6378137,css=res*lyV.q;let z=Math.round(Math.log2(R0/256/css)+.45);z=Math.max(1,Math.min(o.maxNativeZoom||19,z));
+  let r;for(;;z--){const sz=R0/Math.pow(2,z),x0=Math.floor((box[0]+R0/2)/sz),x1=Math.floor((box[2]+R0/2)/sz),y0=Math.floor((R0/2-box[3])/sz),y1=Math.floor((R0/2-box[1])/sz);r={z,sz,x0,x1,y0,y1};if((x1-x0+1)*(y1-y0+1)<=260||z<=1)break}
+  const out=[],n=Math.pow(2,r.z);
+  for(let y=r.y0;y<=r.y1;y++)for(let x=r.x0;x<=r.x1;x++){if(y<0||y>=n)continue;const X=((x%n)+n)%n,sd=o.subdomains||'abc';
+    out.push({u:L.Util.template(t._url,Object.assign({},o,{r:'',s:sd[Math.abs(X+y)%sd.length],x:X,y,z:r.z})),mx:x*r.sz-R0/2,my:R0/2-y*r.sz,sz:r.sz})}
+  return out;
+}
+/* رسم الورقة كاملة على cv بدقة dpi. يعيد قائمة البلاطات غير المكتملة */
+function lyDraw(cv,dpi,logoIm){
+  const s=lyS,mm=dpi/25.4;lyV.see=null;let L0=lyLayout(),D=lyScale(L0);if(s.near){lyV.see=lySee(L0,D);L0=lyLayout();D=lyScale(L0)}lyV.D=D;const{PW,PH,f,M,ar}=L0;
+  L0.rows=s.block.map(r=>({k:r.k,v:r.v.trim()||(r.a?lyAuto[r.a](D):'')})).filter(r=>r.v);
+  cv.width=Math.round(PW*mm);cv.height=Math.round(PH*mm);
+  const g=cv.getContext('2d'),INK='#14262e',MUTE='#4f636c',LINE='#8fa2aa',F='"Segoe UI","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif',q=dpi/96*.85*(s.paper==='a3'?1.12:1);
+  g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.lineJoin='round';g.lineCap='round';
+  const font=(sz,b)=>{g.font=(b?'600 ':'')+(sz*mm).toFixed(2)+'px '+F};
+  const cut=(t,w)=>{t=String(t);if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  const wrap=(t,w,n)=>{const out=[];String(t).split(/\n/).forEach(par=>{let ln='';par.split(/\s+/).forEach(x=>{const k=ln?ln+' '+x:x;if(ln&&g.measureText(k).width>w){out.push(ln);ln=x}else ln=k});out.push(ln)});if(out.length>n){out[n-1]=out.slice(n-1).join(' ');out.length=n}return out.map(x=>cut(x,w))};
+  g.textBaseline='middle';/* اتجاه كل نص حسب أول حرف فيه، حتى لا ينقلب 12" في الواجهة العربية */
+  const say=(t,x,y)=>{const c=String(t).match(/[A-Za-z\u0590-\u08FF]/);g.direction=c?(c[0]>'\u058F'?'rtl':'ltr'):'ltr';g.fillText(t,x,y)};
+  /* ---- الخريطة ---- */
+  const m=L0.map,X=m.x*mm,Y=m.y*mm,W=m.w*mm,H=m.h*mm,c0=lyMerc(lyV.c),cs=Math.cos(lyV.c[0]*Math.PI/180),k=mm*cs*1000/D,cx=X+W/2,cy=Y+H/2;
+  lyV.frame=[X/cv.width,Y/cv.height,W/cv.width,H/cv.height];lyV.k=k/cv.width;lyV.q=q;
+  const P=c=>{const p=lyMerc(c);return[cx+(p.x-c0.x)*k,cy-(p.y-c0.y)*k]},vis=(p,e)=>p[0]>=X-e&&p[0]<=X+W+e&&p[1]>=Y-e&&p[1]<=Y+H+e;
+  g.save();g.beginPath();g.rect(X,Y,W,H);g.clip();
+  const bases=lyBases(),miss=[],box=[c0.x-W/2/k,c0.y-H/2/k,c0.x+W/2/k,c0.y+H/2/k];
+  bases.forEach(t=>{g.globalAlpha=t.options.opacity==null?1:t.options.opacity;let ok=0,bad=0;
+    lyTiles(t,box,1/k).forEach(i=>{const p=lyTile(i.u,/google/.test(i.u));if(!p.done){miss.push(p);return}if(!p.img){bad++;return}ok++;
+      const x=Math.floor(cx+(i.mx-c0.x)*k),y=Math.floor(cy-(i.my-c0.y)*k),x2=Math.ceil(cx+(i.mx+i.sz-c0.x)*k),y2=Math.ceil(cy-(i.my-i.sz-c0.y)*k);g.drawImage(p.img,x,y,x2-x,y2-y)});
+    t._lyR=[ok,bad]});g.globalAlpha=1;
+  const line=(pts,close)=>{g.beginPath();pts.forEach((c,i)=>{const p=P(c);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});if(close)g.closePath()};
+  const txt=(t,x,y,o)=>{g.textAlign=o.al||'center';g.direction='ltr';if(o.halo){g.lineWidth=(o.hw||3)*q;g.strokeStyle='#fff';g.strokeText(t,x,y)}g.fillStyle=o.c||INK;g.fillText(t,x,y)};
+  const notes=[];
+  const path=l=>{const o=l.options;
+    if(l instanceof L.LayerGroup){l.eachLayer(path);return}
+    if(l instanceof L.CircleMarker&&!(l instanceof L.Circle)){const p=P(l.getLatLng());if(!vis(p,20*q))return;pathShape(g,o.shape||'circle',p[0],p[1],l.getRadius()*q);if(o.fill!==false&&o.fillOpacity!==0){g.globalAlpha=o.fillOpacity==null?.2:o.fillOpacity;g.fillStyle=o.fillColor||o.color;g.fill()}g.globalAlpha=o.opacity==null?1:o.opacity;g.setLineDash([]);if(o.stroke!==false){g.strokeStyle=o.color;g.lineWidth=o.weight*q;g.stroke()}g.globalAlpha=1;
+      const t=l.getTooltip&&l.getTooltip();if(t&&t.options.permanent&&typeof t.getContent()==='string')notes.push({x:p[0],y:p[1],t:t.getContent().replace(/<[^>]+>/g,''),sz:11,c:'#111',halo:true});return}
+    if(l instanceof L.Polyline){const poly=l instanceof L.Polygon,run=a=>{if(!a.length)return;if(Array.isArray(a[0])&&!(a[0] instanceof L.LatLng)&&typeof a[0][0]!=='number'){a.forEach(run);return}
+        line(a,poly);if(poly&&o.fill!==false){g.globalAlpha=o.fillOpacity==null?.2:o.fillOpacity;g.fillStyle=o.fillColor||o.color;g.fill()}
+        g.globalAlpha=o.opacity==null?1:o.opacity;g.setLineDash(o.dashArray?String(o.dashArray).split(/[ ,]+/).map(v=>+v*q):[]);g.strokeStyle=o.color;g.lineWidth=o.weight*q;g.stroke();g.setLineDash([]);g.globalAlpha=1};run(l.getLatLngs());return}
+    if(l instanceof L.Marker){const h=o.icon&&o.icon.options&&o.icon.options.className==='seglab'&&String(o.icon.options.html).match(/rotate\((-?[\d.]+)deg\)">([^<]*)/);if(h){const p=P(l.getLatLng());g.save();g.translate(p[0],p[1]);g.rotate(+h[1]*Math.PI/180);g.font='700 '+12*q+'px '+F;g.textAlign='center';g.lineWidth=3*q;g.strokeStyle='#000';g.strokeText(h[2],0,0);g.fillStyle='#fff';g.fillText(h[2],0,0);g.restore()}}
+  };
+  [bfL,impL,pathL,savedL,keptL,mLine,mPoly,midL,chL,chHL].forEach(l=>{if(map.hasLayer(l)&&(!l.getLatLngs||l.getLatLngs().flat(3).length))path(l)});
+  shown.forEach(x=>{const e=notes.length;path(x.m);notes.length=e});
+  /* شبكة الإحداثيات */
+  if(s.grid!=='none')lyGrid(g,{P,X,Y,W,H,mm,f,txt,font,inv:(x,y)=>{const l=L.Projection.SphericalMercator.unproject(L.point(c0.x+(x-cx)/k,c0.y-(y-cy)/k));return[l.lat,l.lng]},D});
+  /* الملصقات بدون تراكب */
+  const occ=[],hit=r=>occ.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1]);
+  const put=(n,mid)=>{const ls=String(n.t).split('\n'),sz=n.sz*q;g.font='500 '+sz+'px '+F;const w=Math.max(...ls.map(t=>g.measureText(t).width))+2*q,h=ls.length*sz*1.2,e=(n.r||6)*q+2*q;
+    const tr=mid?[[0,0]]:[[0,-e-h/2],[0,e+h/2],[e+w/2,0],[-e-w/2,0]];
+    for(const[dx,dy]of tr){const x=n.x+dx,y=n.y+dy,r=[x-w/2,y-h/2,x+w/2,y+h/2];if(r[0]<X||r[2]>X+W||r[1]<Y||r[3]>Y+H||hit(r))continue;occ.push(r);ls.forEach((t,i)=>txt(t,x,y-h/2+sz*(.6+i*1.2),{halo:n.halo,c:n.c}));return}};
+  /* الدبابيس والنقاط المرقّمة تحجز مكانها أولًا */
+  const pins=s.pins?qsPins.map(p=>({p,xy:P([p.lat,p.lng])})).filter(o=>vis(o.xy,0)):[],logs=s.log?visits.map((v,i)=>({v,i,xy:P([v.lat,v.lon])})).filter(o=>vis(o.xy,0)):[];
+  pins.forEach(o=>{const z=qsPinSize(o.p),t=o.p.tag+(z?' '+z:'');g.font='700 '+12*q+'px '+F;o.t=t;o.w=g.measureText(t).width+14*q;const[x,y]=o.xy;occ.push([x-15*q,y-42*q,x+15*q,y+4*q],[x-o.w/2,y+8*q,x+o.w/2,y+27*q])});
+  logs.forEach(o=>{const[x,y]=o.xy;occ.push([x-12*q,y-12*q,x+12*q,y+12*q])});
+  if(s.labels){
+    layers.forEach(l=>{if(!l.visible)return;const lb=labOf(l);if(!lb.on)return;const nw=lb.sel.length>0,av=nw?labAvail(l):null,st={sz:+lb.size||12,c:lb.color||'#111',halo:lb.halo};
+      if(lb.pts)shown.forEach(x=>{if(x.r.Layer!==l.name)return;const p=P(x.c);if(!vis(p,0))return;const t=nw?labText(x.r,x.c[0],x.c[1],{props:x.r,no:x.i+1,chain:x.chain},lb,av):lbl(x);if(!t||pins.some(o=>Math.hypot(o.xy[0]-p[0],o.xy[1]-p[1])<2*q))return;put({x:p[0],y:p[1],t,r:l.sym.size,...st})});
+      if(nw)impGeo.forEach((G,i)=>{if(G.layer!==l.name||!(G.t==='Line'?lb.lines:lb.polys))return;const a=labGeo(G),p=P(a.pos);if(!vis(p,0))return;const t=labText(null,a.pos[0],a.pos[1],{props:G.props||{},no:i+1,len:a.len,area:a.area},lb,av);if(t)put({x:p[0],y:p[1],t,...st},true)});
+    });
+    notes.forEach(n=>put(n));
+  }
+  logs.forEach(({v,i,xy:[x,y]})=>{g.beginPath();g.arc(x,y,11*q,0,7);g.fillStyle='#d9480f';g.fill();g.strokeStyle='#fff';g.lineWidth=2*q;g.stroke();g.font='700 '+12*q+'px '+F;txt(String(i+1),x,y+.5*q,{c:'#fff'});if(v.name)put({x,y,t:v.name,sz:12,c:INK,halo:true,r:12})});
+  const pin=(x,y,z)=>{g.save();g.translate(x-17*z,y-43*z);g.scale(z,z);const p=new Path2D('M17 43C17 43 32 26 32 16A15 15 0 0 0 2 16C2 26 17 43 17 43Z');g.fillStyle='#d92d20';g.fill(p);g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke(p);g.beginPath();g.arc(17,16,5.5,0,7);g.fillStyle='#fff';g.fill();g.restore()};
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+  pins.forEach(o=>{const[x,y]=o.xy;pin(x,y,q);rr(x-o.w/2,y+8*q,o.w,19*q,5*q);g.fillStyle='#d92d20';g.fill();g.strokeStyle='#fff';g.lineWidth=1.2*q;g.stroke();g.font='700 '+12*q+'px '+F;txt(o.t,x,y+18*q,{c:'#fff'})});
+  /* ---- وسيلة الإيضاح ---- */
+  const legT=s.legTitle.trim()||B('وسيلة الإيضاح','Legend');
+  const legend=(x,y,w,h,dry)=>{ /* mm؛ يصغّر الخط إن لم تكفِ المساحة. dry يعيد الارتفاع */
+    const items=L0.leg.map(i=>({...i,name:i.name+(s.cnt&&i.n!=null?' ('+i.n+')':'')}));let z=f,plan,tot;
+    for(;;z*=.93){font(3*z);plan=items.map(i=>wrap(i.name,(w-14*z)*mm,2));tot=7.5*z+plan.reduce((a,p)=>a+(p.length>1?8.6:5.6)*z,0);if(tot<=h||z<f*.5)break}
+    if(dry)return tot;
+    font(3.6*z,true);g.textAlign=ar?'right':'left';g.fillStyle=INK;const ex=ar?(x+w-2.5*z):x+2.5*z;say(cut(legT,(w-5*z)*mm),ex*mm,(y+4*z)*mm);let yy=y+7.5*z;
+    for(let n=0;n<items.length;n++){const i=items[n],hh=(plan[n].length>1?8.6:5.6)*z;if(yy+hh>y+h+.5)break;const sx=(ar?x+w-10.5*z:x+2.5*z)*mm,sw=8*z*mm,my=(yy+hh/2)*mm,u=z*mm*.2646;
+      g.setLineDash([]);
+      if(i.t==='dot'){pathShape(g,i.sh||'circle',sx+sw/2,my,1.5*z*mm);if(isLineShape(i.sh)){g.strokeStyle=i.c;g.lineWidth=.7*z*mm;g.stroke()}else{g.fillStyle=i.c;g.fill();g.strokeStyle='rgba(20,38,46,.45)';g.lineWidth=.2*z*mm;g.stroke()}}
+      else if(i.t==='pin')pin(sx+sw/2,my+2.2*z*mm,z*mm*.1);
+      else{if(i.d)g.setLineDash(String(i.d).split(/[ ,]+/).map(v=>+v*u*.8));g.strokeStyle=i.c;g.lineWidth=Math.max(1.5,i.w||3)*u;g.lineCap='butt';if(i.t==='line'){g.beginPath();g.moveTo(sx,my);g.lineTo(sx+sw,my);g.stroke()}else{g.globalAlpha=i.f==null?.2:i.f;g.fillStyle=i.c;g.fillRect(sx,my-1.8*z*mm,sw,3.6*z*mm);g.globalAlpha=1;g.strokeRect(sx,my-1.8*z*mm,sw,3.6*z*mm)}g.setLineDash([]);g.lineCap='round'}
+      font(3*z);g.textAlign=ar?'right':'left';g.fillStyle=INK;plan[n].forEach((t,j)=>say(t,(ar?x+w-12.5*z:x+12.5*z)*mm,my+(j-(plan[n].length-1)/2)*3.5*z*mm));yy+=hh}
+  };
+  const panelBox=(x,y,w,h)=>{g.fillStyle='rgba(255,255,255,.94)';g.fillRect(x*mm,y*mm,w*mm,h*mm);g.strokeStyle=INK;g.lineWidth=.2*mm;g.strokeRect(x*mm,y*mm,w*mm,h*mm)};
+  const pos=s.legPos;
+  if(!L0.side&&L0.leg.length){font(3*f);const w=Math.min(m.w*.45,Math.max(34*f,17*f+Math.max(...L0.leg.map(i=>g.measureText(i.name+(s.cnt?' (0000)':'')).width))/mm)),h=Math.min(m.h*.7,legend(0,0,w,m.h*.7,true)+2*f),x=pos[1]==='l'?m.x+3*f:m.x+m.w-w-3*f,y=pos[0]==='t'?m.y+3*f:m.y+m.h-h-3*f;panelBox(x,y,w,h);legend(x,y+.5*f,w,h-1*f)}
+  /* مقياس الرسم وسهم الشمال */
+  if(s.bar){let dist=1;for(let p=1;p<1e7;p*=10)for(const n of[1,2,4,5])if(n*p*1000/D<=46*f)dist=n*p;
+    const w=dist*1000/D,bw=w+20*f,x=pos==='bl'?m.x+m.w-bw-3*f:m.x+3*f,y=m.y+m.h-12.5*f;panelBox(x,y,bw,9.5*f);const x0=x+5*f,yb=y+5.6*f,u=dist>=1000?1000:1,un=dist>=1000?B('كم','km'):B('م','m');
+    for(let i=0;i<4;i++){g.fillStyle=i%2?'#fff':INK;g.fillRect((x0+w*i/4)*mm,yb*mm,w/4*mm,1.7*f*mm)}g.strokeStyle=INK;g.lineWidth=.2*mm;g.strokeRect(x0*mm,yb*mm,w*mm,1.7*f*mm);font(2.5*f);
+    [0,.5,1].forEach(v=>txt(String(+(dist*v/u).toFixed(3)),(x0+w*v)*mm,(y+3*f)*mm,{}));txt(un,(x0+w+3*f)*mm,(yb+.9*f)*mm,{al:'left'})}
+  if(s.north){const nx=pos==='tr'?m.x+9*f:m.x+m.w-9*f,ny=m.y+11*f;g.beginPath();g.arc(nx*mm,ny*mm,7.6*f*mm,0,7);g.fillStyle='rgba(255,255,255,.92)';g.fill();const p=(a,b)=>[(nx+a*f)*mm,(ny+b*f)*mm],tri=(a,c)=>{g.beginPath();a.forEach((v,i)=>{const z=p(v[0],v[1]);i?g.lineTo(z[0],z[1]):g.moveTo(z[0],z[1])});g.closePath();g.fillStyle=c;g.fill();g.strokeStyle=INK;g.lineWidth=.2*mm;g.stroke()};
+    tri([[0,-3],[2.4,5],[0,3.6]],INK);tri([[0,-3],[-2.4,5],[0,3.6]],'#fff');font(3.2*f,true);txt('N',nx*mm,(ny-5)*mm+(1-f)*mm*4,{})}
+  g.restore();g.setLineDash([]);g.strokeStyle=INK;g.lineWidth=.35*mm;g.strokeRect(X,Y,W,H);
+  /* ---- الترويسة والشعار ---- */
+  const al=ar?'right':'left',tx=(ar?PW-M:M)*mm;let lw=0;
+  if(logoIm){const h=13*f,r=logoIm.width/logoIm.height;lw=Math.min(45*f,h*r);const lh=lw/r;g.drawImage(logoIm,(ar?M:PW-M-lw)*mm,(M+(h-lh)/2)*mm,lw*mm,lh*mm)}
+  const tw=(PW-2*M-(lw?lw+4:0))*mm;let ty=M+(L0.head-L0.hh)/2;
+  if(L0.title.trim()){let z=6.2*f;font(z,true);while(g.measureText(L0.title).width>tw&&z>3.6*f){z*=.95;font(z,true)}g.textAlign=al;g.fillStyle=INK;say(cut(L0.title,tw),tx,(ty+4*f)*mm);ty+=8.5*f}
+  if(L0.sub){font(3.6*f);g.textAlign=al;g.fillStyle=MUTE;say(cut(L0.sub,tw),tx,(ty+2.6*f)*mm)}
+  /* ---- اللوحة ---- */
+  if(L0.pan){
+    const p=L0.pan,note=s.note.trim(),rh=5.4*f,hasL=L0.side&&L0.leg.length,strip=!L0.rail;
+    const box=(x,y,w,h)=>{g.strokeStyle=INK;g.lineWidth=.3*mm;g.strokeRect(x*mm,y*mm,w*mm,h*mm)},hl=(x,y,w)=>{g.strokeStyle=INK;g.lineWidth=.3*mm;g.beginPath();g.moveTo(x*mm,y*mm);g.lineTo((x+w)*mm,y*mm);g.stroke()};
+    const table=(x,y,w,rows)=>{const kw=w*.4;rows.forEach((r,i)=>{const yy=y+i*rh;g.strokeStyle=INK;g.lineWidth=.2*mm;g.strokeRect(x*mm,yy*mm,w*mm,rh*mm);const sx=ar?x+w-kw:x+kw;g.beginPath();g.moveTo(sx*mm,yy*mm);g.lineTo(sx*mm,(yy+rh)*mm);g.stroke();
+      g.textAlign=al;font(2.6*f);g.fillStyle=MUTE;say(cut(r.k,(kw-3.5*f)*mm),(ar?x+w-2*f:x+2*f)*mm,(yy+rh/2)*mm);font(2.8*f,true);g.fillStyle=INK;say(cut(r.v,(w-kw-3.5*f)*mm),(ar?sx-2*f:sx+2*f)*mm,(yy+rh/2)*mm)})};
+    const notes2=(x,y,w,n)=>{font(2.8*f);const nl=wrap(note,(w-6*f)*mm,n);g.textAlign=al;g.fillStyle=INK;nl.forEach((t,i)=>say(t,(ar?x+w-3*f:x+3*f)*mm,(y+4*f+i*4*f)*mm));return nl.length*4*f+4*f};
+    if(!strip){ /* لوحة جانبية: وسيلة الإيضاح ثم الملاحظات ثم الجدول */
+      const bh=L0.rows.length*rh;font(2.8*f);const nh=note?Math.min(6,wrap(note,(p.w-6*f)*mm,6).length)*4*f+4*f:0,by=p.y+p.h-bh;
+      if(hasL)legend(p.x,p.y+1.5*f,p.w,p.h-bh-nh-2.5*f);
+      if(note){hl(p.x,by-nh,p.w);notes2(p.x,by-nh,p.w,6)}
+      table(p.x,by,p.w,L0.rows);
+    }else{ /* شريط سفلي: أعمدة متجاورة */
+      const cols=[];if(hasL)cols.push(['leg',L0.rows.length||note?.5:1]);if(!hasL&&note)cols.push(['note',L0.rows.length?.34:1]);if(L0.rows.length||(hasL&&note))cols.push(['tab',hasL?.5:note?.66:1]);
+      let x=ar?p.x+p.w:p.x;cols.forEach(([t,fr],i)=>{const w=p.w*fr;if(ar)x-=w;if(i){const lx=ar?x+w:x;g.strokeStyle=INK;g.lineWidth=.3*mm;g.beginPath();g.moveTo(lx*mm,p.y*mm);g.lineTo(lx*mm,(p.y+p.h)*mm);g.stroke()}
+        if(t==='leg')legend(x,p.y+1.5*f,w,p.h-2.5*f);else if(t==='note')notes2(x,p.y,w,Math.max(1,Math.floor((p.h-3*f)/(4*f))));
+        else{const n=hasL?1:L0.nc,per=Math.ceil(L0.rows.length/n);if(hasL&&note)notes2(x,p.y,w,Math.max(1,Math.floor((p.h-per*rh-3*f)/(4*f))));
+          for(let c=0;c<n;c++){const q=L0.rows.slice(c*per,(c+1)*per),cw=w/n;table(ar?x+w-(c+1)*cw:x+c*cw,hasL?p.y+p.h-per*rh:p.y,cw,q)}}
+        if(!ar)x+=w});
+    }
+    box(p.x,p.y,p.w,p.h);
+  }
+  /* ---- التذييل ---- */
+  font(2.2*f);g.direction='ltr';g.fillStyle=MUTE;g.textAlign='left';const at=[...new Set(bases.filter(t=>t._lyR&&(t._lyR[0]||!t._lyR[1])).map(t=>t.options.attribution).filter(Boolean))].join(' | ');
+  g.fillText(cut(at,(PW-2*M-62*f)*mm),M*mm,(PH-M-1.5*f)*mm);g.textAlign='right';g.fillText('WGS 84  '+lyV.c[0].toFixed(5)+', '+lyV.c[1].toFixed(5)+'   '+lyAuto.scale(D)+' @ '+s.paper.toUpperCase(),(PW-M)*mm,(PH-M-1.5*f)*mm);
+  return{miss,bases};
+}
+function lyGrid(g,o){
+  const{P,X,Y,W,H,mm,f,txt,font,inv,D}=o,utm=lyS.grid==='utm',z0=toUTM(lyV.c[0],lyV.c[1]),df=def(z0.z,z0.s);
+  const to=c=>utm?proj4(df,[c[1],c[0]]):[c[1],c[0]],fr=(e,n)=>{if(!utm)return[n,e];const r=proj4(df,'EPSG:4326',[e,n]);return[r[1],r[0]]};
+  const cs=[];for(let i=0;i<=8;i++){const t=i/8;cs.push(to(inv(X+W*t,Y)),to(inv(X+W*t,Y+H)),to(inv(X,Y+H*t)),to(inv(X+W,Y+H*t)))}
+  const e0=Math.min(...cs.map(c=>c[0])),e1=Math.max(...cs.map(c=>c[0])),n0=Math.min(...cs.map(c=>c[1])),n1=Math.max(...cs.map(c=>c[1])),span=Math.max(e1-e0,n1-n0)/6;
+  const ST=utm?[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000]:[1,2,5,10,15,30,60,120,300,600,900,1800,3600,7200,18000,36000].map(v=>v/3600),st=ST.find(v=>v>=span)||ST[ST.length-1];
+  const lab=(v,ax)=>{if(utm)return Math.round(v).toLocaleString('en').replace(/,/g,' ')+(ax?' N':' E');const a=Math.abs(v)+1e-9,d=Math.floor(a),m=Math.floor((a-d)*60),s=Math.round(((a-d)*60-m)*60);return d+'°'+String(m).padStart(2,'0')+"'"+(st<1/60?String(s).padStart(2,'0')+'"':'')+(ax?(v<0?'S':'N'):(v<0?'W':'E'))};
+  g.save();const tg=[];
+  const run=(ax,v)=>{const a=ax?e0:n0,b=ax?e1:n1,pt=[];for(let i=0;i<=24;i++){const t=a+(b-a)*i/24;pt.push(P(ax?fr(t,v):fr(v,t)))}
+    g.beginPath();pt.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=.45*mm;g.stroke();g.strokeStyle='rgba(20,38,46,.8)';g.lineWidth=.16*mm;g.stroke();
+    const at=(j,e)=>{for(let i=1;i<pt.length;i++){const p=pt[i-1],r=pt[i];if((p[j]-e)*(r[j]-e)<=0&&p[j]!==r[j]){const t=(e-p[j])/(r[j]-p[j]);return p[1-j]+(r[1-j]-p[1-j])*t}}return null};
+    if(ax){const y=at(0,X);if(y!=null&&y>Y+16*f*mm&&y<Y+H-16*f*mm)tg.push([X+2*f*mm,y,-90,lab(v,1)])}else{const x=at(1,Y);if(x!=null&&x>X+14*f*mm&&x<X+W-14*f*mm)tg.push([x,Y+2*f*mm,0,lab(v,0)])}};
+  for(let v=Math.ceil(e0/st)*st;v<=e1;v+=st)run(0,v);for(let v=Math.ceil(n0/st)*st;v<=n1;v+=st)run(1,v);
+  font(2.1*f);tg.forEach(([x,y,r,t])=>{g.save();g.translate(x,y);g.rotate(r*Math.PI/180);const w=g.measureText(t).width+1.6*mm;g.fillStyle='rgba(255,255,255,.88)';g.fillRect(-w/2,-1.5*f*mm,w,3*f*mm);txt(t,0,0,{});g.restore()});
+  g.restore();
+}
+let lyLogoC=['',null];
+async function lyLogo(){if(!lyS.logo)return null;if(lyLogoC[0]===lyS.logo)return lyLogoC[1];const im=new Image();const ok=await new Promise(r=>{im.onload=()=>r(true);im.onerror=()=>r(false);im.src=lyS.logo});lyLogoC=[lyS.logo,ok&&im.width?im:null];return lyLogoC[1]}
+/* يرسم ثم ينتظر البلاطات ويعيد الرسم. يعيد false إن حلّ محله رسم أحدث */
+async function lyFull(cv,dpi,live){
+  const logo=await lyLogo();
+  for(let n=0;n<6;n++){
+    if(live&&live())return false;
+    const r=lyDraw(cv,dpi,logo);
+    if(r.miss.length){await Promise.all(r.miss.map(p=>p.wait));continue}
+    let again=false;r.bases.forEach(t=>{if(t._lyR&&t._lyR[1]&&!t._lyR[0]&&!lyBad.has(t)){lyBad.add(t);if(t!==img&&t!==lab&&navigator.onLine!==false)again=true}});
+    if(!again)return true;
+  }
+  return true;
+}
+/* ملف PDF بصفحة واحدة بالحجم الحقيقي، بدون مكتبات */
+async function lyPdf(cv,wmm,hmm,title){
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.93));if(!blob)throw Error(B('تعذّر إنشاء الصورة.','Could not create the image.'));
+  const jpg=new Uint8Array(await blob.arrayBuffer()),enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length},obj=(n,s)=>{off[n]=len;add(n+' 0 obj\n'+s)};
+  const w=(wmm/25.4*72).toFixed(2),h=(hmm/25.4*72).toFixed(2),st='q '+w+' 0 0 '+h+' 0 0 cm /I Do Q',hex='FEFF'+[...Array(title.length).keys()].map(i=>title.charCodeAt(i).toString(16).padStart(4,'0')).join('').toUpperCase();
+  add('%PDF-1.4\n');add(new Uint8Array([37,226,227,207,211,10]));
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+w+' '+h+']/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>\nendobj\n');
+  obj(4,'<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n');add(jpg);add('\nendstream\nendobj\n');
+  obj(5,'<</Length '+st.length+'>>\nstream\n'+st+'\nendstream\nendobj\n');obj(6,'<</Title<'+hex+'>/Producer(Go To XY)>>\nendobj\n');
+  const x=len;add('xref\n0 7\n0000000000 65535 f \n'+[1,2,3,4,5,6].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size 7/Root 1 0 R/Info 6 0 R>>\nstartxref\n'+x+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function lyExport(kind){
+  if(lyV.busy)return;lyV.busy=true;const st=lyOv.querySelector('.ly-st'),btn=[...lyOv.querySelectorAll('.ly-ex button')];btn.forEach(b=>b.disabled=true);st.classList.remove('err');st.textContent=B('جارٍ إنشاء الملف…','Creating the file…');
+  let cv=document.createElement('canvas');const v0=lyV;
+  try{
+    const[a,b]=LYMM[lyS.paper],w=lyS.ori==='l'?b:a,h=lyS.ori==='l'?a:b,dpi=Math.min(lyS.dpi,Math.floor(Math.sqrt(16e6/(w*h))*25.4));
+    await lyFull(cv,dpi);if(lyV!==v0)return;
+    const title=(lyS.title==null?curName:lyS.title).trim()||'map',name=title.replace(/[^\p{L}\p{N}._-]+/gu,'_').replace(/^[_.]+|_+$/g,'').slice(0,80)||'map';
+    const blob=kind==='pdf'?await lyPdf(cv,w,h,title):await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw Error(B('تعذّر إنشاء الصورة.','Could not create the image.'));
+    const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=name+'.'+kind;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),20000);
+    st.textContent=B('تم إنشاء الملف: ','File created: ')+l.download+' ('+(blob.size/1048576).toFixed(1)+' MB, '+dpi+' dpi)'+lyWarn();
+  }catch(e){st.classList.add('err');st.textContent=B('تعذّر إنشاء الملف: ','Could not create the file: ')+((e&&e.message)||e)}
+  finally{cv.width=cv.height=1;cv=null;v0.busy=false;btn.forEach(b=>b.disabled=false)}
+}
+function lyWarn(){
+  const b=lyS.bg==='none'?[]:lyS.bg==='cur'?Object.values(BASES).filter(t=>map.hasLayer(t)):[BASES[lyS.bg]];
+  if(!b.some(t=>lyBad.has(t)))return'';
+  return' '+(lyBad.has(img)?B('لم تُحمَّل صورة الخلفية، فالورقة بدونها. تأكد من الإنترنت ثم أعد فتح النافذة.','The background picture could not be loaded, so the sheet is without it. Check the internet, then reopen this window.'):B('الخلفية الحالية لا تسمح بالتصدير، فاستُخدمت صورة Esri بدلًا منها.','The current background cannot be exported, so the Esri picture is used instead.'));
+}
+/* ---- النافذة ---- */
+function lyPreview(){
+  if(!lyOv)return;const id=++lyGen,cv=lyOv.querySelector('canvas'),bx=lyOv.querySelector('.ly-pv'),[a,b]=LYMM[lyS.paper],w=lyS.ori==='l'?b:a,h=lyS.ori==='l'?a:b;
+  const cs=getComputedStyle(bx),aw=bx.clientWidth-parseFloat(cs.paddingLeft)*2,ah=bx.clientHeight-parseFloat(cs.paddingTop)*2,sc=Math.max(.2,Math.min(aw/w,ah/h));cv.style.width=Math.floor(w*sc)+'px';cv.style.height=Math.floor(h*sc)+'px';
+  const dpi=Math.max(60,Math.min(170,sc*25.4*Math.min(2,window.devicePixelRatio||1)));lyV.dpi=dpi;
+  lyFull(cv,dpi,()=>id!==lyGen||!lyOv).then(ok=>{if(ok&&lyOv&&id===lyGen){const o=lyOv.querySelector('[data-ly=scale] option[value=fit]');if(o)o.textContent=B('ملاءمة المشهد','Fit to view')+(lyS.scale==='fit'?' (1:'+Math.round(lyV.D).toLocaleString('en')+')':'');const w=lyWarn(),st=lyOv.querySelector('.ly-st');if(!lyV.busy&&!/✓|MB/.test(st.textContent))st.textContent=w.trim()}}).catch(e=>{const st=lyOv&&lyOv.querySelector('.ly-st');if(st){st.classList.add('err');st.textContent=String((e&&e.message)||e)}});
+}
+let lyPT=0;const lyLater=()=>{clearTimeout(lyPT);lyPT=setTimeout(lyPreview,120)};
+function lyForm(){
+  const s=lyS,o=(a,v)=>a.map(([x,t])=>'<option value="'+x+'"'+(String(x)===String(v)?' selected':'')+'>'+esc(t)+'</option>').join(''),ck=(k,t)=>'<label class="ly-ck"><input type="checkbox" data-ly="'+k+'"'+(s[k]?' checked':'')+'> '+t+'</label>',del=B('حذف','Delete');
+  const leg=lyLegend(true);
+  return'<fieldset><legend>'+B('النصوص','Text')+'</legend><label>'+B('العنوان','Title')+'<input dir="auto" data-ly="title" value="'+esc(s.title==null?curName:s.title)+'"></label><label>'+B('العنوان الفرعي','Subtitle')+'<input dir="auto" data-ly="sub" value="'+esc(s.sub)+'"></label><label>'+B('ملاحظات','Notes')+'<textarea dir="auto" rows="2" data-ly="note">'+esc(s.note)+'</textarea></label></fieldset>'
+  +'<fieldset><legend>'+B('وسيلة الإيضاح','Legend')+'</legend><div class="ly-2"><label>'+B('عنوانها','Heading')+'<input dir="auto" data-ly="legTitle" value="'+esc(s.legTitle)+'" placeholder="'+B('وسيلة الإيضاح','Legend')+'"></label><label>'+B('مكانها','Position')+'<select data-ly="legPos">'+o([['side',B('لوحة جانبية','Side panel')],['tl',B('على الخريطة: أعلى يسار','On map: top left')],['tr',B('على الخريطة: أعلى يمين','On map: top right')],['bl',B('على الخريطة: أسفل يسار','On map: bottom left')],['br',B('على الخريطة: أسفل يمين','On map: bottom right')],['none',B('بدون','None')]],s.legPos)+'</select></label></div>'
+  +'<div class="ly-leg">'+(leg.length?leg.map(i=>'<div class="ly-li" data-k="'+esc(i.k)+'"><button type="button" class="ly-gr" aria-label="'+B('ترتيب. استخدم السهمين أعلى وأسفل','Reorder. Use the up and down arrows')+'" title="'+B('اسحب للترتيب','Drag to reorder')+'">⋮⋮</button><input type="checkbox" class="ly-on"'+(i.on?' checked':'')+' aria-label="'+B('إظهار','Show')+' '+esc(i.def)+'"><i class="ly-sw ly-'+i.t+'" style="--c:'+esc(i.c)+'"></i><input class="ly-nm" dir="auto" value="'+esc(i.name)+'" placeholder="'+esc(i.def)+'" title="'+esc(i.def)+'" aria-label="'+B('الاسم في وسيلة الإيضاح','Name in the legend')+'"></div>').join(''):'<div class="note">'+B('لا توجد طبقات ظاهرة.','No visible layers.')+'</div>')+'</div><div class="ly-rw">'+ck('near',B('الموجود على هذه الخريطة فقط','Only items on this map'))+ck('cnt',B('إظهار العدد','Show counts'))+'<button type="button" class="alt" data-do="legrst">'+B('إعادة الأسماء الأصلية','Reset names')+'</button></div></fieldset>'
+  +'<fieldset><legend>'+B('الصفحة والمقياس','Page and scale')+'</legend><div class="ly-2"><label>'+B('الورقة','Paper')+'<select data-ly="paper">'+o([['a4','A4'],['a3','A3']],s.paper)+'</select></label><label>'+B('الاتجاه','Orientation')+'<select data-ly="ori">'+o([['l',B('أفقي','Landscape')],['p',B('عمودي','Portrait')]],s.ori)+'</select></label><label>'+B('المقياس','Scale')+'<select data-ly="scale">'+o([['fit',B('ملاءمة المشهد','Fit to view')],...[...new Set([...LYSC,...(s.scale==='fit'?[]:[s.scale])])].sort((a,b)=>a-b).map(n=>[n,'1:'+n.toLocaleString('en')]),['own',B('رقم آخر…','Other…')]],s.scale)+'</select></label><label>'+B('الدقة','Quality')+'<select data-ly="dpi">'+o([[150,'150 dpi'],[200,'200 dpi'],[300,'300 dpi']],s.dpi)+'</select></label></div><label class="ly-own" hidden>1: <input type="number" min="50" max="20000000" inputmode="numeric" data-ly="own"></label>'
+  +'<div class="ly-rw"><button type="button" class="alt" data-do="view">'+B('المشهد الحالي','Current map view')+'</button><button type="button" class="alt" data-do="all">'+B('كل الطبقات','All layers')+'</button></div></fieldset>'
+  +'<fieldset><legend>'+B('عناصر الخريطة','Map items')+'</legend><div class="ly-cks">'+ck('north',B('سهم الشمال','North arrow'))+ck('bar',B('مقياس الرسم','Scale bar'))+ck('labels',B('أسماء العناصر','Labels'))+(qsPins.length?ck('pins',B('الدبابيس المحفوظة','Saved pins')):'')+(visits.length?ck('log',B('نقاط السجل المرقّمة','Numbered log points')):'')+'</div><div class="ly-2"><label>'+B('الشبكة','Grid')+'<select data-ly="grid">'+o([['none',B('بدون','None')],['utm','UTM'],['ll','Lat / Long']],s.grid)+'</select></label><label>'+B('الخلفية','Background')+'<select data-ly="bg">'+o([['cur',B('كما على الخريطة','Same as map')],['img',B('صورة Esri','Esri imagery')],['street',B('شوارع Esri','Esri streets')],['topo',B('طبوغرافية Esri','Esri topographic')],['none',B('بيضاء','White')]],s.bg)+'</select></label></div></fieldset>'
+  +'<fieldset><legend>'+B('جدول المخطط','Title block')+'</legend><div class="ly-bk">'+s.block.map((r,i)=>'<div class="ly-br" data-i="'+i+'"><input dir="auto" class="ly-bk1" value="'+esc(r.k)+'" aria-label="'+B('اسم الحقل','Field name')+'"><input dir="auto" class="ly-bk2" value="'+esc(r.v)+'" placeholder="'+esc(r.a?lyAuto[r.a](lyV.D||1):'')+'" aria-label="'+esc(r.k||B('القيمة','Value'))+'"><button type="button" class="ly-x" data-do="rowdel" aria-label="'+del+' '+esc(r.k)+'" title="'+del+'">×</button></div>').join('')+'</div><div class="ly-rw"><button type="button" class="alt" data-do="rowadd">'+B('+ حقل','+ Field')+'</button></div><p class="note">'+B('الحقل الفارغ لا يظهر على الورقة.','Empty fields do not appear on the sheet.')+'</p><label>'+B('الشعار','Logo')+'<input type="file" accept="image/*" data-ly="logo"></label>'+(s.logo?'<div class="ly-rw"><img class="ly-lg" src="'+esc(s.logo)+'" alt=""><button type="button" class="alt" data-do="logodel">'+B('حذف الشعار','Remove logo')+'</button></div>':'')+'</fieldset>';
+}
+function lyRender(keepFocus){const fm=lyOv.querySelector('.ly-fm'),y=fm.scrollTop;fm.innerHTML=lyForm();fm.scrollTop=y;if(keepFocus){const e=[...fm.querySelectorAll('.ly-li')].find(x=>x.dataset.k===keepFocus);if(e)e.querySelector('.ly-gr').focus()}}
+/* يكتب ترتيب القائمة وأسماءها من النافذة. عناصر الطبقات المخفية حاليًا تبقى محفوظة */
+function lyLegSync(){
+  const now=[...lyOv.querySelectorAll('.ly-li')].map(e=>{const n=e.querySelector('.ly-nm'),v=n.value.trim();return{k:e.dataset.k,n:v&&v!==n.placeholder?v:null,on:e.querySelector('.ly-on').checked}}),ks=new Set(now.map(x=>x.k));
+  lyS.leg=[...now,...lyS.leg.filter(x=>!ks.has(x.k))];lyKeep();lyLater();
+}
+function lySetView(b,c){lyV.b=b;lyV.c=c}
+function lyClose(){if(!lyOv)return;lyGen++;clearTimeout(lyPT);const o=lyOv;lyOv=null;o.remove();lyTC.clear();lyBad=new Set();window.removeEventListener('resize',lyLater);document.removeEventListener('keydown',lyKey,true);try{$('lyOpen').focus({preventScroll:true})}catch(_){}}
+function lyKey(e){
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();lyClose();return}
+  if(e.key==='Tab'){const f=[...lyOv.querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+}
+function lyShow(){
+  if(lyOv)return;if(!lyS)lyS=lyDefault();
+  const c=map.getCenter();lyV={c:[c.lat,c.lng],b:map.getBounds(),D:1,busy:false};
+  const ov=lyOv=document.createElement('div');ov.className='ly-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',B('تخطيط الخريطة','Map layout'));
+  ov.innerHTML='<div class="ly-hd"><b>'+B('تخطيط الخريطة','Map layout')+'</b><span class="ly-hint">'+B('اسحب الخريطة لتحريكها','Drag the map to move it')+'</span><button type="button" class="ly-x" data-do="close" aria-label="'+B('إغلاق','Close')+'" title="'+B('إغلاق','Close')+'">×</button></div><div class="ly-bd"><div class="ly-pv"><canvas role="img" aria-label="'+B('معاينة الورقة','Sheet preview')+'"></canvas></div><div class="ly-sd"><div class="ly-fm"></div><div class="ly-ft"><div class="ly-st" role="status"></div><div class="ly-ex"><button type="button" data-do="pdf">PDF</button><button type="button" class="alt" data-do="png">PNG</button></div></div></div></div>';
+  document.body.appendChild(ov);lyRender();
+  ov.addEventListener('input',e=>{
+    const t=e.target,k=t.dataset.ly;ov.querySelector('.ly-st').textContent=lyWarn().trim();
+    if(t.classList.contains('ly-nm')){lyLegSync();return}
+    if(t.classList.contains('ly-bk1')||t.classList.contains('ly-bk2')){const r=lyS.block[+t.closest('.ly-br').dataset.i];r[t.classList.contains('ly-bk1')?'k':'v']=t.value;lyKeep();lyLater();return}
+    if(['title','sub','note','legTitle'].includes(k)){lyS[k]=t.value;lyKeep();lyLater()}
+    else if(k==='own'){const n=+t.value;if(n>=50&&n<=2e7){lyS.scale=n;lyKeep();lyLater()}}
+  });
+  ov.addEventListener('change',e=>{
+    const t=e.target,k=t.dataset.ly;if(t.classList.contains('ly-on')){lyLegSync();return}
+    if(!k||['title','sub','note','legTitle','own'].includes(k))return;
+    if(k==='logo'){const f=t.files&&t.files[0];if(f)lyLogoIn(f);return}
+    if(k==='scale'){const w=ov.querySelector('.ly-own');w.hidden=t.value!=='own';if(t.value==='own'){const i=w.querySelector('input');i.value=Math.round(lyV.D);lyS.scale=Math.round(lyV.D);i.focus();i.select()}else lyS.scale=t.value==='fit'?'fit':+t.value}
+    else if(t.type==='checkbox')lyS[k]=t.checked;else lyS[k]=k==='dpi'?+t.value:t.value;
+    lyKeep();if(k==='pins')lyRender();lyLater();
+  });
+  ov.addEventListener('click',e=>{
+    const b=e.target.closest('[data-do]');if(!b)return;const d=b.dataset.do;
+    if(d==='close')lyClose();else if(d==='pdf'||d==='png')lyExport(d);
+    else if(d==='legrst'){lyS.leg=[];lyKeep();lyRender();lyLater()}
+    else if(d==='rowadd'){lyS.block.push(lyRow(''));lyKeep();lyRender();const r=ov.querySelectorAll('.ly-bk1');r[r.length-1].focus()}
+    else if(d==='rowdel'){lyS.block.splice(+b.closest('.ly-br').dataset.i,1);lyKeep();lyRender();lyLater()}
+    else if(d==='logodel'){lyS.logo='';lyKeep();lyRender();lyLater()}
+    else if(d==='view'){const c=map.getCenter();lySetView(map.getBounds(),[c.lat,c.lng]);lyLater()}
+    else if(d==='all'){const p=[...shown.map(x=>x.c)];impL.eachLayer(l=>{if(l.getBounds){const q=l.getBounds();if(q.isValid())p.push(q.getSouthWest(),q.getNorthEast())}});drawn.forEach(x=>p.push(...x.pts));
+      if(p.length){let q=L.latLngBounds(p);if(q.getSouthWest().equals(q.getNorthEast()))q=q.getCenter().toBounds(400);q=q.pad(.04);const a=lyMerc(q.getSouthWest()),z=lyMerc(q.getNorthEast()),m=L.Projection.SphericalMercator.unproject(L.point((a.x+z.x)/2,(a.y+z.y)/2));lySetView(q,[m.lat,m.lng]);lyS.scale='fit';lyKeep();lyRender();lyLater()}}
+  });
+  ov.addEventListener('keydown',e=>{const g=e.target.closest('.ly-gr');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();const r=g.closest('.ly-li'),n=e.key==='ArrowUp'?r.previousElementSibling:r.nextElementSibling;if(!n)return;e.key==='ArrowUp'?n.before(r):n.after(r);g.focus();lyLegSync()});
+  /* سحب عناصر وسيلة الإيضاح للترتيب */
+  ov.addEventListener('pointerdown',e=>{const g=e.target.closest('.ly-gr');if(!g)return;e.preventDefault();const r=g.closest('.ly-li');r.classList.add('drag');
+    const mv=v=>{const o=[...r.parentElement.children].filter(x=>x!==r),n=o.find(x=>{const b=x.getBoundingClientRect();return v.clientY<b.top+b.height/2});if(n){if(r.nextElementSibling!==n)n.before(r)}else if(r.parentElement.lastElementChild!==r)r.parentElement.append(r)};
+    const up=()=>{r.classList.remove('drag');window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);if(lyOv)lyLegSync()};
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)});
+  /* سحب الخريطة داخل المعاينة */
+  const cv=ov.querySelector('canvas');
+  cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,f=lyV.frame;if(lyV.busy||!f||x<f[0]||y<f[1]||x>f[0]+f[2]||y>f[1]+f[3])return;e.preventDefault();cv.setPointerCapture(e.pointerId);cv.classList.add('grab');
+    const s0=[e.clientX,e.clientY],c0=lyMerc(lyV.c),k=lyV.k*b.width,sc=lyV.D;let raf=0,moved=false;
+    const mv=v=>{const dx=v.clientX-s0[0],dy=v.clientY-s0[1];if(!moved&&Math.hypot(dx,dy)<3)return;moved=true;const q=L.Projection.SphericalMercator.unproject(L.point(c0.x-dx/k,c0.y+dy/k));lyV.c=[q.lat,q.lng];if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(lyOv){lyGen++;lyDraw(cv,lyV.dpi,lyLogoC[0]===lyS.logo?lyLogoC[1]:null)}})};
+    const up=()=>{cancelAnimationFrame(raf);cv.classList.remove('grab');cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);cv.removeEventListener('pointercancel',up);if(moved&&lyOv)lyPreview()};
+    cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)});
+  window.addEventListener('resize',lyLater);document.addEventListener('keydown',lyKey,true);
+  ov.querySelector('.ly-hd .ly-x').focus({preventScroll:true});lyPreview();
+}
+async function lyLogoIn(f){
+  const u=URL.createObjectURL(f),im=new Image();const ok=await new Promise(r=>{im.onload=()=>r(true);im.onerror=()=>r(false);im.src=u});URL.revokeObjectURL(u);if(!lyOv)return;
+  if(!ok||!im.width){const st=lyOv.querySelector('.ly-st');st.classList.add('err');st.textContent=B('تعذّرت قراءة صورة الشعار. جرّب PNG أو JPG.','Could not read the logo picture. Try a PNG or JPG.');return}
+  const z=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*z));c.height=Math.max(1,Math.round(im.height*z));c.getContext('2d').drawImage(im,0,0,c.width,c.height);lyS.logo=c.toDataURL('image/png');lyKeep();lyRender();lyLater();
+}
+$('lyOpen').addEventListener('click',lyShow);
 
 /* شريط الحالة */
 map.on('zoomend',()=>{$('stz').textContent='z '+map.getZoom()});$('stz').textContent='z '+map.getZoom();
