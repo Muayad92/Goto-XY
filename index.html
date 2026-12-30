@@ -111,6 +111,13 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .v3-h{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);max-width:86%;padding:7px 13px;border-radius:7px;background:rgba(15,51,64,.9);color:#fff;font:13px/1.5 var(--font);text-align:center;pointer-events:none;unicode-bidi:plaintext}
 .v3 .maplibregl-ctrl-group button{all:unset;display:block;width:32px;height:32px;cursor:pointer;background:none;box-sizing:border-box}.v3 .maplibregl-ctrl-group{background:#fff;overflow:hidden}.v3 .maplibregl-ctrl-group button:hover{background:#e8eef1}.v3 .maplibregl-popup-close-button{all:unset;position:absolute;right:2px;top:0;width:26px;height:26px;text-align:center;font:18px/26px var(--font);cursor:pointer;color:#555}.v3 .maplibregl-ctrl-attrib-button{min-width:0;min-height:0;padding:0;margin:0;border:0;width:24px;height:24px;background-color:transparent;box-shadow:none}.v3 .phbox{display:none}
 @media(max-width:600px){.v3-b{left:8px;transform:none;max-width:calc(100% - 66px);gap:1px;padding:4px}.v3-b button{padding:0 8px;min-width:34px}.v3-h{bottom:52px;width:86%;box-sizing:border-box}}
+.fly{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,calc(100% - 24px));box-sizing:border-box;padding:9px 12px;border-radius:11px;background:rgba(15,51,64,.95);color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.45);font:13px/1.4 var(--font);display:flex;flex-direction:column;gap:7px}
+.fly-r{display:flex;align-items:center;gap:7px;min-width:0}.fly button{all:unset;box-sizing:border-box;flex:none;width:38px;height:36px;text-align:center;font:600 17px/36px var(--font);border-radius:7px;cursor:pointer;background:rgba(255,255,255,.1)}.fly button:hover{background:rgba(255,255,255,.22)}.fly button:disabled{opacity:.35;cursor:default}.fly button.fly-p{width:52px;background:#0a7ea4}.fly button:focus-visible,.fly select:focus-visible,.fly input:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.fly select{width:auto;min-width:0;height:34px;margin:0;color:#14262e;background:#fff}.fly select[data-f=path]{flex:1}.fly input[type=range]{width:auto;min-width:60px;margin:0;padding:0;accent-color:#4cc3e8;background:none;border:0}.fly input[data-f=pos]{flex:1}.fly output{flex:none;min-width:112px;text-align:center;font:500 12.5px var(--mono)}
+.fly label{display:flex;align-items:center;gap:6px;margin:0;color:#fff;font-size:12.5px}.fly-o{justify-content:space-between;flex-wrap:wrap;gap:6px 14px}.fly input[type=checkbox]{width:17px;height:17px;margin:0}
+.fly-c{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:96%;box-sizing:border-box;padding:9px 18px;border-radius:9px;background:#ffd43b;color:#1c2a30;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.4)}.fly-c b{display:block;font-size:18px;line-height:1.35}.fly-c span{display:block;font-size:13px}.fly-c span:empty{display:none}
+.v3.has-fly .maplibregl-ctrl-bottom-left,.v3.has-fly .maplibregl-ctrl-bottom-right{bottom:144px}
+@media(max-width:600px){.fly{bottom:8px;padding:8px}.fly-c{padding:6px 12px}.fly-c b{font-size:15px}.fly-c span{font-size:12px}.fly output{min-width:92px;font-size:11.5px}.fly-o label{font-size:12px}.fly input[data-f=hi]{width:84px}.v3.has-fly .maplibregl-ctrl-bottom-left,.v3.has-fly .maplibregl-ctrl-bottom-right{bottom:176px}}
 .v3 .maplibregl-popup-content{color:#222;padding:12px 14px;text-align:start}
 @media(pointer:coarse){.v3-b button{height:42px;line-height:42px}}
 .srch-pulse i{display:block;width:46px;height:46px;border-radius:50%;border:3px solid #e8a317;box-sizing:border-box;animation:srchp 1.1s ease-out 4}
@@ -1192,7 +1199,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v3.0.2 · 2026-12-30</span>
+ <span class="appver" title="Build">v3.1 · 2026-12-30</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -4772,7 +4779,7 @@ Object.assign(GUIDE,{
 });
 
 Object.assign(GUIDE,{
-"b3d":{ar:["3D","عرض ثلاثي الأبعاد","يفتح المكان نفسه بعرض مائل مثل الطائرة، مع الأفق وطبقاتك ودبابيسك. زر «التضاريس» يضيف ارتفاع الأرض، لكنه يبطئ الحركة.<br>• الكمبيوتر: اضغط عجلة الفأرة باستمرار واسحب للميلان والتدوير. بلوحة اللمس: Ctrl مع السحب.<br>• الهاتف: إصبعان للأعلى أو الأسفل للميلان، ولفّهما للتدوير.<br>• البحث عن Tag يعمل هنا أيضًا. زر 2D يرجعك إلى الخريطة العادية للقياس والتعديل."],en:["3D","3D view","Opens the same place in a tilted view, like from an airplane, with the horizon, your layers and pins. The Terrain button adds ground height, but makes movement slower.<br>• PC: hold the mouse wheel down and drag to tilt and turn. On a touchpad: Ctrl + drag.<br>• Phone: two fingers up or down to tilt, twist to turn.<br>• Tag search works here too. The 2D button returns to the flat map for measuring and editing."]},
+"b3d":{ar:["3D","عرض ثلاثي الأبعاد","يفتح المكان نفسه بعرض مائل مثل الطائرة، مع الأفق وطبقاتك ودبابيسك. زر «التضاريس» يضيف ارتفاع الأرض، لكنه يبطئ الحركة.<br>• الكمبيوتر: اضغط عجلة الفأرة باستمرار واسحب للميلان والتدوير. بلوحة اللمس: Ctrl مع السحب.<br>• الهاتف: إصبعان للأعلى أو الأسفل للميلان، ولفّهما للتدوير.<br>• البحث عن Tag يعمل هنا أيضًا. زر 2D يرجعك إلى الخريطة العادية للقياس والتعديل.<br>• <b>طيران:</b> اختر الأنبوب واضغط تشغيل، فتمشي الكاميرا عليه ويظهر اسم كل تقاطع. لفّ العجلة يغيّر الارتفاع، وسحب الخريطة يوقف الطيران مؤقتًا."],en:["3D","3D view","Opens the same place in a tilted view, like from an airplane, with the horizon, your layers and pins. The Terrain button adds ground height, but makes movement slower.<br>• PC: hold the mouse wheel down and drag to tilt and turn. On a touchpad: Ctrl + drag.<br>• Phone: two fingers up or down to tilt, twist to turn.<br>• Tag search works here too. The 2D button returns to the flat map for measuring and editing.<br>• <b>Fly:</b> choose a pipeline and press Play. The camera follows it and shows each crossing. Roll the wheel to change height; dragging the map pauses the flight."]},
 "lyOpen":{ar:["تخطيط الخريطة","تخطيط الخريطة PDF / PNG","يفتح نافذة فيها معاينة حية للورقة قبل التصدير.<br>• <b>وسيلة الإيضاح:</b> غيّر اسم كل عنصر أو أخفه أو اسحبه لترتيبه. أسماء الطبقات نفسها لا تتغير.<br>• <b>النصوص:</b> العنوان والملاحظات وجدول المخطط (الرقم، المراجعة، إعداد…) والشعار.<br>• <b>الصفحة:</b> A4 أو A3، ومقياس ثابت مثل 1:10,000 أو ملاءمة المشهد. اسحب الخريطة داخل المعاينة لتحريكها.<br>• سهم الشمال ومقياس الرسم وشبكة UTM أو Lat/Long.<br>للقياس بالمسطرة اطبع ملف PDF بحجم 100%. الإعدادات تُحفظ مع المشروع."],en:["Map layout","Map layout PDF / PNG","Opens a window with a live preview of the sheet before you export it.<br>• <b>Legend:</b> rename, hide or drag each item to reorder it. Your layer names do not change.<br>• <b>Text:</b> title, notes, title block (number, revision, prepared by…) and logo.<br>• <b>Page:</b> A4 or A3, with a fixed scale such as 1:10,000 or fit to view. Drag the map inside the preview to move it.<br>• North arrow, scale bar and a UTM or Lat/Long grid.<br>To measure with a ruler, print the PDF at 100%. The settings are saved with the project."]},
 "rpTitle":{ar:["العنوان","عنوان الورقة","يظهر في أعلى ورقة الخريطة. إن تركته فارغًا يُستخدم عنوان الخريطة أعلاه."],en:["Title","Sheet title","Shown at the top of the map sheet. If empty, the map title above is used."]},
 "rpSub":{ar:["الجهة","الجهة أو المشروع","سطر ثانٍ تحت العنوان، مثل اسم الشركة أو المشروع. يُستخدم اسم المشروع الحالي إن تركته فارغًا."],en:["Organization","Organization or project","A second line under the title, such as the company or project. The current project name is used if empty."]},
@@ -5701,7 +5708,7 @@ async function v3Open(){
     const c=map.getCenter(),z=Math.max(1,map.getZoom()-1);
     v3Box=document.createElement('div');v3Box.className='v3';v3Box.id='v3d';
     const bt=(k,t,h)=>'<button type="button" data-v3="'+k+'" title="'+h+'" aria-label="'+h+'">'+t+'</button>';
-    v3Box.innerHTML='<div class="v3-m"></div><div class="v3-b">'+bt('exit','2D',B('رجوع إلى الخريطة العادية','Back to the flat map'))+bt('air',B('طائرة','Airplane'),B('ميلان الكاميرا نحو الأفق','Tilt towards the horizon'))+bt('top',B('من الأعلى','Top'),B('نظرة من الأعلى والشمال للأعلى','Look straight down, north up'))+bt('left','⟲',B('تدوير لليسار','Turn left'))+bt('right','⟳',B('تدوير لليمين','Turn right'))+bt('ter',B('التضاريس','Terrain'),B('ارتفاع الأرض الحقيقي. يبطئ الحركة على بعض الأجهزة','Real ground height. Slower on some devices'))+'</div><div class="v3-h">'+(matchMedia('(pointer:coarse)').matches?B('إصبعان للأعلى أو الأسفل: ميلان. لفّ الإصبعين: تدوير.','Two fingers up or down to tilt. Twist to turn.'):B('اضغط عجلة الفأرة باستمرار واسحب: ميلان وتدوير. لفّ العجلة: تكبير.','Hold the mouse wheel down and drag to tilt and turn. Roll it to zoom.'))+'</div>';
+    v3Box.innerHTML='<div class="v3-m"></div><div class="v3-b">'+bt('exit','2D',B('رجوع إلى الخريطة العادية','Back to the flat map'))+bt('fly',B('✈ طيران','✈ Fly'),B('الطيران فوق أنبوب والمرور على تقاطعاته','Fly along a pipeline and pass its crossings'))+bt('air',B('أفق','Horizon'),B('ميلان الكاميرا نحو الأفق','Tilt towards the horizon'))+bt('top',B('من الأعلى','Top'),B('نظرة من الأعلى والشمال للأعلى','Look straight down, north up'))+bt('left','⟲',B('تدوير لليسار','Turn left'))+bt('right','⟳',B('تدوير لليمين','Turn right'))+bt('ter',B('التضاريس','Terrain'),B('ارتفاع الأرض الحقيقي. يبطئ الحركة على بعض الأجهزة','Real ground height. Slower on some devices'))+'</div><div class="v3-h">'+(matchMedia('(pointer:coarse)').matches?B('إصبعان للأعلى أو الأسفل: ميلان. لفّ الإصبعين: تدوير.','Two fingers up or down to tilt. Twist to turn.'):B('اضغط عجلة الفأرة باستمرار واسحب: ميلان وتدوير. لفّ العجلة: تكبير.','Hold the mouse wheel down and drag to tilt and turn. Roll it to zoom.'))+'</div>';
     const host=map.getContainer();host.appendChild(v3Box);map.getPanes().mapPane.style.display='none';['mousedown','mousemove','mouseup','click','dblclick','contextmenu','wheel','touchstart','touchmove','touchend','pointerdown','pointermove','pointerup','keydown'].forEach(n=>v3Box.addEventListener(n,e=>{if(!(n==='keydown'&&e.key==='Escape'))e.stopPropagation()}));
     map.closePopup();
     v3=new maplibregl.Map({container:v3Box.firstChild,style:v3Style(),center:[c.lng,c.lat],zoom:z,pitch:0,bearing:0,maxPitch:85,maxZoom:21,attributionControl:{compact:true},canvasContextAttributes:{antialias:false,powerPreference:'high-performance'},pixelRatio:v3Px(),fadeDuration:100});
@@ -5720,7 +5727,7 @@ async function v3Open(){
       if(typeof h==='function')h=h();if(typeof h==='string'&&h)new maplibregl.Popup({maxWidth:'320px'}).setLngLat(f.layer.id==='pts'?f.geometry.coordinates:e.lngLat).setHTML(h).addTo(me)});
     ['pts','line','dash'].forEach(k=>{v3.on('mouseenter',k,()=>me.getCanvas().style.cursor='pointer');v3.on('mouseleave',k,()=>me.getCanvas().style.cursor='')});
     v3Box.querySelector('.v3-b').addEventListener('click',e=>{const b=e.target.closest('[data-v3]');if(!b||!v3)return;const k=b.dataset.v3,t={duration:v3Calm()?0:900};
-      if(k==='exit')v3Close();else if(k==='air')v3.easeTo({pitch:78,...t});else if(k==='top')v3.easeTo({pitch:0,bearing:0,...t});else if(k==='left')v3.easeTo({bearing:v3.getBearing()+30,...t});else if(k==='right')v3.easeTo({bearing:v3.getBearing()-30,...t});
+      if(k==='exit')v3Close();else if(k==='fly')flyOpen();else if(k==='air')v3.easeTo({pitch:78,...t});else if(k==='top')v3.easeTo({pitch:0,bearing:0,...t});else if(k==='left')v3.easeTo({bearing:v3.getBearing()+30,...t});else if(k==='right')v3.easeTo({bearing:v3.getBearing()-30,...t});
       else if(k==='ter'){const on=!!v3.getTerrain();v3.setTerrain(on?null:{source:'dem',exaggeration:1});v3Ter(!on)}});
     document.addEventListener('keydown',v3Key);$('b3d').classList.add('on');setTimeout(()=>{const h=v3Box&&v3Box.querySelector('.v3-h');if(h)h.remove()},9000);
   }catch(e){v3Close();toast(B('تعذّر فتح العرض الثلاثي الأبعاد: ','Could not open the 3D view: ')+((e&&e.message)||e),6000)}
@@ -5750,13 +5757,120 @@ function v3SetBase(){if(!v3||!v3.getSource('base'))return;v3.getLayer('base')&&v
   const w=labOn&&NAMEBASE[curBase];if(!w&&v3.getLayer('names')){v3.removeLayer('names');v3.removeSource('names')}else if(w&&!v3.getLayer('names')){v3.addSource('names',v3Src(lab));v3.addLayer({id:'names',type:'raster',source:'names'},'fill')}}
 function v3Key(e){if(e.key==='Escape'&&v3&&!document.querySelector('.ly-ov,.uns-ov')&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))v3Close()}
 function v3Close(){
+  try{flyEnd()}catch(_){}
   document.removeEventListener('keydown',v3Key);clearTimeout(v3T);$('b3d').classList.remove('on');
   if(v3){const m=v3;v3=null;const c=m.getCenter(),z=m.getZoom();try{m.remove()}catch(_){}if(isFinite(c.lat))map.setView([c.lat,c.lng],Math.max(2,Math.min(21,Math.round(z+1))),{animate:false})}
   if(v3Box){v3Box.remove();v3Box=null}window._v3=null;map.getPanes().mapPane.style.display='';
 }
 /* البحث و«اذهب» و«تكبير إلى الطبقة» تحرّك الخريطة العادية تحتها، فتتبعها الكاميرا */
-map.on('moveend',()=>{if(!v3||v3Lock)return;const c=map.getCenter(),a=v3.getCenter();if(Math.abs(a.lat-c.lat)<1e-6&&Math.abs(a.lng-c.lng)<1e-6)return;v3.flyTo({center:[c.lng,c.lat],zoom:Math.max(1,map.getZoom()-1),pitch:Math.max(v3.getPitch(),45),duration:v3Calm()?0:2600})});
+map.on('moveend',()=>{if(!v3||v3Lock)return;const c=map.getCenter(),a=v3.getCenter();if(Math.abs(a.lat-c.lat)<1e-6&&Math.abs(a.lng-c.lng)<1e-6)return;flyPause();v3.flyTo({center:[c.lng,c.lat],zoom:Math.max(1,map.getZoom()-1),pitch:Math.max(v3.getPitch(),45),duration:v3Calm()?0:2600})});
 $('b3d').addEventListener('click',e=>{e.preventDefault();v3?v3Close():v3Open()});
+
+/* ---------- v3.1: الطيران فوق الأنبوب داخل العرض الثلاثي الأبعاد ---------- */
+let fly=null;
+/* مسارات الطبقات الظاهرة: توصل القطع المتلامسة، ويُؤخذ أطول مسار متصل من كل طبقة */
+function flyPaths(){
+  const D=(a,b)=>L.latLng(a).distanceTo(b),out=[];
+  layers.filter(l=>l.visible).forEach(l=>{
+    let seg=impGeo.filter(f=>f.layer===l.name&&f.t==='Line'&&f.c.length>1).map(f=>f.c.map(c=>[+c[0],+c[1]]));if(!seg.length)return;if(seg.length>600)seg=seg.slice(0,600);
+    const ch=[];while(seg.length){let c=seg.shift(),go=true;while(go){go=false;for(let i=0;i<seg.length;i++){const s=seg[i],a=c[0],z=c[c.length-1],p=s[0],q=s[s.length-1];let n=null;
+          if(D(z,p)<5)n=c.concat(s.slice(1));else if(D(z,q)<5)n=c.concat(s.slice(0,-1).reverse());else if(D(a,q)<5)n=s.concat(c.slice(1));else if(D(a,p)<5)n=s.slice(1).reverse().concat(c);
+          if(n){c=n;seg.splice(i,1);go=true;break}}}ch.push(c)}
+    const len=c=>{let d=0;for(let i=1;i<c.length;i++)d+=D(c[i-1],c[i]);return d},best=ch.map(c=>[len(c),c]).sort((a,b)=>b[0]-a[0])[0];
+    if(best[0]>=100)out.push({name:l.name,color:l.color,len:best[0],c:best[1],l});
+  });
+  drawn.filter(d=>d.type==='line'&&d.pts.length>1).forEach(d=>{let n=0;for(let i=1;i<d.pts.length;i++)n+=D(d.pts[i-1],d.pts[i]);if(n>=100)out.push({name:d.name,color:'#f08c00',len:n,c:d.pts.map(p=>[+p[0],+p[1]]),l:null})});
+  return out;
+}
+/* مسافة تراكمية على المسار بإحداثيات متر محلية */
+function flyTrack(p,rev){
+  const c=rev?p.c.slice().reverse():p.c,la=c[Math.floor(c.length/2)][0],kx=Math.cos(la*Math.PI/180)*111319.49,ky=110574*1.0025,cum=[0];
+  for(let i=1;i<c.length;i++)cum.push(cum[i-1]+L.latLng(c[i-1]).distanceTo(c[i]));
+  const len=cum[cum.length-1],at=s=>{s=Math.max(0,Math.min(len,s));let a=0,b=cum.length-1;while(b-a>1){const m=(a+b)>>1;cum[m]<=s?a=m:b=m}const t=(s-cum[a])/((cum[b]-cum[a])||1);return[c[a][0]+(c[b][0]-c[a][0])*t,c[a][1]+(c[b][1]-c[a][1])*t]};
+  const near=q=>{let bd=1e18,bs=0;for(let i=1;i<c.length;i++){const ax=(c[i-1][1]-q[1])*kx,ay=(c[i-1][0]-q[0])*ky,bx=(c[i][1]-q[1])*kx,by=(c[i][0]-q[0])*ky,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/((dx*dx+dy*dy)||1))),d=Math.hypot(ax+t*dx,ay+t*dy);if(d<bd){bd=d;bs=cum[i-1]+t*(cum[i]-cum[i-1])}}return[bd,bs]};
+  /* التقاطعات: نقاط الطبقة نفسها، وإن لم توجد فأي نقطة ظاهرة قريبة من المسار */
+  const hit=xs=>xs.map(x=>{const n=near(x.c);return{x,d:n[0],s:n[1]}}).filter(o=>o.d<=60);let h=p.l?hit(shown.filter(x=>x.r.Layer===p.l.name)):[];if(!h.length)h=hit(shown);
+  h.sort((a,b)=>a.s-b.s);const g=[];h.forEach(o=>{const z=g[g.length-1];if(z&&o.s-z.s0<=35)z.a.push(o);else g.push({s0:o.s,a:[o]})});g.forEach(z=>{z.s=(z.a[0].s+z.a[z.a.length-1].s)/2;delete z.s0});
+  return{len,at,stops:g,n:h.length};
+}
+const flyBrg=(a,b)=>{const k=Math.cos(a[0]*Math.PI/180);return Math.atan2((b[1]-a[1])*k,b[0]-a[0])*180/Math.PI},flyDA=(a,b)=>((b-a+540)%360)-180;
+const FLYSP=[.5,1,2,4,8];
+function flyOpen(){
+  if(!v3)return;if(fly){flyEnd();return}
+  const ps=flyPaths();if(!ps.length){toast(B('لا يوجد أنبوب أو خط ظاهر للطيران فوقه. أظهر طبقة الخط من Contents.','No visible pipeline or line to fly along. Show its layer in Contents.'),4500);return}
+  let k=ps.findIndex(p=>p.name===activeL);if(k<0){const c=v3.getCenter();k=ps.map((p,i)=>[flyTrackNear(p,[c.lat,c.lng]),i]).sort((a,b)=>a[0]-b[0])[0][1]}
+  const h=v3Box.querySelector('.v3-h');if(h)h.remove();
+  const el=document.createElement('div');el.className='fly';el.setAttribute('role','group');el.setAttribute('aria-label',B('الطيران فوق الأنبوب','Fly along the pipeline'));
+  const ic=(k,t,h,c)=>'<button type="button" data-f="'+k+'"'+(c?' class="'+c+'"':'')+' title="'+h+'" aria-label="'+h+'">'+t+'</button>';
+  el.innerHTML='<div class="fly-c" hidden aria-live="off"><b dir="auto"></b><span dir="auto"></span></div><div class="fly-r"><select data-f="path" aria-label="'+B('الأنبوب','Pipeline')+'">'+ps.map((p,i)=>'<option value="'+i+'"'+(i===k?' selected':'')+'>'+esc(lyClean(p.name))+' ('+(p.len/1000).toFixed(1)+' km)</option>').join('')+'</select>'+ic('rev','⇄',B('عكس الاتجاه','Reverse direction'))+ic('x','×',B('إنهاء الطيران','End flight'))+'</div>'
+    +'<div class="fly-r">'+ic('prev','⏮︎',B('التقاطع السابق','Previous crossing'))+ic('play','▶︎',B('تشغيل','Play'),'fly-p')+ic('next','⏭︎',B('التقاطع التالي','Next crossing'))+'<input type="range" data-f="pos" min="0" max="1000" value="0" step="1" aria-label="'+B('الموقع على الأنبوب','Position along the pipeline')+'"><output dir="ltr"></output></div>'
+    +'<div class="fly-r fly-o"><label>'+B('السرعة','Speed')+' <select data-f="sp">'+FLYSP.map(v=>'<option value="'+v+'"'+(v===1?' selected':'')+'>×'+v+'</option>').join('')+'</select></label><label>'+B('الارتفاع','Height')+' <input type="range" data-f="hi" min="0" max="100" value="45" aria-label="'+B('ارتفاع الكاميرا','Camera height')+'"></label><label class="fly-k"><input type="checkbox" data-f="stop" checked> '+B('توقف عند كل تقاطع','Stop at each crossing')+'</label></div>';
+  v3Box.appendChild(el);v3Box.classList.add('has-fly');
+  fly={el,ps,k,rev:false,s:0,on:false,v:0,hold:0,act:-1,yaw:0,sp:1,stop:true,tz:0,brg:null,last:0,raf:0,set:null};fly.tz=flyZ(45);
+  if(!v3.getSource('fly')){v3.addSource('fly',{type:'geojson',data:{type:'FeatureCollection',features:[]}});v3.addLayer({id:'fly',type:'circle',source:'fly',paint:{'circle-radius':15,'circle-color':'#ffd43b','circle-opacity':.35,'circle-stroke-color':'#ffd43b','circle-stroke-width':3}},'pts')}
+  el.addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b||!fly)return;const f=b.dataset.f;
+    if(f==='x')flyEnd();else if(f==='play')fly.on?flyPause():flyPlay();else if(f==='rev'){flyPause();const s=fly.t.len-fly.s;fly.rev=!fly.rev;flyPick(s)}
+    else flyJump(f==='next'?1:-1)});
+  el.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(!fly)return;
+    if(f==='pos'){flyPause();fly.s=t.value/1000*fly.t.len;fly.brg=null;flyMark(-1);flyCam(true);flyUI()}else if(f==='hi'){fly.tz=flyZ(+t.value);if(!fly.on)flyCam(true)}});
+  el.addEventListener('change',e=>{const t=e.target,f=t.dataset.f;if(!fly)return;if(f==='path'){flyPause();fly.k=+t.value;fly.rev=false;flyPick(0)}else if(f==='sp')fly.sp=+t.value;else if(f==='stop')fly.stop=t.checked});
+  /* أثناء الطيران: العجلة تغيّر الارتفاع، والسحب باليد يوقف الطيران مؤقتًا */
+  const cv=v3.getCanvasContainer();fly.wh=e=>{if(!fly||!fly.on)return;e.preventDefault();e.stopPropagation();fly.tz=Math.max(13,Math.min(19,fly.tz-Math.sign(e.deltaY)*.25));flyHi()};fly.pd=e=>{if(fly&&fly.on&&(e.pointerType==='touch'||(e.button===0&&!e.ctrlKey)))flyPause()};
+  cv.addEventListener('wheel',fly.wh,{capture:true,passive:false});cv.addEventListener('pointerdown',fly.pd,true);fly.cv=cv;
+  const b=v3Box.querySelector('[data-v3=fly]');b.classList.add('on');flyPick(0);el.querySelector('.fly-p').focus({preventScroll:true});
+}
+const flyZ=h=>18.2-h/100*4.4;
+function flyHi(){const r=fly.el.querySelector('[data-f=hi]');r.value=Math.round((18.2-fly.tz)/4.4*100)}
+function flyTrackNear(p,q){let d=1e18;for(let i=1;i<p.c.length;i++){const a=p.c[i-1],b=p.c[i],k=Math.cos(q[0]*Math.PI/180),ax=(a[1]-q[1])*k,ay=a[0]-q[0],dx=(b[1]-a[1])*k,dy=b[0]-a[0],t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/((dx*dx+dy*dy)||1)));d=Math.min(d,Math.hypot(ax+t*dx,ay+t*dy))}return d}
+function flyPick(s){fly.t=flyTrack(fly.ps[fly.k],fly.rev);fly.s=s;fly.v=0;fly.brg=null;fly.yaw=0;flyMark(-1);flyCam(true,true);flyUI()}
+/* اتجاه الكاميرا: معدّل الاتجاه أمام الطائرة، حتى لا تهتز عند الانحناءات الصغيرة */
+function flyDir(s){const w=Math.max(60,Math.min(1500,28000/Math.pow(2,fly.tz-11.5)*1.2)),a=Math.max(0,Math.min(fly.t.len-w*.2,s-w*.15)),b=Math.min(fly.t.len,a+w);return flyBrg(fly.t.at(a),fly.t.at(b))}
+function flyCam(snap,ease){
+  const p=fly.t.at(fly.s),d=flyDir(fly.s);if(snap||fly.brg==null)fly.brg=d;
+  const o={center:[p[1],p[0]],bearing:fly.brg+fly.yaw,zoom:snap?fly.tz:v3.getZoom()+(fly.tz-v3.getZoom())*.06,pitch:Math.max(ease?68:v3.getPitch(),ease?0:v3.getPitch())};
+  if(ease)v3.easeTo({...o,duration:v3Calm()?0:1500});else v3.jumpTo(o);fly.set=ease?null:v3.getBearing();
+}
+function flyMark(i){if(fly.act===i)return;fly.act=i;const g=i>=0?fly.t.stops[i]:null,src=v3&&v3.getSource('fly');if(src)src.setData({type:'FeatureCollection',features:g?g.a.map(o=>({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[+o.x.c[1],+o.x.c[0]]}})):[]});
+  const c=fly.el.querySelector('.fly-c');c.hidden=!g;if(!g)return;
+  const tg=[...new Set(g.a.map(o=>String(o.x.lab)))],r=g.a[0].x.r,get=re=>{const k=Object.keys(r).find(k=>re.test(k)&&hasVal(r[k]));return k?String(r[k]).trim():''},ex=[...new Set(g.a.map(o=>{const q=o.x.r,k=Object.keys(q).find(k=>/crossing asset|asset|owner|facility|description|type/i.test(k)&&hasVal(q[k]));return k?String(q[k]).trim():''}).filter(Boolean))].slice(0,3).join('، ');
+  c.querySelector('b').textContent=tg.slice(0,4).join(' · ')+(tg.length>4?' +'+(tg.length-4):'');
+  c.querySelector('span').textContent=[LANG==='en'?ex.replace(/،/g,','):ex,g.a.length===1?get(/^method$/i):'',get(/^chainage$|^kp$/i)].filter(Boolean).join(' · ')}
+function flyUI(){
+  const e=fly.el,t=fly.t,n=t.stops.findIndex(g=>g.s>fly.s+1);e.querySelector('[data-f=pos]').value=Math.round(fly.s/t.len*1000);
+  e.querySelector('output').textContent=(fly.s/1000).toFixed(2)+' / '+(t.len/1000).toFixed(1)+' km';
+  const p=e.querySelector('.fly-p'),h=fly.on?B('إيقاف مؤقت','Pause'):B('تشغيل','Play');p.textContent=fly.on?'⏸︎':'▶︎';p.title=h;p.setAttribute('aria-label',h);
+  e.querySelector('[data-f=next]').disabled=n<0;e.querySelector('[data-f=prev]').disabled=!t.stops.some(g=>g.s<fly.s-1);
+}
+function flyPlay(){
+  if(!fly||!v3)return;if(fly.s>=fly.t.len-1){fly.s=0;fly.brg=null}
+  fly.on=true;fly.v=0;fly.last=0;fly.hold=0;fly.brg=null;flyCam(true,true);flyUI();const me=fly,wait=v3Calm()?0:1500;
+  clearTimeout(fly.w);fly.w=setTimeout(()=>{if(fly===me&&fly.on){fly.set=v3.getBearing();fly.last=0;cancelAnimationFrame(fly.raf);fly.raf=requestAnimationFrame(flyStep)}},wait+30);
+}
+function flyPause(){if(!fly||!fly.on)return;fly.on=false;clearTimeout(fly.w);cancelAnimationFrame(fly.raf);v3&&v3.stop();flyUI()}
+function flyStep(now){
+  if(!fly||!fly.on||!v3)return;const dt=fly.last?Math.min(.1,(now-fly.last)/1000):0;fly.last=now;
+  /* تدوير المستخدم أثناء الطيران يبقى */
+  if(fly.set!=null)fly.yaw+=flyDA(fly.set,v3.getBearing());
+  const t=fly.t,vm=170*Math.pow(2,15.5-v3.getZoom())*fly.sp;
+  if(fly.hold>0){fly.hold-=dt;fly.v=0}
+  else{
+    let i=t.stops.findIndex(g=>g.s>fly.s+.5),v=vm;const g=i>=0?t.stops[i]:null;
+    if(fly.stop&&g)v=Math.max(vm*.1,Math.min(vm,(g.s-fly.s)*1.6));
+    fly.v+=(v-fly.v)*Math.min(1,dt*(v<fly.v?8:2.2));const n=Math.min(t.len,fly.s+fly.v*dt);
+    if(g&&n>=g.s-.5){flyMark(i);if(fly.stop){fly.s=g.s+.6;fly.hold=1.7;fly.v=0}else fly.s=Math.max(n,g.s+.6)}
+    else{fly.s=n;if(fly.act>=0&&Math.abs(t.stops[fly.act].s-n)>Math.max(80,vm*(fly.stop?.9:1.6)))flyMark(-1)}
+  }
+  fly.brg+=flyDA(fly.brg,flyDir(fly.s))*Math.min(1,dt*1.6);flyCam(false);
+  if((fly.tick=(fly.tick||0)+1)%6===0)flyUI();
+  if(fly.s>=t.len-.5){fly.on=false;flyUI();toast(B('وصلت إلى نهاية الأنبوب.','You reached the end of the pipeline.'),3000);return}
+  fly.raf=requestAnimationFrame(flyStep);
+}
+function flyJump(d){
+  const t=fly.t,a=t.stops,i=d>0?a.findIndex(g=>g.s>fly.s+1):a.length-1-a.slice().reverse().findIndex(g=>g.s<fly.s-1);if(i<0||i>=a.length)return;
+  flyPause();fly.s=a[i].s;fly.brg=null;flyMark(i);flyCam(true,true);flyUI();
+}
+function flyEnd(){if(!fly)return;const f=fly;f.on=false;clearTimeout(f.w);cancelAnimationFrame(f.raf);f.cv.removeEventListener('wheel',f.wh,true);f.cv.removeEventListener('pointerdown',f.pd,true);f.el.remove();fly=null;
+  if(v3Box){v3Box.classList.remove('has-fly');const b=v3Box.querySelector('[data-v3=fly]');if(b)b.classList.remove('on')}if(v3&&v3.getSource('fly'))v3.getSource('fly').setData({type:'FeatureCollection',features:[]})}
 
 /* ---------- v3.0: أحدث صور الخرائط: تاريخ الصورة هنا + تحديث الآن + روابط المصدر ---------- */
 let bmQ=0;
