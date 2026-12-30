@@ -1182,7 +1182,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v2.30 · 2026-12-29</span>
+ <span class="appver" title="Build">v2.31 · 2026-12-30</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -4664,8 +4664,10 @@ function bmRender(){
 function setBase(k){
   Object.keys(BASES).forEach(n=>{if(n!==k&&map.hasLayer(BASES[n]))map.removeLayer(BASES[n])});
   if(!map.hasLayer(BASES[k]))BASES[k].addTo(map);BASES[k].bringToBack();
-  curBase=k;applyLab();bmRender();
+  curBase=k;applyLab();bmRender();saveBase();
 }
+/* v2.31: تذكّر نوع الخريطة وأسماء الأماكن على هذا الجهاز */
+function saveBase(){try{localStorage.setItem('gx_base',JSON.stringify({k:curBase,lab:labOn}))}catch(_){}}
 $('bmBtn').addEventListener('click',e=>{e.preventDefault();$('bmenu').hidden=!$('bmenu').hidden});
 $('bmenu').addEventListener('click',e=>{
   const i=e.target.closest('.bm-i');
@@ -4677,9 +4679,10 @@ $('bmenu').addEventListener('click',e=>{
 $('namesBtn').addEventListener('click',e=>{
   e.preventDefault();
   if(!NAMEBASE[curBase]){toast(T('هذه الخريطة تحتوي أسماء الأماكن أصلًا.'),2500);return}
-  labOn=!labOn;applyLab();bmRender();
+  labOn=!labOn;applyLab();bmRender();saveBase();
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.mapctl'))$('bmenu').hidden=true});
+try{const sb=JSON.parse(localStorage.getItem('gx_base')||'null');if(sb){labOn=!!sb.lab;if(Object.prototype.hasOwnProperty.call(BASES,sb.k))setBase(sb.k);else applyLab()}}catch(_){}
 bmRender();
 
 /* ---------- الدليل: سطر قصير تحت كل زر + شرح مفصّل لكل زر وقائمة في وضع الدليل ---------- */
