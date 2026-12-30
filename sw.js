@@ -37,25 +37,39 @@ async function trim(c) {
   const ks = await c.keys();
   if (ks.length > MAXT) for (const k of ks.slice(0, ks.length - MAXT + 500)) await c.delete(k);
 }
-/* v2.24: كل بلاطة محفوظة تُجدَّد من الإنترنت إذا مرّ عليها أكثر من 7 أيام (حتى تصل تحديثات صور Esri/OSM)، وبدون إنترنت تبقى القديمة تعمل. بلاطات Google لا تُخزَّن أصلًا فهي دائمًا الأحدث. */
-const FRESH = 7 * 24 * 3600 * 1000;
+/* v2.24: كل بلاطة محفوظة تُجدَّد من الإنترنت إذا مرّ عليها أكثر من يوم واحد (v3.0) (حتى تصل تحديثات صور Esri/OSM)، وبدون إنترنت تبقى القديمة تعمل. بلاطات Google لا تُخزَّن أصلًا فهي دائمًا الأحدث. */
+const FRESH = 24 * 3600 * 1000;
+/* «تحديث الخرائط الآن»: كل ما خُزّن قبل هذا الوقت يُجلب من جديد، ولا يُحذف شيء حتى يبقى العمل بدون إنترنت */
+const FKEY = 'https://gx.local/fresh';
+let since = null;
+async function sinceT() {
+  if (since === null) { const r = await (await caches.open(V)).match(FKEY); since = r ? +(await r.text()) || 0 : 0; }
+  return since;
+}
+self.addEventListener('message', e => {
+  if (!e.data || e.data.gx !== 'fresh') return;
+  since = Date.now();
+  e.waitUntil(caches.open(V).then(c => c.put(FKEY, new Response(String(since)))).catch(() => {}).then(() => { if (e.ports[0]) e.ports[0].postMessage('ok'); }));
+});
 async function stamp(r) {
   const h = new Headers(r.headers); h.set('x-sw-t', String(Date.now()));
   return new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: h });
 }
 async function tile(req) {
   const c = await caches.open(T), hit = await c.match(req.url);
-  const age = hit ? Date.now() - (+hit.headers.get('x-sw-t') || 0) : Infinity;
-  if (hit && age < FRESH) return hit;
+  const at = hit ? +hit.headers.get('x-sw-t') || 0 : 0, s = await sinceT();
+  if (hit && Date.now() - at < FRESH && at >= s) return hit;
   const u = new URL(req.url);
   if (CORSOK.test(u.host)) {
     try {
-      const r = await fetch(req.url, { mode: 'cors' });
+      const r = await fetch(req.url, { mode: 'cors', cache: 'no-cache' });
       if (r.ok) { stamp(r.clone()).then(x => c.put(req.url, x)).catch(() => {}); if (Math.random() < 0.02) trim(c); return r; }
       if (!hit) return r;
     } catch (_) {}
     if (hit) return hit;
   } else if (hit) return hit;
+  /* Google: خلال 15 دقيقة بعد التحديث نتجاوز ذاكرة المتصفح */
+  if (Date.now() - s < 9e5) { try { return await fetch(new Request(req, { cache: 'reload' })); } catch (_) {} }
   return fetch(req);
 }
 async function lib(req) {
