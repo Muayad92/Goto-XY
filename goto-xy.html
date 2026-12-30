@@ -1192,7 +1192,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v3.0.1 · 2026-12-30</span>
+ <span class="appver" title="Build">v3.0.2 · 2026-12-30</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -4772,7 +4772,7 @@ Object.assign(GUIDE,{
 });
 
 Object.assign(GUIDE,{
-"b3d":{ar:["3D","عرض ثلاثي الأبعاد","يفتح المكان نفسه بعرض مائل مثل الطائرة، مع الأفق والتضاريس وطبقاتك ودبابيسك.<br>• الكمبيوتر: اضغط عجلة الفأرة باستمرار واسحب للميلان والتدوير. بلوحة اللمس: Ctrl مع السحب.<br>• الهاتف: إصبعان للأعلى أو الأسفل للميلان، ولفّهما للتدوير.<br>• البحث عن Tag يعمل هنا أيضًا. زر 2D يرجعك إلى الخريطة العادية للقياس والتعديل."],en:["3D","3D view","Opens the same place in a tilted view, like from an airplane, with the horizon, ground height, your layers and pins.<br>• PC: hold the mouse wheel down and drag to tilt and turn. On a touchpad: Ctrl + drag.<br>• Phone: two fingers up or down to tilt, twist to turn.<br>• Tag search works here too. The 2D button returns to the flat map for measuring and editing."]},
+"b3d":{ar:["3D","عرض ثلاثي الأبعاد","يفتح المكان نفسه بعرض مائل مثل الطائرة، مع الأفق وطبقاتك ودبابيسك. زر «التضاريس» يضيف ارتفاع الأرض، لكنه يبطئ الحركة.<br>• الكمبيوتر: اضغط عجلة الفأرة باستمرار واسحب للميلان والتدوير. بلوحة اللمس: Ctrl مع السحب.<br>• الهاتف: إصبعان للأعلى أو الأسفل للميلان، ولفّهما للتدوير.<br>• البحث عن Tag يعمل هنا أيضًا. زر 2D يرجعك إلى الخريطة العادية للقياس والتعديل."],en:["3D","3D view","Opens the same place in a tilted view, like from an airplane, with the horizon, your layers and pins. The Terrain button adds ground height, but makes movement slower.<br>• PC: hold the mouse wheel down and drag to tilt and turn. On a touchpad: Ctrl + drag.<br>• Phone: two fingers up or down to tilt, twist to turn.<br>• Tag search works here too. The 2D button returns to the flat map for measuring and editing."]},
 "lyOpen":{ar:["تخطيط الخريطة","تخطيط الخريطة PDF / PNG","يفتح نافذة فيها معاينة حية للورقة قبل التصدير.<br>• <b>وسيلة الإيضاح:</b> غيّر اسم كل عنصر أو أخفه أو اسحبه لترتيبه. أسماء الطبقات نفسها لا تتغير.<br>• <b>النصوص:</b> العنوان والملاحظات وجدول المخطط (الرقم، المراجعة، إعداد…) والشعار.<br>• <b>الصفحة:</b> A4 أو A3، ومقياس ثابت مثل 1:10,000 أو ملاءمة المشهد. اسحب الخريطة داخل المعاينة لتحريكها.<br>• سهم الشمال ومقياس الرسم وشبكة UTM أو Lat/Long.<br>للقياس بالمسطرة اطبع ملف PDF بحجم 100%. الإعدادات تُحفظ مع المشروع."],en:["Map layout","Map layout PDF / PNG","Opens a window with a live preview of the sheet before you export it.<br>• <b>Legend:</b> rename, hide or drag each item to reorder it. Your layer names do not change.<br>• <b>Text:</b> title, notes, title block (number, revision, prepared by…) and logo.<br>• <b>Page:</b> A4 or A3, with a fixed scale such as 1:10,000 or fit to view. Drag the map inside the preview to move it.<br>• North arrow, scale bar and a UTM or Lat/Long grid.<br>To measure with a ruler, print the PDF at 100%. The settings are saved with the project."]},
 "rpTitle":{ar:["العنوان","عنوان الورقة","يظهر في أعلى ورقة الخريطة. إن تركته فارغًا يُستخدم عنوان الخريطة أعلاه."],en:["Title","Sheet title","Shown at the top of the map sheet. If empty, the map title above is used."]},
 "rpSub":{ar:["الجهة","الجهة أو المشروع","سطر ثانٍ تحت العنوان، مثل اسم الشركة أو المشروع. يُستخدم اسم المشروع الحالي إن تركته فارغًا."],en:["Organization","Organization or project","A second line under the title, such as the company or project. The current project name is used if empty."]},
@@ -5701,11 +5701,11 @@ async function v3Open(){
     const c=map.getCenter(),z=Math.max(1,map.getZoom()-1);
     v3Box=document.createElement('div');v3Box.className='v3';v3Box.id='v3d';
     const bt=(k,t,h)=>'<button type="button" data-v3="'+k+'" title="'+h+'" aria-label="'+h+'">'+t+'</button>';
-    v3Box.innerHTML='<div class="v3-m"></div><div class="v3-b">'+bt('exit','2D',B('رجوع إلى الخريطة العادية','Back to the flat map'))+bt('air',B('طائرة','Airplane'),B('ميلان الكاميرا نحو الأفق','Tilt towards the horizon'))+bt('top',B('من الأعلى','Top'),B('نظرة من الأعلى والشمال للأعلى','Look straight down, north up'))+bt('left','⟲',B('تدوير لليسار','Turn left'))+bt('right','⟳',B('تدوير لليمين','Turn right'))+bt('ter',B('التضاريس','Terrain'),B('إظهار ارتفاع الأرض الحقيقي','Show real ground height'))+'</div><div class="v3-h">'+(matchMedia('(pointer:coarse)').matches?B('إصبعان للأعلى أو الأسفل: ميلان. لفّ الإصبعين: تدوير.','Two fingers up or down to tilt. Twist to turn.'):B('اضغط عجلة الفأرة باستمرار واسحب: ميلان وتدوير. لفّ العجلة: تكبير.','Hold the mouse wheel down and drag to tilt and turn. Roll it to zoom.'))+'</div>';
-    const host=map.getContainer();host.appendChild(v3Box);['mousedown','mousemove','mouseup','click','dblclick','contextmenu','wheel','touchstart','touchmove','touchend','pointerdown','pointermove','pointerup','keydown'].forEach(n=>v3Box.addEventListener(n,e=>{if(!(n==='keydown'&&e.key==='Escape'))e.stopPropagation()}));
+    v3Box.innerHTML='<div class="v3-m"></div><div class="v3-b">'+bt('exit','2D',B('رجوع إلى الخريطة العادية','Back to the flat map'))+bt('air',B('طائرة','Airplane'),B('ميلان الكاميرا نحو الأفق','Tilt towards the horizon'))+bt('top',B('من الأعلى','Top'),B('نظرة من الأعلى والشمال للأعلى','Look straight down, north up'))+bt('left','⟲',B('تدوير لليسار','Turn left'))+bt('right','⟳',B('تدوير لليمين','Turn right'))+bt('ter',B('التضاريس','Terrain'),B('ارتفاع الأرض الحقيقي. يبطئ الحركة على بعض الأجهزة','Real ground height. Slower on some devices'))+'</div><div class="v3-h">'+(matchMedia('(pointer:coarse)').matches?B('إصبعان للأعلى أو الأسفل: ميلان. لفّ الإصبعين: تدوير.','Two fingers up or down to tilt. Twist to turn.'):B('اضغط عجلة الفأرة باستمرار واسحب: ميلان وتدوير. لفّ العجلة: تكبير.','Hold the mouse wheel down and drag to tilt and turn. Roll it to zoom.'))+'</div>';
+    const host=map.getContainer();host.appendChild(v3Box);map.getPanes().mapPane.style.display='none';['mousedown','mousemove','mouseup','click','dblclick','contextmenu','wheel','touchstart','touchmove','touchend','pointerdown','pointermove','pointerup','keydown'].forEach(n=>v3Box.addEventListener(n,e=>{if(!(n==='keydown'&&e.key==='Escape'))e.stopPropagation()}));
     map.closePopup();
-    v3=new maplibregl.Map({container:v3Box.firstChild,style:v3Style(),center:[c.lng,c.lat],zoom:z,pitch:0,bearing:0,maxPitch:85,maxZoom:21,attributionControl:{compact:true},canvasContextAttributes:{antialias:true}});
-    const me=v3;window._v3=v3;v3Wheel(me);
+    v3=new maplibregl.Map({container:v3Box.firstChild,style:v3Style(),center:[c.lng,c.lat],zoom:z,pitch:0,bearing:0,maxPitch:85,maxZoom:21,attributionControl:{compact:true},canvasContextAttributes:{antialias:false,powerPreference:'high-performance'},pixelRatio:v3Px(),fadeDuration:100});
+    const me=v3;window._v3=v3;v3Wheel(me);v3Fast(me);
     v3.addControl(new maplibregl.ScaleControl({maxWidth:110}),'bottom-left');v3.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
     v3.on('styleimagemissing',e=>{const r=v3Img(e.id);if(r&&!me.hasImage(e.id))me.addImage(e.id,r.im,{pixelRatio:r.R})});
     let good=false,bad=0;
@@ -5713,7 +5713,7 @@ async function v3Open(){
     v3.on('error',e=>{
       if(e.sourceId==='dem'){if(!me._dem){me._dem=1;me.setTerrain(null);v3Ter(false)}return}
       if(e.sourceId==='base'&&!good&&++bad>=4&&/^g/.test(curBase)&&!v3Alt){v3Alt=true;v3SetBase();toast(B('صور Google لا تُفتح في العرض الثلاثي الأبعاد، فاستُخدمت صور Esri.','Google pictures cannot open in 3D, so Esri pictures are used.'),5000)}});
-    v3.once('load',()=>{if(v3!==me)return;toast('');me.setTerrain({source:'dem',exaggeration:1});v3Ter(true);if(innerWidth<601){const a=v3Box.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}}me.easeTo({pitch:66,bearing:-18,duration:v3Calm()?0:2200})});
+    v3.once('load',()=>{if(v3!==me)return;toast('');v3Ter(false);if(innerWidth<601){const a=v3Box.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}}me.easeTo({pitch:66,bearing:-18,duration:v3Calm()?0:2200})});
     v3.on('click',e=>{
       const f=me.queryRenderedFeatures([[e.point.x-5,e.point.y-5],[e.point.x+5,e.point.y+5]],{layers:['pts','line','dash','fill']}).find(f=>f.properties.i>=0);if(!f)return;
       let h='';if(f.layer.id==='pts'){const x=shown[f.properties.i];h=x&&x.m.getPopup()&&x.m.getPopup().getContent()}else{const G=impGeo[f.properties.i];impL.eachLayer(l=>{if(l._f===G)h=l.getPopup().getContent()})}
@@ -5732,10 +5732,17 @@ function v3Wheel(m){
   cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()}); /* يمنع التمرير التلقائي في Windows */
   cv.addEventListener('pointerdown',e=>{
     if(e.pointerType==='touch'||!(e.button===1||(e.button===0&&e.ctrlKey)))return;e.preventDefault();m.stop();
-    let x=e.clientX,y=e.clientY;const id=e.pointerId;try{cv.setPointerCapture(id)}catch(_){}cv.classList.add('v3-rot');
-    const mv=v=>{if(v.pointerId!==id)return;const dx=v.clientX-x,dy=v.clientY-y;x=v.clientX;y=v.clientY;if(dx||dy)m.jumpTo({bearing:m.getBearing()+dx*.5,pitch:Math.max(0,Math.min(85,m.getPitch()-dy*.35))})};
-    const up=v=>{if(v.pointerId!==id)return;cv.classList.remove('v3-rot');cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);cv.removeEventListener('pointercancel',up)};
+    let x=e.clientX,y=e.clientY,ax=0,ay=0,rf=0;const id=e.pointerId,go=()=>{rf=0;if(v3!==m||!(ax||ay))return;m.jumpTo({bearing:m.getBearing()+ax*.5,pitch:Math.max(0,Math.min(85,m.getPitch()-ay*.35))});ax=ay=0};try{cv.setPointerCapture(id)}catch(_){}cv.classList.add('v3-rot');
+    const mv=v=>{if(v.pointerId!==id)return;ax+=v.clientX-x;ay+=v.clientY-y;x=v.clientX;y=v.clientY;if(!rf)rf=requestAnimationFrame(go)};
+    const up=v=>{if(v.pointerId!==id)return;cancelAnimationFrame(rf);go();cv.classList.remove('v3-rot');cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);cv.removeEventListener('pointercancel',up)};
     cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)});
+}
+/* v3.0.2: السرعة. التضاريس مطفأة أولًا (تبطئ الحركة نحو 4 مرات وأرض البصرة مستوية)، والدقة تنخفض تلقائيًا إن كان الجهاز لا يلحق */
+const v3Px=()=>{let lo=false;try{lo=localStorage.getItem('gx_v3lo')==='1'}catch(_){}return lo?1:Math.min(1.5,window.devicePixelRatio||1)};
+function v3Fast(m){
+  let last=0,a=[],mv=false;m.on('movestart',()=>{mv=true;last=0});m.on('moveend',()=>{mv=false;last=0});
+  m.on('render',()=>{if(!mv||m.getTerrain()||m.getPixelRatio()<=1){last=0;return}const t=performance.now();if(last&&t-last<1000)a.push(t-last);last=t;
+    if(a.length>=30){const x=a.sort((p,q)=>p-q)[15];a=[];if(x>38){try{localStorage.setItem('gx_v3lo','1')}catch(_){}setTimeout(()=>{if(v3===m)m.setPixelRatio(1)},0)}}});
 }
 const v3Calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const v3Ter=on=>{const b=v3Box&&v3Box.querySelector('[data-v3=ter]');if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}};
@@ -5745,10 +5752,10 @@ function v3Key(e){if(e.key==='Escape'&&v3&&!document.querySelector('.ly-ov,.uns-
 function v3Close(){
   document.removeEventListener('keydown',v3Key);clearTimeout(v3T);$('b3d').classList.remove('on');
   if(v3){const m=v3;v3=null;const c=m.getCenter(),z=m.getZoom();try{m.remove()}catch(_){}if(isFinite(c.lat))map.setView([c.lat,c.lng],Math.max(2,Math.min(21,Math.round(z+1))),{animate:false})}
-  if(v3Box){v3Box.remove();v3Box=null}window._v3=null;
+  if(v3Box){v3Box.remove();v3Box=null}window._v3=null;map.getPanes().mapPane.style.display='';
 }
 /* البحث و«اذهب» و«تكبير إلى الطبقة» تحرّك الخريطة العادية تحتها، فتتبعها الكاميرا */
-map.on('moveend',()=>{if(!v3||v3Lock)return;const c=map.getCenter(),a=v3.getCenter();v3Later();if(Math.abs(a.lat-c.lat)<1e-6&&Math.abs(a.lng-c.lng)<1e-6)return;v3.flyTo({center:[c.lng,c.lat],zoom:Math.max(1,map.getZoom()-1),pitch:Math.max(v3.getPitch(),45),duration:v3Calm()?0:2600})});
+map.on('moveend',()=>{if(!v3||v3Lock)return;const c=map.getCenter(),a=v3.getCenter();if(Math.abs(a.lat-c.lat)<1e-6&&Math.abs(a.lng-c.lng)<1e-6)return;v3.flyTo({center:[c.lng,c.lat],zoom:Math.max(1,map.getZoom()-1),pitch:Math.max(v3.getPitch(),45),duration:v3Calm()?0:2600})});
 $('b3d').addEventListener('click',e=>{e.preventDefault();v3?v3Close():v3Open()});
 
 /* ---------- v3.0: أحدث صور الخرائط: تاريخ الصورة هنا + تحديث الآن + روابط المصدر ---------- */
