@@ -248,7 +248,7 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 .layrow .lv{color:#1f9d55;padding:0;display:inline-flex;align-items:center;justify-content:center}.layrow .lv[data-on="0"]{color:var(--mute)}.layrow .lv .ic{width:17px;height:17px}.layrow.off .ln{opacity:.55}
 .laygrp .gv{color:var(--mute)}.laygrp .gv[data-st="2"]{color:#1f9d55}.laygrp .gv[data-st="1"]{color:#d97706}.laygrp .gv .ic{width:17px;height:17px}
 .laygrp .gt svg{transition:transform .12s;transform:rotate(180deg)}.laygrp .gt.shut svg{transform:rotate(90deg)}[dir=rtl] .laygrp .gt.shut svg{transform:rotate(-90deg)}
-.layrow[data-ind="1"]{margin-inline-start:18px;border-inline-start:2px solid var(--line)}
+.layrow[data-ind="1"]{margin-inline-start:18px;border-inline-start:2px solid var(--line)}.layrow[data-ind="2"]{margin-inline-start:32px;border-inline-start:2px solid var(--line)}.laygrp[data-ind="1"]{margin-inline-start:14px;font-weight:600}.laygrp[data-ind="1"] .gn{font-weight:600}.laygrp .gin{flex:1 1 100%;display:flex;align-items:center;gap:8px;margin:2px 0 0;padding-inline-start:4px;font-weight:400;font-size:12.5px;color:var(--mute)}.laygrp .gin select{flex:1;min-width:0;width:auto;margin:0}.laygrp.open{flex-wrap:wrap}
 .laydrop{position:absolute;inset-inline:0;height:0;border-top:3px solid #2e9e4f;pointer-events:none;z-index:5}
 .laygrp.drop-into{outline:2px solid #2e9e4f;background:color-mix(in srgb,#2e9e4f 14%,var(--surface))}
 .layrow.msel{background:color-mix(in srgb,var(--acc,#0e7c66) 20%,var(--panel));box-shadow:inset 0 0 0 2px var(--acc,#0e7c66)}.laycnt{position:absolute;inset-inline-end:-6px;top:-8px;background:#0e7c66;color:#fff;border-radius:10px;font:700 12px/1 sans-serif;padding:3px 7px}.layghost{position:fixed;z-index:3000;opacity:.9;pointer-events:none;background:var(--panel);box-shadow:var(--sh2,0 4px 14px rgba(0,0,0,.3));border:1px solid #2e9e4f;border-radius:6px}
@@ -265,8 +265,8 @@ tr.pt{cursor:pointer}tr.pt:hover{background:var(--hover)}
 #laysec.compact .layrow>.lct,#laysec.compact .layrow>.laylg{display:none}
 #laysec.compact .laydt{display:contents}#laysec.compact .layrow:not(.open) .laydt>:not(.lgrip){display:none}
 #laysec.compact .layrow.open .laydt{display:flex;grid-column:1/-1;grid-row:2;align-items:center;gap:10px;padding:3px 4px 2px}
-#laysec.compact .laygrp:not(.open)>.lgrip,#laysec.compact .laygrp:not(.open)>.gx{display:none}
-#laysec.compact .layrow[data-ind="1"]{margin-inline-start:12px}
+#laysec.compact .laygrp:not(.open)>.gx{display:none}
+#laysec.compact .layrow[data-ind="1"]{margin-inline-start:12px}#laysec.compact .layrow[data-ind="2"]{margin-inline-start:26px}
 .laytools{display:inline-flex;gap:6px;align-items:center}.laydet{min-height:24px;padding:0 8px;font-size:12px;gap:4px;display:inline-flex;align-items:center}.laydet .ic{width:13px;height:13px;transition:transform .12s;transform:rotate(90deg)}.laydet.open .ic{transform:rotate(180deg)}.laydet.open{background:color-mix(in srgb,var(--acc) 16%,var(--panel));border-color:var(--acc)}
 .lh2:has(.laygadd){display:flex;align-items:center;justify-content:space-between;gap:8px}.lh2 .laygadd{min-height:24px;padding:0 8px;font-size:12px}
 .layrow{display:flex;align-items:center;gap:6px;padding:4px;border-radius:4px;border:1px solid transparent}
@@ -1205,7 +1205,7 @@ button.phadd svg.ic{width:16px;height:16px;vertical-align:-3px}
  <span id="stz">z —</span>
  <span id="sttool" class="ar">تحريك</span>
  <span id="gps" class="ar"></span>
- <span class="appver" title="Build">v3.4 · 2026-12-30</span>
+ <span class="appver" title="Build">v3.5 · 2026-12-30</span>
 </footer>
 <nav id="bnav" aria-label="التنقل"><button type="button" data-bn="map"><svg class="ic"><use href="#i-map"/></svg>الخريطة</button><button type="button" data-bn="go"><svg class="ic"><use href="#i-go"/></svg>انتقال</button><button type="button" data-bn="layers"><svg class="ic"><use href="#i-sat"/></svg>الطبقات</button><button type="button" data-bn="tools"><svg class="ic"><use href="#i-label"/></svg>أدوات</button><button type="button" data-bn="more"><svg class="ic"><use href="#i-panel"/></svg>المزيد</button></nav>
 
@@ -2135,12 +2135,12 @@ function layRender(){
   laySel.forEach(l=>{if(!layers.includes(l))laySel.delete(l)});
   const D=layDisp();
   $('layList').innerHTML=D.items.map(it=>{
-    if(it.t==='g'){const g=it.g,mem=layers.filter(l=>l.g===g.id),on=mem.filter(l=>l.visible).length;
-      return`<div class="laygrp${layOpen.has(g)?' open':''}" data-g="${esc(g.id)}"><span class="lgrip" title="${B('اسحب المجموعة لإعادة ترتيبها','Drag the group to reorder it')}">⋮⋮</span><button type="button" class="gt alt${g.open===false?' shut':''}" title="${B('طيّ/فتح المجموعة','Collapse / expand group')}"><svg class="ic"><use href="#i-chev"/></svg></button><button type="button" class="gv alt" data-st="${mem.length?(on===mem.length?2:on?1:0):0}" title="${B('إظهار/إخفاء كل طبقات المجموعة على الخريطة','Show / hide the whole group on the map')}"><svg class="ic"><use href="#i-${(mem.length?(on===mem.length?2:on?1:0):0)===0?'eyeoff':'eye'}"/></svg></button><input class="gn" value="${esc(g.name)}" dir="auto" title="${B('اسم المجموعة','Group name')}"><span class="lct">${mem.length}</span><button type="button" class="lx alt" title="${B('تفاصيل المجموعة','Group details')}"><svg class="ic"><use href="#i-${layOpen.has(g)?'x':'plus'}"/></svg></button><button type="button" class="gx alt" title="${B('فك المجموعة (تبقى الطبقات)','Ungroup (layers are kept)')}"><svg class="ic"><use href="#i-x"/></svg></button></div>`}
+    if(it.t==='g'){const g=it.g,mem=grpEye(g),on=mem.filter(l=>l.visible).length,tot=grpMem(g).length,dst=layOpen.has(g)?layGroups.filter(x=>x!==g&&grpCan(g,x)):[];
+      return`<div class="laygrp${layOpen.has(g)?' open':''}" data-g="${esc(g.id)}" data-ind="${it.d}"><span class="lgrip" title="${B('اسحب المجموعة لترتيبها أو لوضعها داخل مجموعة أخرى','Drag the group to reorder it or to put it inside another group')}">⋮⋮</span><button type="button" class="gt alt${g.open===false?' shut':''}" title="${B('طيّ/فتح المجموعة','Collapse / expand group')}"><svg class="ic"><use href="#i-chev"/></svg></button><button type="button" class="gv alt" data-st="${mem.length?(on===mem.length?2:on?1:0):0}" title="${B('إظهار/إخفاء كل طبقات المجموعة على الخريطة','Show / hide the whole group on the map')}"><svg class="ic"><use href="#i-${(mem.length?(on===mem.length?2:on?1:0):0)===0?'eyeoff':'eye'}"/></svg></button><input class="gn" value="${esc(g.name)}" dir="auto" title="${B('اسم المجموعة','Group name')}"><span class="lct">${tot}</span><button type="button" class="lx alt" title="${B('تفاصيل المجموعة','Group details')}"><svg class="ic"><use href="#i-${layOpen.has(g)?'x':'plus'}"/></svg></button><button type="button" class="gx alt" title="${B('فك المجموعة (تبقى الطبقات)','Ungroup (layers are kept)')}"><svg class="ic"><use href="#i-x"/></svg></button>${layOpen.has(g)&&(dst.length||g.p)?`<label class="gin">${B('داخل','Inside')} <select><option value="">${B('بدون مجموعة','No group')}</option>${dst.map(x=>`<option value="${esc(x.id)}"${g.p===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}</div>`}
     const l=it.l,i=it.i;
     const c=layCount(l),p=[];
     if(c.p)p.push(c.p+' '+B('نقطة','pts'));if(c.li)p.push(c.li+' '+B('خط','lines'));if(c.po)p.push(c.po+' '+B('مضلع','polys'));
-    return`<div class="layrow${l.name===activeL?' act':''}${laySel.has(l)?' msel':''}${l.visible?'':' off'}${layOpen.has(l)?' open':''}" data-i="${i}" data-ind="${l.g?1:0}" style="--lcol:${esc(l.color)}"${l.name===activeL?' aria-current="true"':''}><span class="laydt"><span class="lgrip" title="${B('اسحب لإعادة الترتيب أو النقل إلى مجموعة','Drag to reorder or move into a group')}">⋮⋮</span><input type="color" class="lc" value="${esc(l.color)}" title="${B('اللون','Color')}"><button type="button" class="lt alt" title="${B('جدول خصائص الطبقة','Layer attribute table')}"><svg class="ic"><use href="#i-table"/></svg></button><button type="button" class="ld alt" title="${B('حذف الطبقة','Delete layer')}"><svg class="ic"><use href="#i-trash"/></svg></button></span><button type="button" class="lv alt" data-on="${l.visible?1:0}" title="${B('إظهار/إخفاء الطبقة على الخريطة','Show / hide this layer on the map')}"><svg class="ic"><use href="#i-${l.visible?'eye':'eyeoff'}"/></svg></button><input class="ln" value="${esc(l.name)}" dir="auto" title="${B('اسم الطبقة','Layer name')}"><span class="lct">${p.join('، ')}</span><button type="button" class="lz alt" title="${B('تقريب إلى الطبقة','Zoom to layer')}"><svg class="ic"><use href="#i-extent"/></svg></button><button type="button" class="lx alt" title="${B('تفاصيل هذه الطبقة','Layer details')}"><svg class="ic"><use href="#i-${layOpen.has(l)?'x':'plus'}"/></svg></button>${layLegend(l,c)}</div>`;
+    return`<div class="layrow${l.name===activeL?' act':''}${laySel.has(l)?' msel':''}${l.visible?'':' off'}${layOpen.has(l)?' open':''}" data-i="${i}" data-ind="${it.d}" style="--lcol:${esc(l.color)}"${l.name===activeL?' aria-current="true"':''}><span class="laydt"><span class="lgrip" title="${B('اسحب لإعادة الترتيب أو النقل إلى مجموعة','Drag to reorder or move into a group')}">⋮⋮</span><input type="color" class="lc" value="${esc(l.color)}" title="${B('اللون','Color')}"><button type="button" class="lt alt" title="${B('جدول خصائص الطبقة','Layer attribute table')}"><svg class="ic"><use href="#i-table"/></svg></button><button type="button" class="ld alt" title="${B('حذف الطبقة','Delete layer')}"><svg class="ic"><use href="#i-trash"/></svg></button></span><button type="button" class="lv alt" data-on="${l.visible?1:0}" title="${B('إظهار/إخفاء الطبقة على الخريطة','Show / hide this layer on the map')}"><svg class="ic"><use href="#i-${l.visible?'eye':'eyeoff'}"/></svg></button><input class="ln" value="${esc(l.name)}" dir="auto" title="${B('اسم الطبقة','Layer name')}"><span class="lct">${p.join('، ')}</span><button type="button" class="lz alt" title="${B('تقريب إلى الطبقة','Zoom to layer')}"><svg class="ic"><use href="#i-extent"/></svg></button><button type="button" class="lx alt" title="${B('تفاصيل هذه الطبقة','Layer details')}"><svg class="ic"><use href="#i-${layOpen.has(l)?'x':'plus'}"/></svg></button>${layLegend(l,c)}</div>`;
   }).join('')+'<div class="laytail" title="'+B('أفلت هنا لإخراج الطبقة من المجموعة','Drop here to take a layer out of its group')+'"></div>';
   symSync();expOpts();
 }
@@ -2149,28 +2149,27 @@ function layRender(){
 let reg=null;let layGroups=[];const laySel=new Set();let laySelAnchor=null;
 function laySelMark(){document.querySelectorAll('#layList .layrow').forEach(r=>r.classList.toggle('msel',laySel.has(layers[+r.dataset.i])))}
 const layGid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-function layDisp(){
-  const items=[],seen=new Set();
-  layers.forEach((l,i)=>{
-    const g=l.g&&layGroups.find(x=>x.id===l.g);
-    if(!g){items.push({t:'l',l,i});return}
-    if(seen.has(g.id))return;seen.add(g.id);
-    items.push({t:'g',g});
-    if(g.open!==false)layers.forEach((m,j)=>{if(m.g===g.id)items.push({t:'l',l:m,i:j})});
-  });
-  layGroups.forEach(g=>{if(!seen.has(g.id))items.push({t:'g',g})});
-  return{items};
+/* v3.5: مجموعة داخل مجموعة (مستويان). g.p = معرّف المجموعة الأم */
+const grpOf=id=>id?layGroups.find(x=>x.id===id):undefined;
+function layChain(l){const a=[];let g=grpOf(l.g);while(g&&!a.includes(g)){a.unshift(g);g=grpOf(g.p)}return a}
+const grpHas=(l,g)=>layChain(l).includes(g),grpMem=g=>layers.filter(l=>grpHas(l,g)),grpKids=g=>layGroups.filter(x=>x.p===g.id);
+/* هل يمكن وضع المجموعة s داخل d؟ (null = خارج كل المجموعات) */
+const grpCan=(s,d)=>!d||(d!==s&&!d.p&&!grpKids(s).length);
+/* طبقات العين: تقاطعات السجل المطفأة عمدًا (المصدر KML) لا تُحسب ولا تُشغَّل */
+const grpEye=g=>grpMem(g).filter(l=>!(l.rg&&rgKml()&&!l.visible));
+function layWalk(cb){
+  const go=(list,d,par)=>{const seen=new Set();list.forEach(([l,i,c])=>{if(c.length<=d){cb('l',l,d,i);return}const g=c[d];if(seen.has(g))return;seen.add(g);if(cb('g',g,d)!==false)go(list.filter(x=>x[2][d]===g),d+1,g)});
+    layGroups.forEach(g=>{if(!seen.has(g)&&(grpOf(g.p)||null)===par&&cb('g',g,d)!==false)go([],d+1,g)})};
+  go(layers.map((l,i)=>[l,i,layChain(l)]),0,null);
 }
+function layDisp(){const items=[];layWalk((t,o,d,i)=>{if(t==='l'){items.push({t,l:o,i,d});return}items.push({t,g:o,d});return o.open!==false});return{items}}
 function layNorm(){ /* اجعل مصفوفة الطبقات بنفس ترتيب العرض (الأعضاء متجاورون) */
-  layers.forEach(l=>{if(l.g&&!layGroups.some(g=>g.id===l.g))delete l.g});
-  const out=[],seen=new Set();
-  layers.forEach(l=>{
-    if(!l.g){out.push(l);return}
-    if(seen.has(l.g))return;seen.add(l.g);
-    layers.forEach(m=>{if(m.g===l.g)out.push(m)});
-  });
-  layers=out;
+  layGroups.forEach(g=>{const p=grpOf(g.p);if(!p||p===g)delete g.p});layGroups.forEach(g=>{const p=grpOf(g.p);if(p&&p.p)g.p=p.p===g.id?undefined:p.p;if(!g.p)delete g.p});
+  layers.forEach(l=>{if(l.g&&!grpOf(l.g))delete l.g});
+  const out=[];layWalk((t,o)=>{if(t==='l')out.push(o)});layers=out;
 }
+/* انقل المجموعة إلى داخل مجموعة أخرى (في آخرها) أو إلى الخارج */
+function grpMove(s,d){if(!grpCan(s,d))return false;const m=grpMem(s);layers=layers.filter(l=>!m.includes(l));if(d){const D=grpMem(d).map(l=>layers.indexOf(l)).filter(i=>i>=0);s.p=d.id;d.open=true;layers.splice(D.length?Math.max(...D)+1:layers.length,0,...m)}else{delete s.p;layers.push(...m)}return true}
 function impGeoOrd(){
   const ix=new Map(layers.map((l,i)=>[l.name,i])),r=f=>ix.has(f.layer)?ix.get(f.layer):-1;
   return impGeo.map((f,k)=>[f,k]).sort((a,b)=>(r(b[0])-r(a[0]))||(a[1]-b[1])).map(x=>x[0]);
@@ -2193,12 +2192,13 @@ $('laysec').addEventListener('click',e=>{
   }
   const row=e.target.closest&&e.target.closest('.laygrp');if(!row)return;const g=layGroups.find(x=>x.id===row.dataset.g);if(!g)return;
   if(e.target.closest('.lx')){layOpen.has(g)?layOpen.delete(g):layOpen.add(g);layRender();return}
-  if(e.target.closest('.gv')){const v=+e.target.closest('.gv').dataset.st!==2;layers.forEach(l=>{if(l.g===g.id)l.visible=v});layApply();layRender();markDirty();return}
+  if(e.target.closest('.gv')){const v=+e.target.closest('.gv').dataset.st!==2;grpEye(g).forEach(l=>{l.visible=v});layApply();layRender();markDirty();return}
   if(e.target.closest('.gt')){g.open=g.open===false;layRender();markDirty();return}
-  if(e.target.closest('.gx')){layers.forEach(l=>{if(l.g===g.id)delete l.g});layGroups=layGroups.filter(x=>x!==g);layReorder();return}
+  if(e.target.closest('.gx')){layers.forEach(l=>{if(l.g===g.id){if(g.p)l.g=g.p;else delete l.g}});grpKids(g).forEach(x=>{if(g.p)x.p=g.p;else delete x.p});layGroups=layGroups.filter(x=>x!==g);layReorder();return}
 });
 $('layList').addEventListener('change',e=>{
   const row=e.target.closest('.laygrp');if(!row)return;const g=layGroups.find(x=>x.id===row.dataset.g);if(!g)return;
+  if(e.target.closest('.gin')){grpMove(g,grpOf(e.target.value)||null);layReorder();return}
   if(e.target.classList.contains('gn')){g.name=e.target.value.trim()||g.name;e.target.value=g.name;markDirty()}
 });
 /* السحب والإفلات بمؤشر الفأرة/اللمس */
@@ -2210,7 +2210,7 @@ $('layList').addEventListener('pointerdown',e=>{
   const isG=row.classList.contains('laygrp'),src=isG?layGroups.find(x=>x.id===row.dataset.g):layers[+row.dataset.i];if(!src)return;
   const multi=(!isG&&laySel.size>1&&laySel.has(src))?layers.filter(x=>laySel.has(x)):(isG?null:[src]);
   e.preventDefault();
-  let moved=false,tgt=null,ghost=null;const ind=document.createElement('div');ind.className='laydrop';
+  let moved=false,tgt=null,ghost=null,lx=0,ly=0,asT=0;const ind=document.createElement('div');ind.className='laydrop';
   const sx=e.clientX,sy=e.clientY;
   const clearHi=()=>{list.querySelectorAll('.drop-into').forEach(x=>x.classList.remove('drop-into'));ind.remove()};
   const find=(x,y)=>{
@@ -2222,17 +2222,19 @@ $('layList').addEventListener('pointerdown',e=>{
     const r=t.getBoundingClientRect(),f=(y-r.top)/r.height;
     if(t.classList.contains('laygrp')){
       const gid=t.dataset.g;
-      if(isG)return gid===src.id?null:{k:f<.5?'before':'after',t,g:gid,gh:1};
+      if(isG){const G=grpOf(gid);if(!G||G===src||G.p===src.id)return null;if(f>=.28&&f<=.72&&grpCan(src,G))return{k:'into',t,g:gid};if(!grpCan(src,grpOf(G.p)||null))return null;
+        const op=f>=.5&&G.open!==false&&grpMem(G).length;return op&&grpCan(src,G)?{k:'into',t,g:gid}:{k:f<.5?'before':'after',t,g:gid,gh:1}}
       return f<.3?{k:'before',t,g:gid,gh:1}:{k:'into',t,g:gid}
     }
     const l=layers[+t.dataset.i];
     if(!isG&&multi.includes(l))return null;
-    if(isG&&l.g===src.id)return null;
+    if(isG){if(grpHas(l,src))return null;const c=layChain(l);if(c.length&&!grpCan(src,c[0]))return{k:f<.5?'before':'after',t,g:c[0].id,gh:1};if(c.length>1)return{k:f<.5?'before':'after',t,g:c[1].id,gh:1}}
     return{k:f<.5?'before':'after',t,l}
   };
   const move=ev=>{
     if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;
     if(!moved){moved=true;ghost=row.cloneNode(true);ghost.classList.add('layghost');ghost.style.width=row.offsetWidth+'px';if(multi&&multi.length>1){const c=document.createElement('span');c.className='laycnt';c.textContent=multi.length;ghost.appendChild(c)}document.body.appendChild(ghost);row.classList.add('dragsrc');if(multi&&multi.length>1)list.querySelectorAll('.layrow.msel').forEach(r=>r.classList.add('dragsrc'))}
+    lx=ev.clientX;ly=ev.clientY;if(!asT)asT=setInterval(()=>{let b=list;while(b&&b!==document.body&&!(b.scrollHeight>b.clientHeight+4&&/auto|scroll/.test(getComputedStyle(b).overflowY)))b=b.parentElement;if(!b||b===document.body)return;const r=b.getBoundingClientRect(),v=ly<r.top+46?-1:ly>r.bottom-46?1:0;if(!v)return;const o=b.scrollTop;b.scrollTop+=v*14;if(b.scrollTop!==o)move({clientX:lx,clientY:ly})},30);
     ghost.style.left=(ev.clientX+8)+'px';ghost.style.top=(ev.clientY-12)+'px';
     clearHi();tgt=find(ev.clientX,ev.clientY);if(!tgt)return;
     if(tgt.k==='into'){tgt.t.classList.add('drop-into');return}
@@ -2243,26 +2245,25 @@ $('layList').addEventListener('pointerdown',e=>{
   };
   const up=ev=>{
     document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
-    if(ghost)ghost.remove();row.classList.remove('dragsrc');list.querySelectorAll('.dragsrc').forEach(r=>r.classList.remove('dragsrc'));clearHi();
+    clearInterval(asT);if(ghost)ghost.remove();row.classList.remove('dragsrc');list.querySelectorAll('.dragsrc').forEach(r=>r.classList.remove('dragsrc'));clearHi();
     if(!moved||!tgt)return;layDragged=Date.now();
     if(!isG){ /* طبقة */
       const M=multi;layers=layers.filter(x=>!M.includes(x));
       if(tgt.k==='end'){M.forEach(x=>{delete x.g});layers.push(...M)}
-      else if(tgt.k==='into'){M.forEach(x=>{x.g=tgt.g});let last=-1;layers.forEach((x,i)=>{if(x.g===tgt.g&&!M.includes(x))last=i});if(last<0){layers.push(...M)}else layers.splice(last+1,0,...M);const g=layGroups.find(x=>x.id===tgt.g);if(g)g.open=true}
+      else if(tgt.k==='into'){let last=-1;const G0=grpOf(tgt.g);layers.forEach((x,i)=>{if(grpHas(x,G0))last=i});M.forEach(x=>{x.g=tgt.g});if(last<0){layers.push(...M)}else layers.splice(last+1,0,...M);const g=grpOf(tgt.g);if(g)g.open=true}
       else if(tgt.gh){ /* قبل/بعد رأس مجموعة: خارج المجموعة قبلها، أو داخلها أولًا */
-        const mem=layers.map((x,i)=>x.g===tgt.g?i:-1).filter(i=>i>=0),first=mem.length?mem[0]:layers.length;
-        if(tgt.k==='before'){M.forEach(x=>{delete x.g});layers.splice(first,0,...M)}else{M.forEach(x=>{x.g=tgt.g});layers.splice(first,0,...M)}
+        const G=grpOf(tgt.g),mem=layers.map((x,i)=>grpHas(x,G)?i:-1).filter(i=>i>=0),first=mem.length?mem[0]:layers.length;
+        if(tgt.k==='before'){M.forEach(x=>{if(G.p)x.g=G.p;else delete x.g});layers.splice(first,0,...M)}else{M.forEach(x=>{x.g=tgt.g});layers.splice(first,0,...M)}
       }
       else{const j=layers.indexOf(tgt.l);M.forEach(x=>{if(tgt.l.g)x.g=tgt.l.g;else delete x.g});layers.splice(tgt.k==='before'?j:j+1,0,...M)}
       laySel.clear();
     }else{ /* مجموعة كاملة */
-      const mem=layers.filter(x=>x.g===src.id);layers=layers.filter(x=>x.g!==src.id);
-      if(!mem.length){layReorder();return}
-      let at;
-      if(tgt.k==='end')at=layers.length;
-      else if(tgt.gh){const m2=layers.map((x,i)=>x.g===tgt.g?i:-1).filter(i=>i>=0);at=tgt.k==='before'?(m2.length?m2[0]:layers.length):(m2.length?m2[m2.length-1]+1:layers.length)}
-      else{const j=layers.indexOf(tgt.l);if(tgt.l.g){const m2=layers.map((x,i)=>x.g===tgt.l.g?i:-1).filter(i=>i>=0);at=tgt.k==='before'?m2[0]:m2[m2.length-1]+1}else at=tgt.k==='before'?j:j+1}
-      layers.splice(at,0,...mem);
+      const mem=grpMem(src),par=tgt.k==='end'?null:tgt.k==='into'?grpOf(tgt.g):tgt.gh?grpOf(grpOf(tgt.g).p)||null:grpOf(tgt.l.g)||null;
+      if(tgt.k==='end'||tgt.k==='into'){grpMove(src,par);laySel.clear();layReorder();return}
+      layers=layers.filter(x=>!mem.includes(x));let at;
+      if(tgt.gh){const G=grpOf(tgt.g),m2=layers.map((x,i)=>grpHas(x,G)?i:-1).filter(i=>i>=0);at=m2.length?(tgt.k==='before'?m2[0]:m2[m2.length-1]+1):layers.length}
+      else{const j=layers.indexOf(tgt.l);at=tgt.k==='before'?j:j+1}
+      if(par)src.p=par.id;else delete src.p;layers.splice(at,0,...mem);
     }
     layReorder();
   };
@@ -4026,7 +4027,7 @@ function projSnapshot(){
   ['ctype','cfCrs','cvCustom','cx','cy','cz','clab','ccol','cpath','cfilt'].forEach(id=>cfg[id]=$(id).value);
   ['cchain','cclust'].forEach(id=>cfg[id]=$(id).checked);
   const c=map.getCenter();
-  return{v:1,rows,cfg,layers:layers.map(l=>({name:l.name,color:l.color,visible:l.visible,sym:l.sym,cfg:l.cfg,lab:l.lab||null,g:l.g||null,rg:l.rg,rk:l.rk,hp:l.hp,sw:l.sw})),reg:layers.some(l=>l.rg)?reg:undefined,groups:layGroups.map(g=>({id:g.id,name:g.name,open:g.open!==false})),activeL,buf:bufs,ch:{src:$('chSrc').value,start:$('chStart').value,step:$('chStep').value,rev:$('chRev').checked,marks:$('chMarks').checked,max:$('chMax').value},zone:$('zone').value,drawn,imp:impGeo,visits,pins:qsPins,lay:lyS,view:{c:[c.lat,c.lng],z:map.getZoom()}};
+  return{v:1,rows,cfg,layers:layers.map(l=>({name:l.name,color:l.color,visible:l.visible,sym:l.sym,cfg:l.cfg,lab:l.lab||null,g:l.g||null,rg:l.rg,rk:l.rk,hp:l.hp,sw:l.sw})),reg:layers.some(l=>l.rg)?reg:undefined,groups:layGroups.map(g=>({id:g.id,name:g.name,open:g.open!==false,p:g.p})),activeL,buf:bufs,ch:{src:$('chSrc').value,start:$('chStart').value,step:$('chStep').value,rev:$('chRev').checked,marks:$('chMarks').checked,max:$('chMax').value},zone:$('zone').value,drawn,imp:impGeo,visits,pins:qsPins,lay:lyS,view:{c:[c.lat,c.lng],z:map.getZoom()}};
 }
 function applyProject(o,silent){
   if(!o||o.v!==1)throw Error(T('ملف مشروع غير صالح'));
@@ -4035,7 +4036,7 @@ function applyProject(o,silent){
   rows=o.rows||[];
   const c=o.cfg||{};
   if(c.cvCustom)$('cvCustom').value=c.cvCustom;
-  layers=Array.isArray(o.layers)?o.layers.map(l=>({name:String(l.name),color:l.color||'#1971c2',visible:l.visible!==false,sym:Object.assign({shape:'circle',size:6,weight:3,dash:'',fillOp:.15},l.sym||{}),cfg:l.cfg||null,lab:(l.lab&&typeof l.lab==='object')?Object.assign(labDef(),l.lab,{sel:[...(l.lab.sel||[])],init:false}):null,g:l.g||undefined,...(l.rg?{rg:String(l.rg)}:{}),...(l.rk?{rk:String(l.rk)}:{}),...(l.hp?{hp:true}:{}),...(l.sw?{sw:1}:{})})):[];reg=o.reg&&typeof o.reg==='object'?Object.assign({cols:[],items:[],sum:{},f:{}},o.reg):null;layGroups=Array.isArray(o.groups)?o.groups.filter(g=>g&&g.id).map(g=>({id:String(g.id),name:String(g.name||''),open:g.open!==false})):[];layNorm();
+  layers=Array.isArray(o.layers)?o.layers.map(l=>({name:String(l.name),color:l.color||'#1971c2',visible:l.visible!==false,sym:Object.assign({shape:'circle',size:6,weight:3,dash:'',fillOp:.15},l.sym||{}),cfg:l.cfg||null,lab:(l.lab&&typeof l.lab==='object')?Object.assign(labDef(),l.lab,{sel:[...(l.lab.sel||[])],init:false}):null,g:l.g||undefined,...(l.rg?{rg:String(l.rg)}:{}),...(l.rk?{rk:String(l.rk)}:{}),...(l.hp?{hp:true}:{}),...(l.sw?{sw:1}:{})})):[];reg=o.reg&&typeof o.reg==='object'?Object.assign({cols:[],items:[],sum:{},f:{}},o.reg):null;layGroups=Array.isArray(o.groups)?o.groups.filter(g=>g&&g.id).map(g=>({id:String(g.id),name:String(g.name||''),open:g.open!==false,...(g.p?{p:String(g.p)}:{})})):[];layNorm();
   activeL=o.activeL||null;
   {const imp0=o.imp||[];
    if(!layers.length&&(rows.length||imp0.length)){
@@ -4051,6 +4052,8 @@ function applyProject(o,silent){
   layers.forEach(l=>{if(!l.lab)l.lab=labDef()});
   /* مشاريع قبل v2.30: التلوين كان عامًا فننقله إلى الطبقات التي فيها هذا العمود */
   if(c.ccol&&!(o.layers||[]).some(l=>l&&l.lab&&'cby'in l.lab))layers.forEach(l=>{if(rows.some(r=>r.Layer===l.name&&hasVal(r[c.ccol])))labOf(l).cby=c.ccol});
+  /* v3.5: مشروع أضيف له السجل قبل v3.4 ولم يختر المستخدم المصدر: KML هو المعتمد فتعود نقاطه */
+  if(reg&&!reg.src&&rgLayers().some(X=>{const K=rgKmlOf(X.rg);return K&&K.hp&&X.visible})){rgSrc('kml',true);layers.forEach(K=>{if(K.rk&&!K.hp){const b=labOf(K);if(b.sel.length)b.on=true}});setTimeout(()=>toast(B('رجعت تقاطعات KML إلى الخريطة. تقاطعات السجل محفوظة ومطفأة.','The KML crossings are back on the map. The register crossings are kept and switched off.'),7000),1200)}
   $('cchain').checked=!!c.cchain;$('cclust').checked=!!c.cclust;
   if(rows.length){
     setup();
@@ -5921,16 +5924,16 @@ async function rgCommit(){
     if(was&&was!==K){delete was.rk;delete was.hp}
     if(!X){X=layAdd('Register '+p);X.rg=p;if(K)X.color=K.color}
     if(K&&was!==K){K.rk=p;if(rows.some(r=>r.Layer===K.name))K.hp=true}
-    if(isNew){const g={id:layGid(),name:p,open:true};layGroups.unshift(g);X.g=g.id;if(K)K.g=g.id}else if(K&&was!==K&&X.g)K.g=X.g;
+    if(isNew){const g={id:layGid(),name:p,open:true},top=K&&layChain(K)[0];if(top)g.p=top.id;layGroups.unshift(g);X.g=g.id;if(K){K.g=g.id;layers=layers.filter(l=>l!==X);layers.splice(layers.indexOf(K),0,X)}}else if(K&&was!==K&&X.g)K.g=X.g;
     w.d.rows.forEach(r=>{if(r.Pipeline===p)nr.push(Object.assign({},r,{Layer:X.name}))});X.cfg={ctype:'ll',cx:'Latitude',cy:'Longitude',cz:'',crs:'u38'}});
-  layGroups=layGroups.filter(g=>layers.some(l=>l.g===g.id)||!w.pipes.includes(g.name));
+  layGroups=layGroups.filter(g=>layers.some(l=>l.g===g.id)||grpKids(g).length||!w.pipes.includes(g.name));layNorm();
   const all=[...old,...nr],keys=new Set();all.forEach(r=>{for(const k in r)keys.add(k)});const KS=[...keys];rows=all.map(o=>{const q={};KS.forEach(k=>{q[k]=o[k]===undefined||o[k]===null?'':o[k]});return q});
   const f={};if(reg&&reg.f)for(const k in reg.f)f[k]=reg.f[k];
   reg={file:w.d.file,sheet:w.d.sheet,at:Date.now(),n:w.d.rows.length,cols:w.d.cols,hid:w.d.hid||0,items:w.items.slice(0,1500),sum:w.sum,kml,f};
   for(const k in reg.f){const c=rgFCol(k),S=new Set();if(c)rows.forEach(r=>{const l=layerByName(r.Layer);if(l&&l.rg)rgVals(r,c).forEach(v=>S.add(flyNk(v)))});reg.f[k]=reg.f[k].filter(v=>S.has(v));if(!reg.f[k].length)delete reg.f[k]}
   setup(had);if(!layerByName(activeL)){activeL=(rgLayers()[0]||{}).name||null}const al=layerByName(activeL);if(al&&al.cfg)cfgToUI(al.cfg);
   /* KML هو المعتمد إلى أن يختار المستخدم السجل: الرفع لا يبدّل ما يظهر على الخريطة */
-  const toK=(first||wasK)&&rgLayers().some(X=>{const K=rgKmlOf(X.rg);return K&&K.hp});if(toK)rgSrc('kml',true);
+  const toK=(first||wasK)&&rgLayers().some(X=>{const K=rgKmlOf(X.rg);return K&&K.hp});if(toK)rgSrc('kml',true);else reg.src='reg';
   rgClose();chSig='';bfSig='';layApply();labAuto(before);layRender();if(first&&!fly)try{const p=shown.filter(x=>{const l=layerByName(x.r.Layer);return l&&l.rg}).map(x=>x.c);if(p.length)map.fitBounds(L.latLngBounds(p).pad(.08))}catch(_){}
   toast((first?B('أُضيف السجل: '+nr.length+' تقاطع على '+keep.size+' أنابيب.','Register added: '+nr.length+' crossings on '+keep.size+' pipelines.'):B('تم تحديث السجل: '+nr.length+' تقاطع.','Register updated: '+nr.length+' crossings.'))+(toK?B(' الظاهر على الخريطة ما زال تقاطعات KML.',' The map still shows the KML crossings.'):''),6000);
 }
